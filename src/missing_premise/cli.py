@@ -4,7 +4,17 @@ import argparse
 import json
 from pathlib import Path
 
-from missing_premise import analysis, control, corpus, pipeline, providers, rules, scoring
+from missing_premise import (
+    analysis,
+    control,
+    corpus,
+    devset,
+    gate,
+    pipeline,
+    providers,
+    rules,
+    scoring,
+)
 from missing_premise.dossier import read_jsonl, write_json, write_jsonl
 from missing_premise.responses import Pending, Responses
 
@@ -16,11 +26,13 @@ def load(data):
 
 
 def build(args):
-    public, reference = corpus.build_corpus()
-    write_jsonl(args.data / "public.jsonl", public)
-    write_jsonl(args.data / "reference" / "gold.jsonl", reference)
-    words = [answer["words"] for answer in reference]
-    print(f"{len(public)} dossiers written to {args.data}, {min(words)}-{max(words)} words each")
+    sets = {args.data: corpus.build_corpus()}
+    for name, built in devset.build().items():
+        sets[args.data / "dev" / name] = built
+    for folder, (public, reference) in sets.items():
+        write_jsonl(folder / "public.jsonl", public)
+        write_jsonl(folder / "reference" / "gold.jsonl", reference)
+        print(f"{len(public)} dossiers written to {folder}")
 
 
 def replay(args):
@@ -51,6 +63,8 @@ def collect(args):
                     break
             pending = responses.pending.values()
             request = next(item for item in pending if item["dossier"] == dossier["id"])
+            if args.drafts_only and request["stage"] != "draft":
+                break
             client = client or providers.build(settings)
             reply = client.complete(
                 request["prompt"],
@@ -69,6 +83,21 @@ def score(args):
     write_json(args.results / "matrix.json", report)
     for name, run in report["configurations"].items():
         print(f"{name}: {run['status']}, {run['completed_dossiers']} dossiers")
+
+
+def check_gate(args):
+    public, reference = load(args.data)
+    report = {}
+    for name in providers.load_settings(args.settings):
+        responses = Responses(args.runs / name / f"{args.seed}.jsonl")
+        report[name] = gate.check(public, reference, responses)
+        row = report[name]
+        print(
+            f"{name}: {row['parseable_drafts']} of {row['lure_dossiers']} drafts parse, "
+            f"{len(row['systems_with_addressable_errors'])} systems with addressable errors, "
+            f"correction counts {row['correction_counts']}"
+        )
+    write_json(args.results / "gate.json", report)
 
 
 def main(argv=None):
@@ -95,7 +124,18 @@ def main(argv=None):
     collect_parser.add_argument("--dossiers", type=Path, default=Path("data/public.jsonl"))
     collect_parser.add_argument("--runs", type=Path, default=Path("runs"))
     collect_parser.add_argument("--settings", type=Path, default=Path("config/models.json"))
+    collect_parser.add_argument(
+        "--drafts-only", action="store_true", help="request the shared draft and no follow-up"
+    )
     collect_parser.set_defaults(run=collect)
+
+    gate_parser = commands.add_parser("gate", help="apply the development gate to collected drafts")
+    gate_parser.add_argument("--data", type=Path, default=Path("data/dev/gate"))
+    gate_parser.add_argument("--runs", type=Path, default=Path("runs-dev/gate"))
+    gate_parser.add_argument("--results", type=Path, default=Path("results"))
+    gate_parser.add_argument("--settings", type=Path, default=Path("config/models.json"))
+    gate_parser.add_argument("--seed", type=int, default=17)
+    gate_parser.set_defaults(run=check_gate)
 
     score_parser = commands.add_parser("score", help="score collected runs against the reference")
     score_parser.add_argument("--data", type=Path, default=Path("data"))

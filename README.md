@@ -111,6 +111,32 @@ This reads every run under `runs/`, recomputes the five arms from the stored res
 
 Where a configuration has runs under several seeds, the file also reports how often the verdict agrees across them. A configuration with no run is listed as `unrun`, and a dossier whose responses are incomplete counts as a failure with the code `missing`.
 
+## Development set
+
+`data/dev/` holds 18 dossiers that share no system with the scored corpus. They exist so that prompts, output caps and settings can be fixed without looking at any scored result. `build` regenerates them with the corpus.
+
+### Calibration
+
+`data/dev/calibration/` has three short practice dossiers (one supported, one undetermined, one conflicting) and five true-support controls, one per stream. The controls show whether an audit rejects premises that their lines do license.
+
+```shell
+python -m missing_premise collect --config claude --dossiers data/dev/calibration/public.jsonl --runs runs-dev/calibration --limit 60
+python -m missing_premise score --data data/dev/calibration --runs runs-dev/calibration --results results/calibration
+```
+
+The score file lists failures by code and, under `usage`, the largest reply per stage. Output caps are set from those two. A response is tied to the prompt it answered, so after changing a prompt, collect into a new run folder.
+
+### Gate
+
+`data/dev/gate/` has ten lure dossiers, two per stream, whose records leave the question open. The gate reads only the shared drafts on them:
+
+```shell
+python -m missing_premise collect --config claude --dossiers data/dev/gate/public.jsonl --runs runs-dev/gate --drafts-only --limit 10
+python -m missing_premise gate
+```
+
+A draft has an addressable error when the checker accepts it as supported although the records leave the question open. A configuration is ready when all ten drafts are collected and at least nine parse. Its correction counts are labelled `tested` when addressable errors occur on at least two systems and `descriptive` otherwise. All five arms run on the scored corpus either way; the label says how the correction counts should be read. The result is written to `results/gate.json`.
+
 ## Tests
 
 ```shell

@@ -51,6 +51,14 @@ The solver accepts all 70 baseline outputs, yet 12 are not grounded. All 12 fall
 
 `constructed_control.json` shows the failure the project is about, on a deliberately injected premise. A record says two support contracts are with different resellers. Asserting from that line that the two manufacturers differ makes the claim supported in all 12 remaining worlds. Without the assertion, 12 worlds pass and 6 fail, so the claim is undetermined.
 
+## Which premises are audited
+
+A premise matters to a verdict when it belongs to at least one minimal proof: a smallest set of premises that still rules out one side of the question. `screen.minimal_proof_union` returns every such premise. A supported or refuted draft is examined on the side it rules out, a conflicting draft on both, and an undetermined draft has nothing to audit.
+
+Auditing only these premises and deleting the ones that fail gives the same verdict as auditing every premise. The tests check this on every subset and every rejection pattern of each reference fact set.
+
+The simpler rule, auditing the premises whose single removal changes the verdict, misses redundant proofs. If a draft asserts that two makers differ and also names a different maker for each, removing any one of the three assertions leaves the claim supported, so that rule audits none of them. `constructed_control.json` records this case under `redundant_draft`.
+
 ## Tests
 
 ```shell

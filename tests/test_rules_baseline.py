@@ -66,6 +66,7 @@ def test_replay_reproduces_the_committed_results(tmp_path):
 def test_control_reopens_the_claim(loaded):
     result = control.tern_control(*loaded)
     assert not result["line_entails_atom"]
+    assert logic.canonical(result["injected_atom"]) in result["selected_for_audit"]
     assert (result["with_premise"]["verdict"], result["with_premise"]["counts"]) == (
         "supported",
         [12, 0],

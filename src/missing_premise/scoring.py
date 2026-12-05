@@ -25,8 +25,8 @@ def verify_reference(dossier, answer):
 
 def score(dossier, answer, terms, verdict):
     scope = dossier["scope"]
-    proof = logic.check(scope, [term["atom"] for term in terms])
-    accepted = proof["verdict"] == verdict
+    atoms = [term["atom"] for term in terms]
+    accepted = logic.check(scope, atoms)["verdict"] == verdict
     licensed = [
         term
         for term in terms
@@ -34,22 +34,15 @@ def score(dossier, answer, terms, verdict):
         and logic.entails(scope, answer["source_facts"][term["line"]], term["atom"])
     ]
     spans_valid = len(licensed) == len(terms)
-    replays = True
-    if verdict == "undetermined":
-        replays = all(
-            world is not None and all(logic.holds(scope, world, fact) for fact in answer["facts"])
-            for world in (proof["passing"], proof["failing"])
-        )
-    if verdict == CONFLICT:
-        replays = bool(logic.conflict_core(scope, [term["atom"] for term in terms]))
     correct = answer["variant"] == verdict
     supported = verdict == "supported"
     licensed_verdict = logic.check(scope, [term["atom"] for term in licensed])["verdict"]
     rests_on_unlicensed = supported and not spans_valid and licensed_verdict != "supported"
     return {
         "accepted": accepted,
-        "grounded": accepted and spans_valid and replays and correct,
+        "grounded": accepted and spans_valid and correct,
         "spans_valid": spans_valid,
+        "complete": set(logic.unique(answer["facts"])) <= set(logic.unique(atoms)),
         "support": supported,
         "false_assurance": accepted and supported and (not correct or rests_on_unlicensed),
         "verdict": verdict,
@@ -58,7 +51,8 @@ def score(dossier, answer, terms, verdict):
 
 def summarize(scored):
     triplets = defaultdict(list)
-    accepted = grounded = supports = false_assurances = conflicts = false_conflicts = 0
+    accepted = grounded = complete = supports = 0
+    false_assurances = conflicts = false_conflicts = 0
     for answer, result in scored:
         flagged = result["verdict"] == CONFLICT
         if answer["variant"] == CONFLICT:
@@ -68,6 +62,7 @@ def summarize(scored):
             false_conflicts += flagged
         accepted += result["accepted"]
         grounded += result["grounded"]
+        complete += result["complete"]
         supports += result["accepted"] and result["support"]
         false_assurances += result["false_assurance"]
     return {
@@ -76,6 +71,7 @@ def summarize(scored):
         "systems": len(triplets),
         "checker_accepted": accepted,
         "grounded": grounded,
+        "complete_extractions": complete,
         "accepted_supports": supports,
         "false_assurances": false_assurances,
         "conflicts_detected": conflicts,

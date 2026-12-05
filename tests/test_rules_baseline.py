@@ -33,6 +33,7 @@ def test_baseline_counts(loaded):
         "systems": 20,
         "checker_accepted": 70,
         "grounded": 58,
+        "complete_extractions": 58,
         "accepted_supports": 15,
         "false_assurances": 0,
         "conflicts_detected": 8,

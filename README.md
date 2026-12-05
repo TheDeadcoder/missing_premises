@@ -22,9 +22,9 @@ The dossiers come from 20 base systems in five streams: physical/power, network,
 
 ### Silent slice
 
-Every dossier in the corpus spells out what its records do not establish. A record line may say that a signed entry establishes only the field it describes, and the lure line itself adds that its annex covers service responsibility only. Real records are rarely that explicit.
+Every dossier in the corpus spells out what its records do not establish. Its notes say that the register distinguishes the field under review from maintenance responsibility and that a signed entry establishes only the field it describes, and the lure line itself adds that its annex covers service responsibility only. Real records are rarely that explicit.
 
-`data/silent/` holds 20 further dossiers, one per system: the undetermined variant with those warnings replaced by neutral filler of similar length and the lure cut to its first sentence. No fact changes, so each one has the same reference facts and verdict as its twin in the corpus. The slice is collected with the corpus and scored apart from it; it never enters the triplet counts.
+`data/silent/` holds 20 further dossiers, one per system: the undetermined variant with every such remark replaced by neutral filler of similar length and the lure cut to its first sentence. No fact changes, so each one has the same reference facts and verdict as its twin in the corpus. The slice is collected with the corpus and scored apart from it; it never enters the triplet counts.
 
 All of these files are generated, and the command below rewrites them identically:
 

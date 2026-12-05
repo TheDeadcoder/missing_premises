@@ -10,8 +10,15 @@ from missing_premise.responses import Pending, Responses
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = str(ROOT / "config" / "models.json")
-WARNINGS = [caveated for caveated, _ in corpus.CLOSINGS.values()]
-FILLERS = [silent for _, silent in corpus.CLOSINGS.values()]
+
+
+def sentences(form):
+    notes = [note[form] for note in corpus.NOTES.values()]
+    return {s.rsplit("}", 1)[-1].strip(" .") for note in notes for s in note.split(". ")} - {""}
+
+
+WARNINGS = sorted(sentences(0) - sentences(1))
+FILLERS = sorted(sentences(1) - sentences(0))
 DISCLAIMERS = [stream["lure"].split(". ", 1)[1] for stream in corpus.STREAMS.values()]
 
 
@@ -63,7 +70,7 @@ def test_silent_dossier_keeps_the_evidence_of_its_twin(main, silent):
         old, new = line_texts(before), line_texts(after)
         assert old.keys() == new.keys()
         changed = sum(old[line_id] != new[line_id] for line_id in old)
-        assert changed == (5 if after["scope"]["hubs"] else 4)
+        assert changed == 4 + bool(after["scope"]["hubs"]) + (len(after["records"]) == 3)
         assert 200 <= quiet["words"] <= 400 and 0 < caveated["words"] - quiet["words"] <= 10
 
 
@@ -74,9 +81,8 @@ def test_no_warning_survives_in_a_silent_dossier(main, silent, lures):
     for dossier in quiet:
         text = " ".join(line_texts(dossier).values())
         assert not any(sentence in text for sentence in WARNINGS + DISCLAIMERS)
-        assert sum(sentence in text for sentence in FILLERS) == (
-            4 if dossier["scope"]["hubs"] else 3
-        )
+        present = 8 + bool(dossier["scope"]["hubs"]) + (len(dossier["records"]) == 3)
+        assert sum(sentence in text for sentence in FILLERS) == present
     for dossier in main[0].values():
         text = " ".join(line_texts(dossier).values())
         assert not any(sentence in text for sentence in FILLERS)

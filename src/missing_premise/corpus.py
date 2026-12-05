@@ -113,48 +113,48 @@ INTRO = (
     "The asset aliases are stable across the dated records. An alias identifies an entry and can continue across a change of owner. "
     "Use the effective entries for this review date."
 )
-REGISTER_NOTE = (
-    "The register distinguishes {groups} from maintenance responsibility. A signature confirms who checked a record. "
-    "{closing}"
-)
-CLERK_NOTE = (
+CLERK = (
     "The receiving clerk matched the case reference against the active register and checked the spelling of each asset alias. "
     "Two review tickets were opened on different days. The tickets identify administrative owners and preserve the paper trail "
-    "for later reconciliation. {closing}"
+    "for later reconciliation. "
 )
-HUB_NOTE = (
-    "In this file H and J label the {intermediaries}. Their separate entry numbers identify where to read the associated {groups}. "
-    "{closing}"
-)
-SIGN_OFF = (
-    "The sign-off covers the identifiers in the current package. Travel arrangements and the names of support staff fall outside its scope. "
-    "Readers may encounter both common and separate service names. {closing}"
-)
-# Each note closes with a warning about what the records do not establish.
-# The silent form replaces that warning with filler of similar length.
-CLOSINGS = {
+HUB = "In this file H and J label the {intermediaries}. Their separate entry numbers identify where to read the associated {groups}. "
+# Each note is a pair. The first form tells the reader what the records do not establish.
+# The silent form says nothing of the kind and has a similar length.
+NOTES = {
     "register": (
+        "The register distinguishes {groups} from maintenance responsibility. A signature confirms who checked a record. "
         "A signed entry establishes only the field it describes. Other arrangements might exist outside this file.",
-        "Each signed entry carries the initials of its reviewer. Page numbers follow the order of the bound register.",
+        "The register lists {groups} in its second column. Entries are written one to a line and are numbered in the margin. "
+        "Page numbers follow the order of the bound register.",
     ),
     "clerk": (
-        "They carry no independent determination about the technical or organizational relationship under review.",
-        "They were closed after the clerk confirmed that the package numbering matched the register index.",
+        CLERK
+        + "They carry no independent determination about the technical or organizational relationship under review.",
+        CLERK
+        + "They were closed after the clerk confirmed that the package numbering matched the register index.",
     ),
     "hub": (
-        "The register permits two entries to refer to the same group.",
-        "Entry numbers follow the order in which the register opened each entry.",
+        HUB + "The register permits two entries to refer to the same group.",
+        HUB + "Entry numbers follow the order in which the register opened each entry.",
     ),
     "sign_off": (
+        "The sign-off covers the identifiers in the current package. Travel arrangements and the names of support staff fall outside its scope. "
+        "Readers may encounter both common and separate service names. "
         "Only an explicit statement of the relevant field connects those names to the assurance question.",
-        "A copy of the signed package is kept with the review file for later reference.",
+        "The annex closes the current package. It was received at the review desk and entered in the day book. "
+        "The pages are numbered in sequence and stapled at the top corner. "
+        "A copy of the package is kept with the review file for later reference.",
+    ),
+    "receipt": (
+        "The desk verified receipt of the annex, including the entry about duty or service labels, and recorded its file reference.",
+        "The desk verified receipt of the annex, checked that all of its pages were present, and recorded its file reference.",
     ),
 }
 MEMO_INTRO = (
     "The second desk filed this effective change-control memo against the same configuration. "
     "It records the status of the named field as of the review date. The memo supplements the standing register and leaves its active entries in force."
 )
-MEMO_RECEIPT = "The desk verified receipt of the annex, including the entry about duty or service labels, and recorded its file reference."
 
 
 def phrase(fact, style):
@@ -263,7 +263,7 @@ def reference_record(dossier, source_facts, system, stream_label, key_relation):
 
 def build_dossier(stream_key, mode, variant, number, system=None, silent=False):
     stream = STREAMS[stream_key]
-    closing = {name: forms[int(silent)] for name, forms in CLOSINGS.items()}
+    note = {name: forms[int(silent)] for name, forms in NOTES.items()}
     codename, scene = system or list(stream["systems"].items())[mode]
     scope, groups = scope_for(stream_key, mode)
     fixed, yes, no = evidence_for(scope, mode)
@@ -282,20 +282,18 @@ def build_dossier(stream_key, mode, variant, number, system=None, silent=False):
 
     rows = [(INTRO.format(scene=scene, objects=stream["objects"]), None, [])]
     rows += [(phrase(fact, number + i), fact, []) for i, fact in enumerate(fixed[:2])]
-    rows.append((REGISTER_NOTE.format(groups=groups, closing=closing["register"]), None, []))
+    rows.append((note["register"].format(groups=groups), None, []))
     stale = None
     if number % 3 == 0:
         rows.append((phrase(no, number + 2), no, []))
         stale = f"R1.{len(rows)}"
     add_record(f"{codename} configuration register", "2026-11-03", rows)
 
-    rows = [(CLERK_NOTE.format(closing=closing["clerk"]), None, [])]
+    rows = [(note["clerk"], None, [])]
     rows += [(phrase(fact, number + i + 4), fact, []) for i, fact in enumerate(fixed[2:])]
     if mode >= 2:
-        note = HUB_NOTE.format(
-            intermediaries=stream["intermediaries"], groups=groups, closing=closing["hub"]
-        )
-        rows.append((note, None, []))
+        hub = note["hub"].format(intermediaries=stream["intermediaries"], groups=groups)
+        rows.append((hub, None, []))
     if variant == "undetermined":
         text, decisive = stream["lure"], None
         if silent:
@@ -309,14 +307,14 @@ def build_dossier(stream_key, mode, variant, number, system=None, silent=False):
     if stale:
         text += f" This line supersedes {stale} for the same assignment field."
     rows.append((text, decisive, [stale] if stale else []))
-    rows.append((SIGN_OFF.format(closing=closing["sign_off"]), None, []))
+    rows.append((note["sign_off"], None, []))
     add_record(f"{codename} review annex", "2026-11-17", rows)
 
     if mode in (0, 2, 3):
         if variant == CONFLICT:
             second = (phrase(no, number + 2), no, [])
         else:
-            second = (MEMO_RECEIPT, None, [])
+            second = (note["receipt"], None, [])
         add_record(
             f"{codename} change-control memo", "2026-11-25", [(MEMO_INTRO, None, []), second]
         )
@@ -352,7 +350,7 @@ def build_corpus():
 
 
 def build_silent_slice():
-    """The undetermined dossier of every system, without the warnings and the lure's disclaimer."""
+    """The undetermined dossier of every system, with silent notes and without the lure's disclaimer."""
     public, reference = [], []
     for index, stream_key in enumerate(STREAMS):
         for mode in range(4):

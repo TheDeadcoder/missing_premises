@@ -94,6 +94,23 @@ python -m missing_premise collect --config qwen-off --seed 29 --limit 10
 
 `collect` makes at most `--limit` new requests, then stops. Responses are appended to `runs/<config>/<seed>.jsonl`, one line per request, so a later call resumes where the last one ended and never repeats a request. A reply is stored with its status (`ok`, `refusal` or `truncation`), the model that served it, the request id and token usage. A request that fails in transit is not stored and is retried by the next call. Claude requests do not enable a fallback model, so a declined request is recorded as a refusal.
 
+## Scoring
+
+```shell
+python -m missing_premise score
+```
+
+This reads every run under `runs/`, recomputes the five arms from the stored responses, scores them against the reference file and writes `results/matrix.json`. For each configuration the file holds:
+
+- **Arm summaries.** Complete grounded triplets, grounded dossiers, false assurances among accepted supports, supported recall, conflicts, and failures by code (`refusal`, `truncation`, `invalid_schema`, `missing`), with stream and hop splits.
+- **Paired contrasts.** Blinded audit against open audit, and blinded audit against repair, on complete grounded triplets: a two-by-two table over the 20 systems with an exact two-sided test, adjusted across configurations by Holm's method.
+- **Strata.** Counts grouped by the checker's verdict on the draft, before any follow-up.
+- **Support changes.** Of the draft's false assurances, how many each follow-up arm withdrew and how many it corrected, and how many true supports it lost.
+- **Audit judgments.** Premise by premise, how often each audit rejected a premise its line licenses and one it does not. The blinded-minus-open difference carries an interval from resampling whole systems, because a system's variants share lines.
+- **Singleton ablation.** Both audits rescored with deletions limited to the premises the singleton rule selects, from the same judgments.
+
+Where a configuration has runs under several seeds, the file also reports how often the verdict agrees across them. A configuration with no run is listed as `unrun`, and a dossier whose responses are incomplete counts as a failure with the code `missing`.
+
 ## Tests
 
 ```shell

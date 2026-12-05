@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from missing_premise import control, corpus, pipeline, providers, rules, scoring
+from missing_premise import analysis, control, corpus, pipeline, providers, rules, scoring
 from missing_premise.dossier import read_jsonl, write_json, write_jsonl
 from missing_premise.responses import Pending, Responses
 
@@ -62,6 +62,15 @@ def collect(args):
     print(f"{made} new responses; {complete} of {len(dossiers)} dossiers complete")
 
 
+def score(args):
+    public, reference = load(args.data)
+    configurations = list(providers.load_settings(args.settings))
+    report = analysis.matrix(public, reference, args.runs, configurations)
+    write_json(args.results / "matrix.json", report)
+    for name, run in report["configurations"].items():
+        print(f"{name}: {run['status']}, {run['completed_dossiers']} dossiers")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="missing_premise")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -87,6 +96,13 @@ def main(argv=None):
     collect_parser.add_argument("--runs", type=Path, default=Path("runs"))
     collect_parser.add_argument("--settings", type=Path, default=Path("config/models.json"))
     collect_parser.set_defaults(run=collect)
+
+    score_parser = commands.add_parser("score", help="score collected runs against the reference")
+    score_parser.add_argument("--data", type=Path, default=Path("data"))
+    score_parser.add_argument("--runs", type=Path, default=Path("runs"))
+    score_parser.add_argument("--results", type=Path, default=Path("results"))
+    score_parser.add_argument("--settings", type=Path, default=Path("config/models.json"))
+    score_parser.set_defaults(run=score)
 
     args = parser.parse_args(argv)
     args.run(args)

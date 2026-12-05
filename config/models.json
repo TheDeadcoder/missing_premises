@@ -28,6 +28,6 @@
     "dtype": "bfloat16",
     "thinking": true,
     "sampler": {"temperature": 0.7, "top_p": 0.8, "top_k": 20},
-    "max_output_tokens": {"draft": 4096, "repair": 4096, "audit": 4096}
+    "max_output_tokens": {"draft": 8192, "repair": 8192, "audit": 4096}
   }
 }

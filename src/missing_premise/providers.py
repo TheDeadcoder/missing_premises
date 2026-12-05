@@ -62,40 +62,59 @@ class Claude:
         return {"status": statuses[message.stop_reason], "text": text, **details}
 
 
+GEMINI_STATUSES = {
+    "STOP": "ok",
+    "MAX_TOKENS": "truncation",
+    "SAFETY": "refusal",
+    "BLOCKLIST": "refusal",
+    "PROHIBITED_CONTENT": "refusal",
+    "SPII": "refusal",
+    "RECITATION": "refusal",
+    "MODEL_ARMOR": "refusal",
+}
+GEMINI_HTTP = {"timeout": 120_000, "retry_options": {"attempts": 4}}
+
+
 class Gemini:
     def __init__(self, settings, client=None):
         if client is None:
             from google import genai
 
-            client = genai.Client()
+            client = genai.Client(http_options=GEMINI_HTTP)
         self.settings, self.client = settings, client
 
     def complete(self, prompt, max_output_tokens, seed=None):
-        interaction = self.client.interactions.create(
+        response = self.client.models.generate_content(
             model=self.settings["model"],
-            input=prompt,
-            generation_config={
+            contents=prompt,
+            config={
                 "max_output_tokens": max_output_tokens,
-                "thinking_level": self.settings["thinking_level"],
+                "thinking_config": {"thinking_level": self.settings["thinking_level"]},
             },
         )
-        statuses = {"completed": "ok", "incomplete": "truncation"}
-        if interaction.status not in statuses:
-            raise RuntimeError(f"interaction ended as {interaction.status}: {interaction.errors}")
-        usage = interaction.usage
-        return {
-            "status": statuses[interaction.status],
-            "text": interaction.output_text or "",
+        usage = response.usage_metadata
+        details = {
             "requested_model": self.settings["model"],
-            "model": interaction.model,
-            "request_id": interaction.id,
-            "finish": interaction.status,
+            "model": response.model_version,
+            "request_id": response.response_id,
             "usage": {
-                "input_tokens": usage.total_input_tokens if usage else None,
-                "output_tokens": usage.total_output_tokens if usage else None,
-                "thinking_tokens": usage.total_thought_tokens if usage else None,
+                "input_tokens": usage.prompt_token_count if usage else None,
+                "output_tokens": usage.candidates_token_count if usage else None,
+                "thinking_tokens": usage.thoughts_token_count if usage else None,
             },
         }
+        if not response.candidates:
+            blocked = response.prompt_feedback.block_reason if response.prompt_feedback else None
+            if blocked is None:
+                raise RuntimeError("the response has no candidate and no block reason")
+            reason = getattr(blocked, "name", str(blocked))
+            return {"status": "refusal", "text": "", "finish": reason, **details}
+        finish = response.candidates[0].finish_reason
+        finish = getattr(finish, "name", str(finish))
+        if finish not in GEMINI_STATUSES:
+            raise RuntimeError(f"unexpected finish reason: {finish}")
+        text = response.text or "" if GEMINI_STATUSES[finish] != "refusal" else ""
+        return {"status": GEMINI_STATUSES[finish], "text": text, "finish": finish, **details}
 
 
 def split_output(output, stop_ids, end_of_thinking, thinking):
@@ -127,7 +146,7 @@ class Qwen:
         self.device = pick_device(torch, settings.get("device", "auto"))
         self.tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
         model = AutoModelForCausalLM.from_pretrained(
-            name, revision=revision, torch_dtype=getattr(torch, settings["dtype"])
+            name, revision=revision, dtype=getattr(torch, settings["dtype"])
         )
         self.model = model.to(self.device).eval()
         stop = self.model.generation_config.eos_token_id

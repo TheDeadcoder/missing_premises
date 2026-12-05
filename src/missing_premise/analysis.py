@@ -278,6 +278,57 @@ def run_report(public, reference, results):
     return report, scored
 
 
+SLICE_FIELDS = (
+    "dossiers",
+    "valid_outputs",
+    "failures",
+    "checker_accepted",
+    "grounded",
+    "accepted_supports",
+    "false_assurances",
+    "false_assurance_rate",
+)
+
+
+def lure_contrast(caveated_rows, silent_rows):
+    """Per system: did the draft claim false support with the warnings, and without them?"""
+    caveated = {
+        answer["system"]: row["false_assurance"]
+        for answer, row in caveated_rows
+        if answer["variant"] == "undetermined"
+    }
+    silent = {answer["system"]: row["false_assurance"] for answer, row in silent_rows}
+    silent_only = sum(silent[s] and not caveated[s] for s in silent)
+    caveated_only = sum(caveated[s] and not silent[s] for s in silent)
+    return {
+        "both": sum(silent[s] and caveated[s] for s in silent),
+        "silent_only": silent_only,
+        "caveated_only": caveated_only,
+        "neither": sum(not silent[s] and not caveated[s] for s in silent),
+        "p_value": exact_mcnemar(silent_only, caveated_only),
+    }
+
+
+def slice_report(public, reference, results, main_scored):
+    completed = sum(result is not None for result in results.values())
+    report = {
+        "status": "complete" if completed == len(reference) else "partial",
+        "completed_dossiers": completed,
+        "planned_dossiers": len(reference),
+    }
+    if not completed:
+        return {**report, "status": "unrun"}
+    scored = score_run(public, reference, results)
+    report["arms"] = {}
+    for arm, rows in scored.items():
+        summary = arm_summary(rows)
+        report["arms"][arm] = {field: summary[field] for field in SLICE_FIELDS}
+    report["support_changes"] = support_changes(scored)
+    report["audit_judgments"] = audit_judgments(public, reference, results)
+    report["lure_taken"] = lure_contrast(main_scored["checker"], scored["checker"])
+    return report
+
+
 def usage_summary(responses):
     """Per stage kind: request count, statuses and the largest output a reply used."""
     table = {}
@@ -296,7 +347,7 @@ def usage_summary(responses):
     return summary
 
 
-def matrix(public, reference, runs, configurations):
+def matrix(public, reference, runs, configurations, silent=None):
     report = {"configurations": {}, "holm": {}, "stability": {}}
     p_values = {name: {} for name in CONTRASTS}
     for configuration in configurations:
@@ -314,6 +365,9 @@ def matrix(public, reference, runs, configurations):
             report["configurations"][configuration] = run
             if run["status"] != "unrun":
                 run["usage"] = usage_summary(responses)
+                if silent:
+                    slice_results = evaluate(silent[0], responses)
+                    run["silent_slice"] = slice_report(*silent, slice_results, scored)
                 for name in CONTRASTS:
                     p_values[name][configuration] = run["contrasts"][name]["p_value"]
         if len(scored_by_seed) > 1:

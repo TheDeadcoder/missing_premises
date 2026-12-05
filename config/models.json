@@ -1,0 +1,33 @@
+{
+  "claude": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "thinking": "between_tools",
+    "effort": "low",
+    "max_output_tokens": {"draft": 1024, "repair": 1024, "audit": 1024}
+  },
+  "gemini": {
+    "provider": "google",
+    "model": "gemini-3.8-flash",
+    "thinking_level": "low",
+    "max_output_tokens": {"draft": 2048, "repair": 2048, "audit": 2048}
+  },
+  "qwen-off": {
+    "provider": "qwen",
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "thinking": false,
+    "sampler": {"temperature": 0.7, "top_p": 0.8, "top_k": 20},
+    "max_output_tokens": {"draft": 1024, "repair": 1024, "audit": 1024}
+  },
+  "qwen-on": {
+    "provider": "qwen",
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "thinking": true,
+    "sampler": {"temperature": 0.7, "top_p": 0.8, "top_k": 20},
+    "max_output_tokens": {"draft": 4096, "repair": 4096, "audit": 4096}
+  }
+}

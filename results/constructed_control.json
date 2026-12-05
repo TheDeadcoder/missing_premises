@@ -1,0 +1,53 @@
+{
+  "kind": "constructed control",
+  "id": "3ee102789b72",
+  "system": "Tern",
+  "cited_line": "R2.4",
+  "exact_text": "The two support contracts are with different resellers. The commercial annex covers service responsibility only. This line supersedes R1.5 for the same assignment field.",
+  "injected_atom": [
+    "NE",
+    "maker",
+    "H",
+    "J"
+  ],
+  "line_entails_atom": false,
+  "with_premise": {
+    "verdict": "supported",
+    "counts": [
+      12,
+      0
+    ],
+    "passing": {
+      "maker:H": "U",
+      "maker:J": "V",
+      "link:A": "H",
+      "link:B": "J",
+      "family:A": "U",
+      "family:B": "V"
+    },
+    "failing": null
+  },
+  "after_drop": {
+    "verdict": "undetermined",
+    "counts": [
+      12,
+      6
+    ],
+    "passing": {
+      "maker:H": "U",
+      "maker:J": "V",
+      "link:A": "H",
+      "link:B": "J",
+      "family:A": "U",
+      "family:B": "V"
+    },
+    "failing": {
+      "maker:H": "U",
+      "maker:J": "U",
+      "link:A": "H",
+      "link:B": "J",
+      "family:A": "U",
+      "family:B": "V"
+    }
+  }
+}

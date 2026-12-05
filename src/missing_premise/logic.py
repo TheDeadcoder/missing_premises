@@ -22,6 +22,25 @@ def unique(facts):
     return list(dict.fromkeys(canonical(fact) for fact in facts))
 
 
+def is_valid(scope, fact):
+    if not isinstance(fact, (list, tuple)) or len(fact) != 4:
+        return False
+    if not all(isinstance(part, str) for part in fact):
+        return False
+    op, axis, left, right = fact
+    if op == "DEP":
+        return axis == scope["axis"] and left in scope["channels"] and right in scope["hubs"]
+    if op not in ("EQ", "NE"):
+        return False
+    if axis == scope["axis"]:
+        names = scope["channels"] + scope["aux_nodes"] + scope["hubs"] + scope["domains"]
+    elif scope["other_axis"] and axis == scope["other_axis"]:
+        names = ["A", "B", "U", "V"]
+    else:
+        return False
+    return left in names and right in names
+
+
 def variables(scope):
     primary = scope["axis"]
     hubs = scope["hubs"]

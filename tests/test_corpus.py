@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from missing_premise import cli, logic, smt
-from missing_premise.dossier import active_lines, read_jsonl
+from missing_premise.dossier import active_lines, line_texts
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 CONFLICT = "inconsistent_evidence"
@@ -12,13 +12,7 @@ CONFLICT = "inconsistent_evidence"
 
 @pytest.fixture(scope="module")
 def corpus():
-    public = {dossier["id"]: dossier for dossier in read_jsonl(DATA / "public.jsonl")}
-    reference = read_jsonl(DATA / "reference" / "gold.jsonl")
-    return public, reference
-
-
-def line_texts(dossier):
-    return {line["id"]: line["text"] for record in dossier["records"] for line in record["lines"]}
+    return cli.load(DATA)
 
 
 def test_build_reproduces_the_committed_files(tmp_path):

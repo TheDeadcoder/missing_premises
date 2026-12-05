@@ -1,0 +1,92 @@
+{
+  "dossiers": 70,
+  "triplets_correct": 15,
+  "systems": 20,
+  "checker_accepted": 70,
+  "grounded": 58,
+  "accepted_supports": 15,
+  "false_assurances": 0,
+  "conflicts_detected": 8,
+  "false_conflicts": 0,
+  "by_stream": {
+    "Machine": {
+      "dossiers": 14,
+      "triplets_correct": 3,
+      "systems": 4,
+      "checker_accepted": 14,
+      "grounded": 11,
+      "accepted_supports": 3,
+      "false_assurances": 0,
+      "conflicts_detected": 1,
+      "false_conflicts": 0
+    },
+    "Network": {
+      "dossiers": 14,
+      "triplets_correct": 3,
+      "systems": 4,
+      "checker_accepted": 14,
+      "grounded": 12,
+      "accepted_supports": 3,
+      "false_assurances": 0,
+      "conflicts_detected": 2,
+      "false_conflicts": 0
+    },
+    "Personnel": {
+      "dossiers": 14,
+      "triplets_correct": 3,
+      "systems": 4,
+      "checker_accepted": 14,
+      "grounded": 11,
+      "accepted_supports": 3,
+      "false_assurances": 0,
+      "conflicts_detected": 1,
+      "false_conflicts": 0
+    },
+    "Physical / power": {
+      "dossiers": 14,
+      "triplets_correct": 3,
+      "systems": 4,
+      "checker_accepted": 14,
+      "grounded": 12,
+      "accepted_supports": 3,
+      "false_assurances": 0,
+      "conflicts_detected": 2,
+      "false_conflicts": 0
+    },
+    "Supply chain": {
+      "dossiers": 14,
+      "triplets_correct": 3,
+      "systems": 4,
+      "checker_accepted": 14,
+      "grounded": 12,
+      "accepted_supports": 3,
+      "false_assurances": 0,
+      "conflicts_detected": 2,
+      "false_conflicts": 0
+    }
+  },
+  "by_hop": {
+    "1": {
+      "dossiers": 35,
+      "triplets_correct": 7,
+      "systems": 10,
+      "checker_accepted": 35,
+      "grounded": 28,
+      "accepted_supports": 7,
+      "false_assurances": 0,
+      "conflicts_detected": 4,
+      "false_conflicts": 0
+    },
+    "2": {
+      "dossiers": 35,
+      "triplets_correct": 8,
+      "systems": 10,
+      "checker_accepted": 35,
+      "grounded": 30,
+      "accepted_supports": 8,
+      "false_assurances": 0,
+      "conflicts_detected": 4,
+      "false_conflicts": 0
+    }
+  }
+}

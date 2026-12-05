@@ -75,6 +75,25 @@ Every arm starts from one shared draft: a model reads a dossier and returns the 
 
 `pipeline.evaluate` computes all five arms from stored responses and makes no model calls. It reads public dossiers only.
 
+## Collecting model responses
+
+`config/models.json` holds the four configurations: Claude Sonnet 5.5, Gemini 3.8 Flash, and Qwen3-8B with thinking off and on. Each entry fixes the model, its thinking setting and an output cap per stage; the open and blinded audits share one cap. The two Qwen entries share one pinned revision and one sampler and differ only in thinking.
+
+Install the extra for the model you want to run:
+
+```shell
+pip install -e ".[claude]"   # or ".[gemini]" or ".[qwen]"
+```
+
+Claude reads its credentials from `ant auth login` or `ANTHROPIC_API_KEY`. Gemini reads `GEMINI_API_KEY`. Qwen runs locally and downloads its weights from Hugging Face.
+
+```shell
+python -m missing_premise collect --config claude --limit 10
+python -m missing_premise collect --config qwen-off --seed 29 --limit 10
+```
+
+`collect` makes at most `--limit` new requests, then stops. Responses are appended to `runs/<config>/<seed>.jsonl`, one line per request, so a later call resumes where the last one ended and never repeats a request. A reply is stored with its status (`ok`, `refusal` or `truncation`), the model that served it, the request id and token usage. A request that fails in transit is not stored and is retried by the next call. Claude requests do not enable a fallback model, so a declined request is recorded as a refusal.
+
 ## Tests
 
 ```shell

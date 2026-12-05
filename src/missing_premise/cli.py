@@ -4,8 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
-from missing_premise import control, corpus, rules, scoring
+from missing_premise import control, corpus, pipeline, providers, rules, scoring
 from missing_premise.dossier import read_jsonl, write_json, write_jsonl
+from missing_premise.responses import Pending, Responses
 
 
 def load(data):
@@ -33,6 +34,34 @@ def replay(args):
     print(json.dumps(headline))
 
 
+def collect(args):
+    settings = providers.load_settings(args.settings)[args.config]
+    responses = Responses(args.runs / args.config / f"{args.seed}.jsonl")
+    dossiers = read_jsonl(args.dossiers)
+    client = None
+    made = complete = 0
+    for dossier in dossiers:
+        while True:
+            try:
+                pipeline.run(dossier, responses)
+                complete += 1
+                break
+            except Pending:
+                if made >= args.limit:
+                    break
+            pending = responses.pending.values()
+            request = next(item for item in pending if item["dossier"] == dossier["id"])
+            client = client or providers.build(settings)
+            reply = client.complete(
+                request["prompt"],
+                providers.output_cap(settings, request["stage"]),
+                providers.request_seed(args.seed, dossier["id"], request["stage"]),
+            )
+            responses.add(request, reply.pop("status"), reply.pop("text"), **reply)
+            made += 1
+    print(f"{made} new responses; {complete} of {len(dossiers)} dossiers complete")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="missing_premise")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -47,6 +76,17 @@ def main(argv=None):
     replay_parser.add_argument("--data", type=Path, default=Path("data"))
     replay_parser.add_argument("--results", type=Path, default=Path("results"))
     replay_parser.set_defaults(run=replay)
+
+    collect_parser = commands.add_parser(
+        "collect", help="request model responses that a run still needs"
+    )
+    collect_parser.add_argument("--config", required=True, help="a name in the settings file")
+    collect_parser.add_argument("--seed", type=int, default=17)
+    collect_parser.add_argument("--limit", type=int, default=1, help="most new requests to make")
+    collect_parser.add_argument("--dossiers", type=Path, default=Path("data/public.jsonl"))
+    collect_parser.add_argument("--runs", type=Path, default=Path("runs"))
+    collect_parser.add_argument("--settings", type=Path, default=Path("config/models.json"))
+    collect_parser.set_defaults(run=collect)
 
     args = parser.parse_args(argv)
     args.run(args)

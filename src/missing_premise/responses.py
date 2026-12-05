@@ -6,7 +6,7 @@ from pathlib import Path
 
 from missing_premise.dossier import read_jsonl
 
-STATUSES = ("ok", "refusal", "truncation", "transport")
+STATUSES = ("ok", "refusal", "truncation")
 
 
 class Pending(Exception):

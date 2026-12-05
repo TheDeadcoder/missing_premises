@@ -12,6 +12,9 @@ dependencies = ["z3-solver"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
+claude = ["anthropic"]
+gemini = ["google-genai"]
+qwen = ["torch", "transformers"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

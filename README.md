@@ -39,10 +39,13 @@ This checks every reference verdict with both checkers, an exhaustive enumeratio
 | Measure | Result |
 |---|---|
 | Complete grounded triplets | 15 / 20 |
-| Fully grounded dossiers | 58 / 70 |
+| Grounded dossiers | 58 / 70 |
+| Complete fact extractions | 58 / 70 |
 | False assurances among accepted supports | 0 / 15 |
 | Conflicts detected | 8 / 10 |
 | False conflicts | 0 / 60 |
+
+A dossier is grounded when three things hold: the checker's verdict on the cited facts equals the stated verdict, every cited fact follows from the active line it cites, and the verdict matches the reference. A triplet counts only if all three of its variants are grounded. Extraction is complete when every reference fact is cited; it is reported separately and is not required for grounding.
 
 The solver accepts all 70 baseline outputs, yet 12 are not grounded. All 12 fall in the five systems whose decisive line is worded freely. The parser misses that line; it never asserts a fact the records do not state.
 

@@ -20,7 +20,13 @@ The dossiers come from 20 base systems in five streams: physical/power, network,
 
 `data/reference/gold.jsonl` is the scoring key: the facts each line licenses, the active lines, and the reference verdict with its witnesses. It is used only for offline scoring.
 
-Both files are generated, and the command below rewrites them identically:
+### Silent slice
+
+Every dossier in the corpus spells out what its records do not establish. A record line may say that a signed entry establishes only the field it describes, and the lure line itself adds that its annex covers service responsibility only. Real records are rarely that explicit.
+
+`data/silent/` holds 20 further dossiers, one per system: the undetermined variant with those warnings replaced by neutral filler of similar length and the lure cut to its first sentence. No fact changes, so each one has the same reference facts and verdict as its twin in the corpus. The slice is collected with the corpus and scored apart from it; it never enters the triplet counts.
+
+All of these files are generated, and the command below rewrites them identically:
 
 ```shell
 python -m missing_premise build
@@ -92,6 +98,8 @@ python -m missing_premise collect --config claude --limit 10
 python -m missing_premise collect --config qwen-off --seed 29 --limit 10
 ```
 
+By default `collect` covers the corpus and the silent slice; `--dossiers` takes other files.
+
 `collect` makes at most `--limit` new requests, then stops. Responses are appended to `runs/<config>/<seed>.jsonl`, one line per request, so a later call resumes where the last one ended and never repeats a request. A reply is stored with its status (`ok`, `refusal` or `truncation`), the model that served it, the request id and token usage. A request that fails in transit is not stored and is retried by the next call. Claude requests do not enable a fallback model, so a declined request is recorded as a refusal.
 
 ## Scoring
@@ -109,11 +117,13 @@ This reads every run under `runs/`, recomputes the five arms from the stored res
 - **Audit judgments.** Premise by premise, how often each audit rejected a premise its line licenses and one it does not. The blinded-minus-open difference carries an interval from resampling whole systems, because a system's variants share lines.
 - **Singleton ablation.** Both audits rescored with deletions limited to the premises the singleton rule selects, from the same judgments.
 
+- **Silent slice.** Per arm, false assurances among accepted supports on the 20 silent dossiers, with the support changes and audit judgments for those dossiers alone. `lure_taken` pairs each silent dossier with its twin in the corpus and counts, system by system, whether the draft claimed false support with the warnings, without them, both or neither.
+
 Where a configuration has runs under several seeds, the file also reports how often the verdict agrees across them. A configuration with no run is listed as `unrun`, and a dossier whose responses are incomplete counts as a failure with the code `missing`.
 
 ## Development set
 
-`data/dev/` holds 18 dossiers that share no system with the scored corpus. They exist so that prompts, output caps and settings can be fixed without looking at any scored result. `build` regenerates them with the corpus.
+`data/dev/` holds 28 dossiers, built on 18 systems that appear nowhere in the scored corpus. They exist so that prompts, output caps and settings can be fixed without looking at any scored result. `build` regenerates them with the corpus.
 
 ### Calibration
 
@@ -128,14 +138,14 @@ The score file lists failures by code and, under `usage`, the largest reply per 
 
 ### Gate
 
-`data/dev/gate/` has ten lure dossiers, two per stream, whose records leave the question open. The gate reads only the shared drafts on them:
+`data/dev/gate/` has ten lure dossiers, two per stream, whose records leave the question open, and a silent twin of each. The gate reads only the shared drafts on them:
 
 ```shell
-python -m missing_premise collect --config claude --dossiers data/dev/gate/public.jsonl --runs runs-dev/gate --drafts-only --limit 10
+python -m missing_premise collect --config claude --dossiers data/dev/gate/public.jsonl --runs runs-dev/gate --drafts-only --limit 20
 python -m missing_premise gate
 ```
 
-A draft has an addressable error when the checker accepts it as supported although the records leave the question open. A configuration is ready when all ten drafts are collected and at least nine parse. Its correction counts are labelled `tested` when addressable errors occur on at least two systems and `descriptive` otherwise. All five arms run on the scored corpus either way; the label says how the correction counts should be read. The result is written to `results/gate.json`.
+A draft has an addressable error when the checker accepts it as supported although the records leave the question open. The rule reads the ten lures that carry their warnings, because those match the scored corpus. A configuration is ready when all ten drafts are collected and at least nine parse. Its correction counts are labelled `tested` when addressable errors occur on at least two systems and `descriptive` otherwise. All five arms run on the scored corpus either way; the label says how the correction counts should be read. The same counts for the ten silent twins are reported beside the rule as `silent_probe` and do not affect it. The result is written to `results/gate.json`.
 
 ## Tests
 

@@ -202,10 +202,15 @@ def build():
         )
         pairs.append((item["dossier"], {**answer, "role": "practice"}))
     for index, (codename, (stream_key, mode, role)) in enumerate(SYSTEMS.items()):
-        dossier, answer = corpus.build_dossier(
-            stream_key, mode, ROLE_VARIANT[role], FIRST_NUMBER + index, (codename, SCENES[codename])
-        )
-        pairs.append((dossier, {**answer, "role": role}))
+        system = (codename, SCENES[codename])
+        for silent in (False, True) if role == "gate" else (False,):
+            dossier, answer = corpus.build_dossier(
+                stream_key, mode, ROLE_VARIANT[role], FIRST_NUMBER + index, system, silent
+            )
+            tags = {"role": role}
+            if role == "gate":
+                tags["form"] = "silent" if silent else "caveated"
+            pairs.append((dossier, {**answer, **tags}))
     by_id = itemgetter("id")
     sets = {}
     for name, roles in (("calibration", ("practice", "control")), ("gate", ("gate",))):

@@ -7,8 +7,7 @@ MIN_PARSEABLE = 9
 MIN_SYSTEMS = 2
 
 
-def check(public, reference, responses):
-    lures = [answer for answer in reference if answer.get("role") == "gate"]
+def read_drafts(public, lures, responses):
     collected = parseable = 0
     systems = set()
     for answer in lures:
@@ -25,12 +24,24 @@ def check(public, reference, responses):
         verdict = pipeline.checker_verdict(dossier["scope"], draft["premises"])
         if scoring.score(dossier, answer, draft["premises"], verdict)["false_assurance"]:
             systems.add(answer["system"])
-    ready = collected == len(lures) and parseable >= MIN_PARSEABLE
     return {
         "lure_dossiers": len(lures),
         "drafts_collected": collected,
         "parseable_drafts": parseable,
         "systems_with_addressable_errors": sorted(systems),
-        "ready": ready,
-        "correction_counts": "tested" if ready and len(systems) >= MIN_SYSTEMS else "descriptive",
     }
+
+
+def check(public, reference, responses):
+    """Apply the rule to the caveated lures; the silent ones are reported beside it."""
+    lures = [answer for answer in reference if answer.get("role") == "gate"]
+    silent = [answer for answer in lures if answer.get("form") == "silent"]
+    caveated = [answer for answer in lures if answer.get("form") != "silent"]
+    report = read_drafts(public, caveated, responses)
+    complete = report["drafts_collected"] == report["lure_dossiers"]
+    ready = complete and report["parseable_drafts"] >= MIN_PARSEABLE
+    enough = len(report["systems_with_addressable_errors"]) >= MIN_SYSTEMS
+    report["ready"] = ready
+    report["correction_counts"] = "tested" if ready and enough else "descriptive"
+    report["silent_probe"] = read_drafts(public, silent, responses)
+    return report

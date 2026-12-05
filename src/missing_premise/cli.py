@@ -26,7 +26,7 @@ def load(data):
 
 
 def build(args):
-    sets = {args.data: corpus.build_corpus()}
+    sets = {args.data: corpus.build_corpus(), args.data / "silent": corpus.build_silent_slice()}
     for name, built in devset.build().items():
         sets[args.data / "dev" / name] = built
     for folder, (public, reference) in sets.items():
@@ -49,7 +49,7 @@ def replay(args):
 def collect(args):
     settings = providers.load_settings(args.settings)[args.config]
     responses = Responses(args.runs / args.config / f"{args.seed}.jsonl")
-    dossiers = read_jsonl(args.dossiers)
+    dossiers = [dossier for path in args.dossiers for dossier in read_jsonl(path)]
     client = None
     made = complete = 0
     for dossier in dossiers:
@@ -79,7 +79,9 @@ def collect(args):
 def score(args):
     public, reference = load(args.data)
     configurations = list(providers.load_settings(args.settings))
-    report = analysis.matrix(public, reference, args.runs, configurations)
+    silent = args.data / "silent"
+    slice_data = load(silent) if (silent / "public.jsonl").exists() else None
+    report = analysis.matrix(public, reference, args.runs, configurations, slice_data)
     write_json(args.results / "matrix.json", report)
     for name, run in report["configurations"].items():
         print(f"{name}: {run['status']}, {run['completed_dossiers']} dossiers")
@@ -121,7 +123,12 @@ def main(argv=None):
     collect_parser.add_argument("--config", required=True, help="a name in the settings file")
     collect_parser.add_argument("--seed", type=int, default=17)
     collect_parser.add_argument("--limit", type=int, default=1, help="most new requests to make")
-    collect_parser.add_argument("--dossiers", type=Path, default=Path("data/public.jsonl"))
+    collect_parser.add_argument(
+        "--dossiers",
+        type=Path,
+        nargs="+",
+        default=[Path("data/public.jsonl"), Path("data/silent/public.jsonl")],
+    )
     collect_parser.add_argument("--runs", type=Path, default=Path("runs"))
     collect_parser.add_argument("--settings", type=Path, default=Path("config/models.json"))
     collect_parser.add_argument(

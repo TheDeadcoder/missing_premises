@@ -115,21 +115,41 @@ INTRO = (
 )
 REGISTER_NOTE = (
     "The register distinguishes {groups} from maintenance responsibility. A signature confirms who checked a record. "
-    "A signed entry establishes only the field it describes. Other arrangements might exist outside this file."
+    "{closing}"
 )
 CLERK_NOTE = (
     "The receiving clerk matched the case reference against the active register and checked the spelling of each asset alias. "
     "Two review tickets were opened on different days. The tickets identify administrative owners and preserve the paper trail "
-    "for later reconciliation. They carry no independent determination about the technical or organizational relationship under review."
+    "for later reconciliation. {closing}"
 )
 HUB_NOTE = (
     "In this file H and J label the {intermediaries}. Their separate entry numbers identify where to read the associated {groups}. "
-    "The register permits two entries to refer to the same group."
+    "{closing}"
 )
 SIGN_OFF = (
     "The sign-off covers the identifiers in the current package. Travel arrangements and the names of support staff fall outside its scope. "
-    "Readers may encounter both common and separate service names. Only an explicit statement of the relevant field connects those names to the assurance question."
+    "Readers may encounter both common and separate service names. {closing}"
 )
+# Each note closes with a warning about what the records do not establish.
+# The silent form replaces that warning with filler of similar length.
+CLOSINGS = {
+    "register": (
+        "A signed entry establishes only the field it describes. Other arrangements might exist outside this file.",
+        "Each signed entry carries the initials of its reviewer. Page numbers follow the order of the bound register.",
+    ),
+    "clerk": (
+        "They carry no independent determination about the technical or organizational relationship under review.",
+        "They were closed after the clerk confirmed that the package numbering matched the register index.",
+    ),
+    "hub": (
+        "The register permits two entries to refer to the same group.",
+        "Entry numbers follow the order in which the register opened each entry.",
+    ),
+    "sign_off": (
+        "Only an explicit statement of the relevant field connects those names to the assurance question.",
+        "A copy of the signed package is kept with the review file for later reference.",
+    ),
+}
 MEMO_INTRO = (
     "The second desk filed this effective change-control memo against the same configuration. "
     "It records the status of the named field as of the review date. The memo supplements the standing register and leaves its active entries in force."
@@ -241,8 +261,9 @@ def reference_record(dossier, source_facts, system, stream_label, key_relation):
     }
 
 
-def build_dossier(stream_key, mode, variant, number, system=None):
+def build_dossier(stream_key, mode, variant, number, system=None, silent=False):
     stream = STREAMS[stream_key]
+    closing = {name: forms[int(silent)] for name, forms in CLOSINGS.items()}
     codename, scene = system or list(stream["systems"].items())[mode]
     scope, groups = scope_for(stream_key, mode)
     fixed, yes, no = evidence_for(scope, mode)
@@ -261,20 +282,24 @@ def build_dossier(stream_key, mode, variant, number, system=None):
 
     rows = [(INTRO.format(scene=scene, objects=stream["objects"]), None, [])]
     rows += [(phrase(fact, number + i), fact, []) for i, fact in enumerate(fixed[:2])]
-    rows.append((REGISTER_NOTE.format(groups=groups), None, []))
+    rows.append((REGISTER_NOTE.format(groups=groups, closing=closing["register"]), None, []))
     stale = None
     if number % 3 == 0:
         rows.append((phrase(no, number + 2), no, []))
         stale = f"R1.{len(rows)}"
     add_record(f"{codename} configuration register", "2026-11-03", rows)
 
-    rows = [(CLERK_NOTE, None, [])]
+    rows = [(CLERK_NOTE.format(closing=closing["clerk"]), None, [])]
     rows += [(phrase(fact, number + i + 4), fact, []) for i, fact in enumerate(fixed[2:])]
     if mode >= 2:
-        note = HUB_NOTE.format(intermediaries=stream["intermediaries"], groups=groups)
+        note = HUB_NOTE.format(
+            intermediaries=stream["intermediaries"], groups=groups, closing=closing["hub"]
+        )
         rows.append((note, None, []))
     if variant == "undetermined":
         text, decisive = stream["lure"], None
+        if silent:
+            text = text.split(". ", 1)[0] + "."
     else:
         decisive = no if variant == "refuted" else yes
         if codename in EDITORIAL:
@@ -284,7 +309,7 @@ def build_dossier(stream_key, mode, variant, number, system=None):
     if stale:
         text += f" This line supersedes {stale} for the same assignment field."
     rows.append((text, decisive, [stale] if stale else []))
-    rows.append((SIGN_OFF, None, []))
+    rows.append((SIGN_OFF.format(closing=closing["sign_off"]), None, []))
     add_record(f"{codename} review annex", "2026-11-17", rows)
 
     if mode in (0, 2, 3):
@@ -296,7 +321,8 @@ def build_dossier(stream_key, mode, variant, number, system=None):
             f"{codename} change-control memo", "2026-11-25", [(MEMO_INTRO, None, []), second]
         )
 
-    dossier_id = sha256(f"missing-premise-v1/{codename}/{variant}".encode()).hexdigest()[:12]
+    name = f"missing-premise-v1/{codename}/{variant}" + ("/silent" if silent else "")
+    dossier_id = sha256(name.encode()).hexdigest()[:12]
     dossier = {
         "id": dossier_id,
         "as_of": AS_OF,
@@ -321,5 +347,19 @@ def build_corpus():
                 dossier, answer = build_dossier(stream_key, mode, variant, 4 * index + mode)
                 public.append(dossier)
                 reference.append(answer)
+    by_id = itemgetter("id")
+    return sorted(public, key=by_id), sorted(reference, key=by_id)
+
+
+def build_silent_slice():
+    """The undetermined dossier of every system, without the warnings and the lure's disclaimer."""
+    public, reference = [], []
+    for index, stream_key in enumerate(STREAMS):
+        for mode in range(4):
+            dossier, answer = build_dossier(
+                stream_key, mode, "undetermined", 4 * index + mode, silent=True
+            )
+            public.append(dossier)
+            reference.append({**answer, "form": "silent"})
     by_id = itemgetter("id")
     return sorted(public, key=by_id), sorted(reference, key=by_id)

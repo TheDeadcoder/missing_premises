@@ -3,10 +3,10 @@ import shutil
 from pathlib import Path
 
 import pytest
+from simulation import simulate
 
-from missing_premise import analysis, cli, logic, pipeline
-from missing_premise.dossier import line_texts, read_jsonl
-from missing_premise.responses import Pending, Responses
+from missing_premise import analysis, cli
+from missing_premise.dossier import read_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = str(ROOT / "config" / "models.json")
@@ -18,63 +18,10 @@ def loaded():
     return cli.load(ROOT / "data")
 
 
-def simulate(loaded, path, lured=LURED, skip=(), broken=()):
-    """Answer every request from the reference file.
-
-    The drafter is exact, except that on the undetermined variant of each lured system it adds
-    the missing decisive premise and claims support. The blinded judge accepts a premise only
-    when its cited line licenses it; the open judge accepts everything.
-    """
-    public, reference = loaded
-    by_id = {answer["id"]: answer for answer in reference}
-
-    def draft(answer):
-        terms = [
-            {"atom": fact, "line": line_id}
-            for line_id in answer["active"]
-            for fact in answer["source_facts"][line_id]
-        ]
-        verdict = answer["variant"]
-        if answer["system"] in lured and verdict == "undetermined":
-            empty_line = next(line for line in answer["active"] if not answer["source_facts"][line])
-            terms.append({"atom": answer["key_relation"], "line": empty_line})
-            verdict = "supported"
-        return json.dumps({"facts": terms, "verdict": verdict})
-
-    def reply(request):
-        answer = by_id[request["dossier"]]
-        dossier = public[answer["id"]]
-        if answer["system"] in broken:
-            return "not json"
-        if not request["stage"].startswith(("open", "blind")):
-            return draft(answer)
-        shown = json.loads(request["prompt"].split("\n\n", 1)[1])
-        lines = [k for k, text in line_texts(dossier).items() if text == shown["cited_span"]]
-        licensed = any(
-            logic.entails(dossier["scope"], answer["source_facts"][line], shown["premise"])
-            for line in lines
-        )
-        accepted = licensed or request["stage"].startswith("open")
-        return json.dumps({"judgment": "entailed" if accepted else "insufficient"})
-
-    responses = Responses(path)
-    for dossier in public.values():
-        if by_id[dossier["id"]]["system"] in skip:
-            continue
-        while True:
-            try:
-                pipeline.run(dossier, responses)
-                break
-            except Pending:
-                for request in list(responses.pending.values()):
-                    responses.add(request, "ok", reply(request))
-    return path
-
-
 @pytest.fixture(scope="module")
 def runs(loaded, tmp_path_factory):
     root = tmp_path_factory.mktemp("runs")
-    first = simulate(loaded, root / "qwen-off" / "17.jsonl")
+    first = simulate(loaded, root / "qwen-off" / "17.jsonl", lured=LURED)
     for seed in (29, 47):
         shutil.copy(first, root / "qwen-off" / f"{seed}.jsonl")
     simulate(loaded, root / "claude" / "17.jsonl", lured=(), skip=("Elm",), broken=("Moss",))

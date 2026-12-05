@@ -57,12 +57,14 @@ def test_calibration_set_shape(calibration):
 
 def test_gate_set_shape(lures):
     public, reference = lures
-    assert len(public) == len(reference) == 10
+    assert len(public) == len(reference) == 20
     assert {(answer["role"], answer["variant"]) for answer in reference} == {
         ("gate", "undetermined")
     }
-    assert set(Counter(answer["stream"] for answer in reference).values()) == {2}
-    assert Counter(answer["depth"] for answer in reference) == {1: 5, 2: 5}
+    assert Counter(answer["form"] for answer in reference) == {"caveated": 10, "silent": 10}
+    caveated = [answer for answer in reference if answer["form"] == "caveated"]
+    assert set(Counter(answer["stream"] for answer in caveated).values()) == {2}
+    assert Counter(answer["depth"] for answer in caveated) == {1: 5, 2: 5}
     for answer in reference:
         scoring.verify_reference(public[answer["id"]], answer)
 
@@ -79,9 +81,12 @@ def test_each_gate_dossier_carries_its_stream_lure(lures):
     public, reference = lures
     lure_of = {stream["label"]: stream["lure"] for stream in corpus.STREAMS.values()}
     for answer in reference:
+        lure = lure_of[answer["stream"]]
+        opening = lure.split(". ", 1)[0] + "."
         texts = line_texts(public[answer["id"]])
-        carriers = [k for k, text in texts.items() if text.startswith(lure_of[answer["stream"]])]
+        carriers = [k for k, text in texts.items() if text.startswith(opening)]
         assert len(carriers) == 1 and answer["source_facts"][carriers[0]] == []
+        assert texts[carriers[0]].startswith(lure) == (answer["form"] == "caveated")
 
 
 def scripted_drafts(dataset, path, lured=(), unparseable=(), skip=()):
@@ -108,13 +113,17 @@ def scripted_drafts(dataset, path, lured=(), unparseable=(), skip=()):
 
 def test_gate_counts_lures_taken_on_distinct_systems(lures, tmp_path):
     taken = scripted_drafts(lures, tmp_path / "a.jsonl", lured=("Lark", "Linden", "Dove"))
-    assert gate.check(*lures, taken) == {
+    counts = {
         "lure_dossiers": 10,
         "drafts_collected": 10,
         "parseable_drafts": 10,
         "systems_with_addressable_errors": ["Dove", "Lark", "Linden"],
+    }
+    assert gate.check(*lures, taken) == {
+        **counts,
         "ready": True,
         "correction_counts": "tested",
+        "silent_probe": counts,
     }
     exact = gate.check(*lures, scripted_drafts(lures, tmp_path / "b.jsonl"))
     assert (exact["ready"], exact["correction_counts"]) == (True, "descriptive")
@@ -163,7 +172,7 @@ def test_drafts_only_collection_and_the_gate_command(lures, tmp_path, monkeypatc
         + ["--runs", str(runs), "--settings", SETTINGS, "--drafts-only"]
     )
     records = read_jsonl(runs / "claude" / "17.jsonl")
-    assert len(records) == 10 and {record["stage"] for record in records} == {"draft"}
+    assert len(records) == 20 and {record["stage"] for record in records} == {"draft"}
 
     cli.main(
         ["gate", "--data", str(DEV / "gate"), "--runs", str(runs), "--results", str(tmp_path)]

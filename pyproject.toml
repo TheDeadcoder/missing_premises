@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Audit whether source records support the premises behind a solver-checked claim."
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = ["z3-solver"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]

@@ -26,6 +26,28 @@ Both files are generated, and the command below rewrites them identically:
 python -m missing_premise build
 ```
 
+## Replay
+
+```shell
+python -m missing_premise replay
+```
+
+This checks every reference verdict with both checkers, an exhaustive enumeration and a separate Z3 encoding, then scores a rules baseline and writes two files to `results/`.
+
+`rules.json` holds the baseline, a parser that knows the common sentence templates and reads only the public dossiers:
+
+| Measure | Result |
+|---|---|
+| Complete grounded triplets | 15 / 20 |
+| Fully grounded dossiers | 58 / 70 |
+| False assurances among accepted supports | 0 / 15 |
+| Conflicts detected | 8 / 10 |
+| False conflicts | 0 / 60 |
+
+The solver accepts all 70 baseline outputs, yet 12 are not grounded. All 12 fall in the five systems whose decisive line is worded freely. The parser misses that line; it never asserts a fact the records do not state.
+
+`constructed_control.json` shows the failure the project is about, on a deliberately injected premise. A record says two support contracts are with different resellers. Asserting from that line that the two manufacturers differ makes the claim supported in all 12 remaining worlds. Without the assertion, 12 worlds pass and 6 fail, so the claim is undetermined.
+
 ## Tests
 
 ```shell

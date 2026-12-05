@@ -16,6 +16,16 @@ def write_jsonl(path, rows):
     path.write_text(text, encoding="utf8")
 
 
+def write_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf8")
+
+
+def line_texts(dossier):
+    return {line["id"]: line["text"] for record in dossier["records"] for line in record["lines"]}
+
+
 def active_lines(dossier):
     eligible = [
         line

@@ -59,6 +59,22 @@ Auditing only these premises and deleting the ones that fail gives the same verd
 
 The simpler rule, auditing the premises whose single removal changes the verdict, misses redundant proofs. If a draft asserts that two makers differ and also names a different maker for each, removing any one of the three assertions leaves the claim supported, so that rule audits none of them. `constructed_control.json` records this case under `redundant_draft`.
 
+## The five arms
+
+Every arm starts from one shared draft: a model reads a dossier and returns the facts it found, each citing one line, followed by a verdict. A fact that cites a retired line is dropped from the premises and counted; the public `supersedes` tag decides which lines are retired.
+
+| Arm | Verdict comes from |
+|---|---|
+| Direct | The draft's own stated verdict |
+| Draft + checker | The checker's verdict on the draft's premises |
+| Whole-dossier repair | *m* revisions in sequence, each shown the dossier, the previous answer and the checker's verdict |
+| Open audit | One fresh call per screened premise, shown the premise, the text of its cited line and the question |
+| Blinded audit | The same call without the question |
+
+*m* is the number of screened premises in the draft, so the three follow-up arms make the same number of calls. Both audits use one instruction and hide the draft's verdict, the rest of the dossier and the other premises. A premise judged anything other than entailed is deleted, and the checker runs again on what remains.
+
+`pipeline.evaluate` computes all five arms from stored responses and makes no model calls. It reads public dossiers only.
+
 ## Tests
 
 ```shell

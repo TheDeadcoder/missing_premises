@@ -38,6 +38,8 @@ def is_valid(scope, fact):
         names = ["A", "B", "U", "V"]
     else:
         return False
+    if left in GROUPS and right in GROUPS:
+        return False
     return left in names and right in names
 
 

@@ -141,6 +141,7 @@ def test_atom_validation():
     assert not logic.is_valid(scope, ["DEP", "maker", "H", "A"])
     assert not logic.is_valid(scope, ["EQ", "family", "H", "U"])
     assert not logic.is_valid(scope, ["EQ", "owner", "A", "B"])
+    assert not logic.is_valid(scope, ["NE", "maker", "U", "V"])
     assert not logic.is_valid(scope, ["IMPLIES", "maker", "A", "B"])
     assert not logic.is_valid(scope, ["EQ", "maker", "A"])
     assert not logic.is_valid(scope, "EQ maker A B")

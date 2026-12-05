@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from missing_premise import cli, providers
+from missing_premise import cli, pipeline, providers
 from missing_premise.dossier import read_jsonl, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,21 +46,23 @@ def claude(stop_reason, **kwargs):
     return providers.Claude(SETTINGS["claude"], SimpleNamespace(messages=messages)), messages
 
 
-def gemini(status, text="{}"):
-    interaction = SimpleNamespace(
-        status=status,
-        output_text=text,
-        errors=None,
-        model="gemini-3.8-flash",
-        id="int_1",
-        usage=SimpleNamespace(
-            total_input_tokens=900, total_output_tokens=40, total_thought_tokens=12
+def gemini(finish, text="{}", blocked=None):
+    candidate = SimpleNamespace(finish_reason=SimpleNamespace(name=finish))
+    response = SimpleNamespace(
+        candidates=[] if blocked else [candidate],
+        prompt_feedback=SimpleNamespace(block_reason=SimpleNamespace(name=blocked))
+        if blocked
+        else None,
+        text=text,
+        model_version="gemini-3.8-flash",
+        response_id="resp_1",
+        usage_metadata=SimpleNamespace(
+            prompt_token_count=900, candidates_token_count=40, thoughts_token_count=12
         ),
     )
-    interactions = Recorder(interaction)
-    return providers.Gemini(
-        SETTINGS["gemini"], SimpleNamespace(interactions=interactions)
-    ), interactions
+    recorder = Recorder(response)
+    models = SimpleNamespace(generate_content=recorder.create)
+    return providers.Gemini(SETTINGS["gemini"], SimpleNamespace(models=models)), recorder
 
 
 def test_claude_request_carries_the_settings_and_nothing_else():
@@ -100,22 +102,26 @@ def test_claude_statuses():
 
 
 def test_gemini_request_and_statuses():
-    client, interactions = gemini("completed", text='{"facts": []}')
+    client, recorder = gemini("STOP", text='{"facts": []}')
     reply = client.complete("the prompt", 2048)
-    assert interactions.calls == [
+    assert recorder.calls == [
         {
             "model": "gemini-3.8-flash",
-            "input": "the prompt",
-            "generation_config": {"max_output_tokens": 2048, "thinking_level": "low"},
+            "contents": "the prompt",
+            "config": {"max_output_tokens": 2048, "thinking_config": {"thinking_level": "low"}},
         }
     ]
-    assert (reply["status"], reply["text"], reply["finish"]) == ("ok", '{"facts": []}', "completed")
+    assert (reply["status"], reply["text"], reply["finish"]) == ("ok", '{"facts": []}', "STOP")
     assert reply["usage"] == {"input_tokens": 900, "output_tokens": 40, "thinking_tokens": 12}
-    assert (reply["model"], reply["request_id"]) == ("gemini-3.8-flash", "int_1")
+    assert (reply["model"], reply["request_id"]) == ("gemini-3.8-flash", "resp_1")
 
-    assert gemini("incomplete")[0].complete("p", 8)["status"] == "truncation"
+    assert gemini("MAX_TOKENS", text=None)[0].complete("p", 8)["status"] == "truncation"
+    declined = gemini("SAFETY", text="partial")[0].complete("p", 8)
+    assert (declined["status"], declined["text"], declined["finish"]) == ("refusal", "", "SAFETY")
+    blocked = gemini("STOP", blocked="PROHIBITED_CONTENT")[0].complete("p", 8)
+    assert (blocked["status"], blocked["finish"]) == ("refusal", "PROHIBITED_CONTENT")
     with pytest.raises(RuntimeError):
-        gemini("failed")[0].complete("p", 8)
+        gemini("MALFORMED_RESPONSE")[0].complete("p", 8)
 
 
 def test_local_output_is_split_into_thinking_and_answer():
@@ -174,9 +180,7 @@ def test_collect_makes_bounded_requests_and_resumes(tmp_path, monkeypatch):
         def complete(self, prompt, max_output_tokens, seed):
             seen.append((max_output_tokens, seed))
             text = (
-                draft
-                if "Return one JSON object with two keys" in prompt
-                else '{"judgment": "entailed"}'
+                draft if prompt.startswith(pipeline.prompts.DRAFT) else '{"judgment": "entailed"}'
             )
             return {"status": "ok", "text": text, "model": "scripted"}
 

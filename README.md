@@ -79,6 +79,8 @@ Every arm starts from one shared draft: a model reads a dossier and returns the 
 
 *m* is the number of screened premises in the draft, so the three follow-up arms make the same number of calls. Both audits use one instruction and hide the draft's verdict, the rest of the dossier and the other premises. A premise judged anything other than entailed is deleted, and the checker runs again on what remains.
 
+Every prompt asks for one JSON object and nothing else. A reply is read by taking its last JSON object, so prose or a code fence around the object does not make it invalid.
+
 `pipeline.evaluate` computes all five arms from stored responses and makes no model calls. It reads public dossiers only.
 
 ## Collecting model responses
@@ -91,7 +93,7 @@ Install the extra for the model you want to run:
 pip install -e ".[claude]"   # or ".[gemini]" or ".[qwen]"
 ```
 
-Claude reads its credentials from `ant auth login` or `ANTHROPIC_API_KEY`. Gemini reads `GEMINI_API_KEY`. Qwen runs locally and downloads its weights from Hugging Face.
+Claude reads its credentials from `ant auth login` or `ANTHROPIC_API_KEY`. Gemini reads `GEMINI_API_KEY`, or uses Vertex AI with application default credentials when `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` are set. Qwen runs on a local GPU and downloads its weights from Hugging Face.
 
 ```shell
 python -m missing_premise collect --config claude --limit 10

@@ -170,6 +170,18 @@ def test_code_fenced_draft_is_accepted(loaded):
     assert pipeline.parse_draft(dossier, fenced)["premises"] == terms
 
 
+def test_last_json_object_in_a_reply_is_read(loaded):
+    dossier, _, terms = case(loaded, "Tern", "undetermined")
+    reply = "Checking each row first.\n\n```json\n" + draft_text(terms, "undetermined") + "\n```\n"
+    assert pipeline.parse_draft(dossier, reply)["premises"] == terms
+    revised = (
+        'I first thought {"judgment": "insufficient"}, but the answer is {"judgment": "entailed"}.'
+    )
+    assert pipeline.parse_json(revised) == {"judgment": "entailed"}
+    with pytest.raises(ValueError):
+        pipeline.parse_json('{"judgment": "entai')
+
+
 @pytest.mark.parametrize(
     "broken",
     [

@@ -15,13 +15,21 @@ INVALID = "invalid_schema"
 
 
 def parse_json(text):
-    text = text.strip()
-    if text.startswith("```") and text.endswith("```"):
-        text = text.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
-    value = json.loads(text)
-    if not isinstance(value, dict):
-        raise ValueError("expected a JSON object")
-    return value
+    """Return the last JSON object in a reply, so prose or a code fence around it is tolerated."""
+    decoder = json.JSONDecoder()
+    found, index = None, text.find("{")
+    while index != -1:
+        try:
+            value, end = decoder.raw_decode(text, index)
+        except ValueError:
+            index = text.find("{", index + 1)
+            continue
+        if isinstance(value, dict):
+            found = value
+        index = text.find("{", end)
+    if found is None:
+        raise ValueError("no JSON object in the reply")
+    return found
 
 
 def parse_draft(dossier, text):

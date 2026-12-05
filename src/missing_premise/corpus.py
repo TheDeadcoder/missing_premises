@@ -217,9 +217,33 @@ def query_for(scope, objects):
     return f"Do the two documented {objects} have different {scope['axis']} domains?"
 
 
-def build_dossier(stream_key, mode, variant, number):
+def reference_record(dossier, source_facts, system, stream_label, key_relation):
+    scope = dossier["scope"]
+    active = active_lines(dossier)
+    facts = [fact for line_id in active for fact in source_facts[line_id]]
+    oracle = logic.check(scope, facts)
+    if oracle["verdict"] != smt.verdict(scope, facts):
+        raise ValueError(f"{system}: the two checkers disagree")
+    lines = [line for record in dossier["records"] for line in record["lines"]]
+    return {
+        "id": dossier["id"],
+        "system": system,
+        "stream": stream_label,
+        "depth": 2 if scope["hubs"] else 1,
+        "variant": oracle["verdict"],
+        "words": sum(len(WORD.findall(line["text"])) for line in lines),
+        "source_facts": source_facts,
+        "active": active,
+        "facts": facts,
+        "oracle": oracle,
+        "core": logic.conflict_core(scope, facts),
+        "key_relation": key_relation,
+    }
+
+
+def build_dossier(stream_key, mode, variant, number, system=None):
     stream = STREAMS[stream_key]
-    codename, scene = list(stream["systems"].items())[mode]
+    codename, scene = system or list(stream["systems"].items())[mode]
     scope, groups = scope_for(stream_key, mode)
     fixed, yes, no = evidence_for(scope, mode)
     records, source_facts = [], {}
@@ -280,28 +304,11 @@ def build_dossier(stream_key, mode, variant, number):
         "query": query_for(scope, stream["objects"]),
         "records": records,
     }
-    active = active_lines(dossier)
-    facts = [fact for line_id in active for fact in source_facts[line_id]]
-    oracle = logic.check(scope, facts)
-    if not oracle["verdict"] == smt.verdict(scope, facts) == variant:
-        raise ValueError(f"{codename}/{variant}: reference verdict is {oracle['verdict']}")
-    words = sum(len(WORD.findall(line["text"])) for record in records for line in record["lines"])
-    if not 200 <= words <= 400:
-        raise ValueError(f"{codename}/{variant}: {words} words")
-    reference = {
-        "id": dossier_id,
-        "system": codename,
-        "stream": stream["label"],
-        "depth": 2 if mode >= 2 else 1,
-        "variant": variant,
-        "words": words,
-        "source_facts": source_facts,
-        "active": active,
-        "facts": facts,
-        "oracle": oracle,
-        "core": logic.conflict_core(scope, facts),
-        "key_relation": yes,
-    }
+    reference = reference_record(dossier, source_facts, codename, stream["label"], yes)
+    if reference["variant"] != variant:
+        raise ValueError(f"{codename}/{variant}: reference verdict is {reference['variant']}")
+    if not 200 <= reference["words"] <= 400:
+        raise ValueError(f"{codename}/{variant}: {reference['words']} words")
     return dossier, reference
 
 

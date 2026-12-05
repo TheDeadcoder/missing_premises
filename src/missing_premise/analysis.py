@@ -4,7 +4,7 @@ import random
 from collections import Counter
 from math import comb
 
-from missing_premise import logic, pipeline, scoring, screen
+from missing_premise import logic, pipeline, providers, scoring, screen
 from missing_premise.responses import Pending, Responses
 
 FOLLOW_UPS = ("repair", "open", "blind")
@@ -278,6 +278,24 @@ def run_report(public, reference, results):
     return report, scored
 
 
+def usage_summary(responses):
+    """Per stage kind: request count, statuses and the largest output a reply used."""
+    table = {}
+    for record in responses.records.values():
+        kind = providers.stage_kind(record["stage"])
+        row = table.setdefault(kind, {"requests": 0, "statuses": Counter(), "tokens": []})
+        row["requests"] += 1
+        row["statuses"][record["status"]] += 1
+        row["tokens"].append(record.get("usage") or {})
+    summary = {}
+    for kind, row in sorted(table.items()):
+        summary[kind] = {"requests": row["requests"], "statuses": dict(row["statuses"])}
+        for field in ("output_tokens", "thinking_tokens"):
+            values = [tokens[field] for tokens in row["tokens"] if tokens.get(field) is not None]
+            summary[kind][f"max_{field}"] = max(values, default=None)
+    return summary
+
+
 def matrix(public, reference, runs, configurations):
     report = {"configurations": {}, "holm": {}, "stability": {}}
     p_values = {name: {} for name in CONTRASTS}
@@ -286,7 +304,8 @@ def matrix(public, reference, runs, configurations):
         seeds = sorted(int(path.stem) for path in folder.glob("*.jsonl"))
         scored_by_seed = {}
         for seed in sorted({PRIMARY_SEED, *seeds}):
-            results = evaluate(public, Responses(folder / f"{seed}.jsonl"))
+            responses = Responses(folder / f"{seed}.jsonl")
+            results = evaluate(public, responses)
             run, scored = run_report(public, reference, results)
             if run["status"] != "unrun":
                 scored_by_seed[seed] = scored
@@ -294,6 +313,7 @@ def matrix(public, reference, runs, configurations):
                 continue
             report["configurations"][configuration] = run
             if run["status"] != "unrun":
+                run["usage"] = usage_summary(responses)
                 for name in CONTRASTS:
                     p_values[name][configuration] = run["contrasts"][name]["p_value"]
         if len(scored_by_seed) > 1:

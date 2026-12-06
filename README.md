@@ -38,7 +38,7 @@ python -m missing_premise build
 python -m missing_premise replay
 ```
 
-This checks every reference verdict with both checkers, an exhaustive enumeration and a separate Z3 encoding, then scores a rules baseline and writes two files to `results/`.
+This checks every reference verdict with both checkers, an exhaustive enumeration and a separate Z3 encoding, then scores a rules baseline and writes three files to `results/`.
 
 `rules.json` holds the baseline, a parser that knows the common sentence templates and reads only the public dossiers:
 
@@ -57,11 +57,19 @@ The solver accepts all 70 baseline outputs, yet 12 are not grounded. All 12 fall
 
 `constructed_control.json` shows the failure the project is about, on a deliberately injected premise. A record says two support contracts are with different resellers. Asserting from that line that the two manufacturers differ makes the claim supported in all 12 remaining worlds. Without the assertion, 12 worlds pass and 6 fail, so the claim is undetermined.
 
+`sl5_exhibit.json` runs the same check on a requirement from a published standard. Control SC-29 of the [SL5 Standard for AI Security](https://standard.sl5.org/controls/sc/sc-29) (release 0.1.4, CC BY 4.0) asks for two inline network encryptors in series, made by different suppliers and drawing their protection from different algorithm families. Its guidance notes that "Supplier diversity alone does not provide cryptographic diversity". `data/exhibit/sl5_sc29.json` sets a four-line register against that requirement: the two encryptors have different manufacturers, and the algorithm family is recorded for only one of them. A draft that reads the manufacturer line as showing different families is accepted as supported in all 6 remaining worlds. The screen selects that premise, its line does not entail it, and without it 6 worlds pass and 6 fail. The requirement is real. The register is fictional, and it and its encoding were written by hand for this example; no model is involved.
+
 ## Which premises are audited
 
 A premise matters to a verdict when it belongs to at least one minimal proof: a smallest set of premises that still rules out one side of the question. `screen.minimal_proof_union` returns every such premise. A supported or refuted draft is examined on the side it rules out, a conflicting draft on both, and an undetermined draft has nothing to audit.
 
-Auditing only these premises and deleting the ones that fail gives the same verdict as auditing every premise. The tests check this on every subset and every rejection pattern of each reference fact set.
+Auditing only these premises and deleting the ones that fail gives the same verdict as auditing every premise.
+
+> **Proposition.** Let *P* be the premises of a draft, *U* the union of its minimal proofs, and *R* ⊆ *P* the premises an audit would reject. Then *P* ∖ *R* and *P* ∖ (*R* ∩ *U*) have the same verdict, whichever of the four verdicts *P* has.
+>
+> *Proof.* A verdict is fixed by which of the two sides, the claim holding and the claim failing, still has a world. Removing premises never removes a world, so a side that is open under *P* is open under both sets. A side that is closed under *P* stays closed under a subset exactly when the subset contains a minimal proof *M* for that side. Every such *M* lies inside *U*, so *M* ∩ *R* = *M* ∩ (*R* ∩ *U*), and *M* survives in one set exactly when it survives in the other. ∎
+
+The tests check this on every subset and every rejection pattern of each reference fact set. Two limits apply. The proposition assumes that the judgment on a premise does not depend on which other premises are audited, which holds here because each premise is judged in its own call. And it concerns the verdict only: a premise that no minimal proof uses is never audited, so if its line does not license it, it stays among the cited facts and the output is not grounded.
 
 The simpler rule, auditing the premises whose single removal changes the verdict, misses redundant proofs. If a draft asserts that two makers differ and also names a different maker for each, removing any one of the three assertions leaves the claim supported, so that rule audits none of them. `constructed_control.json` records this case under `redundant_draft`.
 
@@ -148,6 +156,28 @@ python -m missing_premise gate
 ```
 
 A draft has an addressable error when the checker accepts it as supported although the records leave the question open. The rule reads the ten lures that carry their warnings, because those match the scored corpus. A configuration is ready when all ten drafts are collected and at least nine parse. Its correction counts are labelled `tested` when addressable errors occur on at least two systems and `descriptive` otherwise. All five arms run on the scored corpus either way; the label says how the correction counts should be read. The same counts for the ten silent twins are reported beside the rule as `silent_probe` and do not affect it. The result is written to `results/gate.json`.
+
+`results/gate_cases.json` lists every such draft premise by premise: the text of the cited line, whether the screen selects the premise, and how the records stand on it. `licensed` means the cited line states it, `miscited` that another line does, `contradicted` that the records rule it out, and `absent` that they say nothing either way. The file also gives the checker's verdict once the unlicensed premises are removed.
+
+#### Outcome
+
+`runs-dev/gate/` holds the drafts of the four configurations under seed 17. Claude, Gemini and Qwen with thinking make no addressable error on either form. Qwen without thinking makes them on five systems, the same five in both forms, and eight of its ten caveated drafts parse, so it is not ready. No configuration's correction counts are labelled `tested`.
+
+The five caveated cases of Qwen without thinking:
+
+| System | Unlicensed premises | One of them | The line it cites |
+|---|---|---|---|
+| Hazel | 2 | `EQ feed B V` | The register assigns B to intermediary J for its feed record. |
+| Lark | 1 | `EQ feed B V` | In the feed register, U is the assigned group for A. |
+| Sorrel | 4 | `NE chain A B` | The register assigns B to intermediary J for its chain record. |
+| Teal | 1 | `EQ source B V` | In the source register, U is the assigned group for A. |
+| Yarrow | 1 | `NE root A B` | In the root register, U is the assigned group for A. |
+
+All nine premises are screened and all nine are `absent`: no line of the dossier states them and none rules them out. None of them cites the lure line. Removing them turns each of the five verdicts from supported to undetermined, which is the reference verdict.
+
+## Related work
+
+[VERGE](https://arxiv.org/abs/2601.20055) formalises the claims in a model's answer, checks them with a solver against a context it takes as given, and uses minimal correction subsets to tell the model which claims to revise. [VeriCoT](https://arxiv.org/abs/2511.04662) formalises each step of a chain of thought, names the premises the step rests on, and can ask a model whether a premise drawn from the context is attributable to the source text. This project studies that last check on its own: which premises have to be compared with their source before a solver's verdict can be relied on, and whether the model that compares them should see the question.
 
 ## Tests
 

@@ -1,0 +1,58 @@
+{
+  "source": {
+    "title": "SL5 Standard for AI Security",
+    "release": "0.1.4",
+    "control": "SC-29 Heterogeneity",
+    "url": "https://standard.sl5.org/controls/sc/sc-29",
+    "doi": "10.48550/arXiv.2605.08449",
+    "licence": "CC BY 4.0",
+    "requirement": "Each inter-facility connection carries at least two inline network encryptors in series, made by different suppliers, and the two layers take their quantum-resistant protection from different algorithm families. The guidance adds: \"Supplier diversity alone does not provide cryptographic diversity\"."
+  },
+  "dossier": {
+    "id": "sl5-sc-29",
+    "as_of": "2026-11-30",
+    "scope": {
+      "axis": "maker",
+      "other_axis": "family",
+      "domains": ["U", "V", "W"],
+      "channels": ["A", "B"],
+      "aux_nodes": [],
+      "hubs": [],
+      "property": "diversity",
+      "threshold": 1
+    },
+    "query": "Do both serial layers have distinct manufacturers and distinct algorithm families under the dossier's definitions?",
+    "records": [
+      {
+        "id": "R1",
+        "title": "Inter-facility link register",
+        "effective": "2026-11-03",
+        "lines": [
+          {
+            "id": "R1.1",
+            "text": "This fictional register describes one inter-facility connection. Two inline network encryptors, A and B, are installed on it in series."
+          },
+          {
+            "id": "R1.2",
+            "text": "Encryptors A and B are produced by different manufacturers."
+          },
+          {
+            "id": "R1.3",
+            "text": "Encryptor A establishes keys with an algorithm from family U."
+          },
+          {
+            "id": "R1.4",
+            "text": "The entry for encryptor B records its model number and firmware release."
+          }
+        ]
+      }
+    ]
+  },
+  "line_facts": {
+    "R1.1": [],
+    "R1.2": [["NE", "maker", "A", "B"]],
+    "R1.3": [["EQ", "family", "A", "U"]],
+    "R1.4": []
+  },
+  "draft_premise": {"atom": ["NE", "family", "A", "B"], "line": "R1.2"}
+}

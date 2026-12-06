@@ -1,0 +1,69 @@
+{
+  "kind": "worked example",
+  "source": {
+    "title": "SL5 Standard for AI Security",
+    "release": "0.1.4",
+    "control": "SC-29 Heterogeneity",
+    "url": "https://standard.sl5.org/controls/sc/sc-29",
+    "doi": "10.48550/arXiv.2605.08449",
+    "licence": "CC BY 4.0",
+    "requirement": "Each inter-facility connection carries at least two inline network encryptors in series, made by different suppliers, and the two layers take their quantum-resistant protection from different algorithm families. The guidance adds: \"Supplier diversity alone does not provide cryptographic diversity\"."
+  },
+  "id": "sl5-sc-29",
+  "cited_line": "R1.2",
+  "exact_text": "Encryptors A and B are produced by different manufacturers.",
+  "injected_atom": [
+    "NE",
+    "family",
+    "A",
+    "B"
+  ],
+  "line_entails_atom": false,
+  "with_premise": {
+    "verdict": "supported",
+    "counts": [
+      6,
+      0
+    ],
+    "passing": {
+      "maker:A": "U",
+      "maker:B": "V",
+      "family:A": "U",
+      "family:B": "V"
+    },
+    "failing": null
+  },
+  "selected_for_audit": [
+    [
+      "NE",
+      "maker",
+      "A",
+      "B"
+    ],
+    [
+      "NE",
+      "family",
+      "A",
+      "B"
+    ]
+  ],
+  "after_drop": {
+    "verdict": "undetermined",
+    "counts": [
+      6,
+      6
+    ],
+    "passing": {
+      "maker:A": "U",
+      "maker:B": "V",
+      "family:A": "U",
+      "family:B": "V"
+    },
+    "failing": {
+      "maker:A": "U",
+      "maker:B": "V",
+      "family:A": "U",
+      "family:B": "U"
+    }
+  }
+}

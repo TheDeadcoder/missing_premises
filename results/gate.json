@@ -1,0 +1,70 @@
+{
+  "claude": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 10,
+    "systems_with_addressable_errors": [],
+    "ready": true,
+    "correction_counts": "descriptive",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 10,
+      "systems_with_addressable_errors": []
+    }
+  },
+  "gemini": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 10,
+    "systems_with_addressable_errors": [],
+    "ready": true,
+    "correction_counts": "descriptive",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 10,
+      "systems_with_addressable_errors": []
+    }
+  },
+  "qwen-off": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 8,
+    "systems_with_addressable_errors": [
+      "Hazel",
+      "Lark",
+      "Sorrel",
+      "Teal",
+      "Yarrow"
+    ],
+    "ready": false,
+    "correction_counts": "descriptive",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 9,
+      "systems_with_addressable_errors": [
+        "Hazel",
+        "Lark",
+        "Sorrel",
+        "Teal",
+        "Yarrow"
+      ]
+    }
+  },
+  "qwen-on": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 10,
+    "systems_with_addressable_errors": [],
+    "ready": true,
+    "correction_counts": "descriptive",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 10,
+      "systems_with_addressable_errors": []
+    }
+  }
+}

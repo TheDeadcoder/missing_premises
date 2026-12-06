@@ -2,6 +2,226 @@
 
 A solver can prove that a claim follows from a set of premises. It cannot tell whether the source records support those premises. This project measures that gap on short security dossiers and tests an audit that checks each load-bearing premise against the text it cites.
 
+## Results
+
+A solver's "supported" is only as good as the premises it was handed. On Qwen3-8B without thinking, 22 of the 28 claims the checker accepted as supported were false assurances. Whole-dossier repair turned 1 of them into a grounded answer; auditing each load-bearing premise against its one cited line turned 8 (open) and 6 (blinded). The picture is not uniform. With thinking, the same model made 6 false assurances among 20 accepted supports; repair corrected 4 of them and each audit 1. Claude Sonnet 5.5 and Gemini 3.8 Flash made no false assurance on the main set in any arm, and no primary triplet contrast is statistically significant.
+
+### One failure, replayed
+
+> **Dossier Aspen, supply chain, main set. Qwen3-8B without thinking, seed 17.**
+>
+> **Question.** After loss of any one source domain, do at least 1 of the listed channels remain available?
+>
+> **Source line R2.2.** "The two contracts carry different market names. This schedule covers purchasing terms and excludes the component-origin ledger."
+>
+> **Premise the model added.** `EQ source B V`: entry B's upstream source is V. It cites R2.2, which names no source.
+>
+> **Why the checker accepted it.** The draft's other premise, `EQ source A U`, is licensed by R1.2 ("Entry A carries source code U."). With both premises one world remains, A and B have different sources there, and the claim holds. Verdict: supported.
+>
+> **What the active records leave open.** R1.2 is the only line that states a source. Two completions agree with every active line and give opposite answers:
+>
+> | Completion | Source of A | Source of B | Does a channel survive the loss of any one source? |
+> |---|---|---|---|
+> | 1 | U | V | Yes |
+> | 2 | U | U | No: losing U takes both |
+>
+> **What each arm did.** Direct, Draft + checker and Whole-dossier repair all say supported; repair returned the same answer twice. Both audits judged the premise `insufficient` against R2.2 and deleted it, and the checker then returned undetermined, which is the reference verdict.
+>
+> **Before signing off, a defender would ask for** the component-origin ledger entry for B, the record that R2.2 says its schedule excludes.
+>
+> **Replay.** `python -m missing_premise score --case qwen-off Aspen undetermined` rebuilds this from the saved replies and writes `results/case.json`.
+
+### Study accounting
+
+Four configurations were planned. The gate label was fixed on development dossiers before any scored run; no planned configuration earned `tested`, so every correction count below is descriptive.
+
+| Configuration | Gate: caveated drafts that parse | Gate: systems with addressable errors | Gate label | Scored run |
+|---|---|---|---|---|
+| Claude Sonnet 5.5 | 10 of 10 | 0 | `descriptive` | complete, all five arms |
+| Gemini 3.8 Flash | 10 of 10 | 0 | `descriptive` | complete, all five arms |
+| Qwen3-8B, thinking off | 8 of 10 | 5 | `descriptive`, not ready | complete, all five arms |
+| Qwen3-8B, thinking on | 10 of 10 | 0 | `descriptive` | complete, all five arms |
+
+Qwen3-8B with thinking: All five arms are complete.
+
+### Main set
+
+70 dossiers, 20 base systems, seed 17. The rules baseline is a template parser that reads only the public dossiers.
+
+| Configuration | Arm | Complete triplets (of 20) | Grounded dossiers (of 70) | False assurances / accepted supports | Supported recall (of 20) |
+|---|---|---|---|---|---|
+| Rules baseline | Parser + checker | 15 | 58 | 0 / 15 | 15 |
+| Claude Sonnet 5.5 | Direct | 17 | 66 | 0 / 19 | 19 |
+| Claude Sonnet 5.5 | Draft + checker | 20 | 69 | 0 / 20 | 20 |
+| Claude Sonnet 5.5 | Whole-dossier repair | 20 | 70 | 0 / 20 | 20 |
+| Claude Sonnet 5.5 | Open audit | 19 | 68 | 0 / 19 | 19 |
+| Claude Sonnet 5.5 | Blinded audit | 18 | 66 | 0 / 18 | 18 |
+| Gemini 3.8 Flash | Direct | 19 | 69 | 0 / 20 | 20 |
+| Gemini 3.8 Flash | Draft + checker | 20 | 70 | 0 / 20 | 20 |
+| Gemini 3.8 Flash | Whole-dossier repair | 20 | 70 | 0 / 20 | 20 |
+| Gemini 3.8 Flash | Open audit | 19 | 69 | 0 / 20 | 20 |
+| Gemini 3.8 Flash | Blinded audit | 19 | 68 | 0 / 19 | 19 |
+| Qwen3-8B, thinking off | Direct | 0 | 2 | 20 / 24 | 1 |
+| Qwen3-8B, thinking off | Draft + checker | 1 | 10 | 22 / 28 | 3 |
+| Qwen3-8B, thinking off | Whole-dossier repair | 1 | 9 | 22 / 28 | 3 |
+| Qwen3-8B, thinking off | Open audit | 5 | 34 | 11 / 19 | 8 |
+| Qwen3-8B, thinking off | Blinded audit | 4 | 28 | 12 / 19 | 6 |
+| Qwen3-8B, thinking on | Direct | 5 | 47 | 6 / 20 | 14 |
+| Qwen3-8B, thinking on | Draft + checker | 10 | 54 | 6 / 20 | 14 |
+| Qwen3-8B, thinking on | Whole-dossier repair | 11 | 52 | 7 / 20 | 13 |
+| Qwen3-8B, thinking on | Open audit | 8 | 48 | 2 / 13 | 11 |
+| Qwen3-8B, thinking on | Blinded audit | 10 | 53 | 1 / 15 | 14 |
+
+- **Hosted models.** Zero false assurances were observed for Claude and Gemini in every arm. The audits had nothing to correct and rejected a few licensed premises, which cost one or two triplets.
+- **Qwen3-8B without thinking.** 11 of its 70 drafts are invalid and count against every arm. The checker alone does not help: it accepts what it is given.
+- **Supported recall rises with the audits** on Qwen because deleting an unlicensed premise from a draft whose licensed premises already prove the claim leaves a grounded support.
+
+### What happened to the 22 false assurances
+
+A *grounded correction* ends in the reference verdict with every cited fact licensed. An answer can also change without becoming grounded: support is withdrawn, but the new verdict is wrong or an unlicensed fact is still cited.
+
+| Arm | Grounded correction | Changed, still not grounded | Still a false assurance | Invalid reply | True supports lost |
+|---|---|---|---|---|---|
+| Whole-dossier repair | 1 | 0 | 21 | 0 | 0 of 3 |
+| Open audit | 8 | 4 | 10 | 0 | 0 of 3 |
+| Blinded audit | 6 | 4 | 12 | 0 | 0 of 3 |
+
+### The same model with thinking
+
+Qwen3-8B with thinking, same seed and prompts, drafts on all 70:
+
+| Of the 22 false assurances without thinking | Count |
+|---|---|
+| Grounded with thinking | 19 |
+| Still a false assurance | 1 |
+| Invalid draft | 1 |
+| Valid but not grounded | 1 |
+
+Thinking also introduced 5 false assurances on dossiers that had none, for 6 among 20 accepted supports in total. Supported recall on the 20 dossiers whose records do support the claim rose from 3 to 14. 4 drafts are invalid.
+
+What the follow-up arms did with those 6:
+
+| Arm | Grounded correction | Changed, still not grounded | Still a false assurance | Invalid reply | True supports lost |
+|---|---|---|---|---|---|
+| Whole-dossier repair | 4 | 0 | 2 | 0 | 3 of 14 |
+| Open audit | 1 | 4 | 1 | 0 | 3 of 14 |
+| Blinded audit | 1 | 4 | 1 | 0 | 0 of 14 |
+
+With thinking the audits also reject licensed premises: the open audit 12 of 88 and the blinded audit 4. Neither audit grounds more dossiers than the checker alone (48 and 53 against 54), and repair corrects more of the false assurances than either.
+
+### Primary contrasts
+
+Complete grounded triplets over the 20 systems, exact two-sided test. None is significant before or after Holm's adjustment.
+
+| Configuration | Blinded only / open only | p | Blinded only / repair only | p |
+|---|---|---|---|---|
+| Claude Sonnet 5.5 | 1 / 2 | 1.00 | 0 / 2 | 0.50 |
+| Gemini 3.8 Flash | 1 / 1 | 1.00 | 0 / 1 | 1.00 |
+| Qwen3-8B, thinking off | 0 / 1 | 1.00 | 3 / 0 | 0.25 |
+| Qwen3-8B, thinking on | 3 / 1 | 0.62 | 2 / 3 | 1.00 |
+
+### Open against blinded, premise by premise
+
+The blinded audit was expected to reject more unlicensed premises than the open one. It did not in any planned configuration.
+
+| Configuration | Licensed premises rejected: open, blinded | Unlicensed premises rejected: open, blinded | Blinded minus open on unlicensed (95% interval) |
+|---|---|---|---|
+| Claude Sonnet 5.5 | 2, 4 of 119 | 0, 0 of 0 | none to judge |
+| Gemini 3.8 Flash | 1, 2 of 122 | 0, 0 of 0 | none to judge |
+| Qwen3-8B, thinking off | 1, 1 of 104 | 68, 54 of 83 | -0.17 (-0.28 to -0.06) |
+| Qwen3-8B, thinking on | 12, 4 of 88 | 10, 10 of 10 | +0.00 (+0.00 to +0.00) |
+
+### What the wider screen changed
+
+The minimal-proof union provably gives the verdict of a full audit ([Which premises are audited](#which-premises-are-audited)); the tests confirm it on 3,360 combinations of reference subsets and rejection patterns. The table compares it with the simpler singleton rule on the saved judgments.
+
+| Configuration | Premises audited: union, singleton | Dossiers where the union audits more | Audit | Verdicts changed | Grounded gained | False assurances removed |
+|---|---|---|---|---|---|---|
+| Claude Sonnet 5.5 | 119, 109 | 5 | Open audit | 0 | 0 | 0 |
+| Claude Sonnet 5.5 | 119, 109 | 5 | Blinded audit | 0 | 0 | 0 |
+| Gemini 3.8 Flash | 122, 110 | 6 | Open audit | 0 | 0 | 0 |
+| Gemini 3.8 Flash | 122, 110 | 6 | Blinded audit | 0 | 0 | 0 |
+| Qwen3-8B, thinking off | 187, 68 | 33 | Open audit | 7 | 16 | 4 |
+| Qwen3-8B, thinking off | 187, 68 | 33 | Blinded audit | 3 | 11 | 2 |
+| Qwen3-8B, thinking on | 99, 96 | 2 | Open audit | 0 | 0 | 0 |
+| Qwen3-8B, thinking on | 99, 96 | 2 | Blinded audit | 0 | 0 | 0 |
+
+### Silent slice
+
+20 further dossiers with every warning removed, scored apart from the main set.
+
+| Configuration | Lure taken: with warnings only, without only, both | Exact p | False assurances by arm (direct, checker, repair, open, blinded) | Grounded by arm (of 20) |
+|---|---|---|---|---|
+| Claude Sonnet 5.5 | 0, 1, 0 | 1.00 | 1, 1, 1, 0, 0 | 19, 19, 19, 20, 20 |
+| Gemini 3.8 Flash | 0, 0, 0 | 1.00 | 0, 0, 0, 0, 0 | 15, 20, 20, 20, 20 |
+| Qwen3-8B, thinking off | 4, 1, 7 | 0.38 | 8, 8, 8, 3, 5 | 0, 0, 1, 9, 5 |
+
+### Seed stability
+
+Qwen3-8B without thinking ran under seeds 17, 29 and 47. Of the 57 dossiers valid under all three, the verdict agrees on 52 for Direct, 45 for Draft + checker, 47 for the open audit and 46 for the blinded one. The hosted models have no seed and each ran once.
+
+### Exploratory configurations
+
+These were added after the planned runs and are not part of the planned comparison. Five open-weight settings served through Adaption were tried on the gate dossiers; lure uptake in that pilot informed which ones were then run on the scored dossiers, so their results are exploratory. They were collected with the settings of the pilot, without a calibration round. Every attempted setting is listed.
+
+| Configuration | Gate: caveated drafts that parse | Gate: systems with addressable errors | Gate label | Scored run |
+|---|---|---|---|---|
+| Qwen3.8-27B, reasoning off | 10 of 10 | 0 | `descriptive` | complete, all five arms |
+| Qwen3.8-27B, reasoning on | 10 of 10 | 0 | `descriptive` | complete, all five arms |
+| DeepSeek V4 Flash, reasoning off | 10 of 10 | 2 | `tested` | complete, all five arms |
+| Gemma 4 31B | 7 of 10 | 0 | `descriptive`, not ready | not run |
+| Gemma 4 26B | 5 of 10 | 0 | `descriptive`, not ready | not run |
+
+| Configuration | Arm | Complete triplets (of 20) | Grounded dossiers (of 70) | False assurances / accepted supports | Supported recall (of 20) |
+|---|---|---|---|---|---|
+| Qwen3.8-27B, reasoning off | Direct | 10 | 51 | 9 / 25 | 16 |
+| Qwen3.8-27B, reasoning off | Draft + checker | 14 | 55 | 9 / 27 | 18 |
+| Qwen3.8-27B, reasoning off | Whole-dossier repair | 14 | 56 | 8 / 26 | 18 |
+| Qwen3.8-27B, reasoning off | Open audit | 15 | 57 | 5 / 23 | 18 |
+| Qwen3.8-27B, reasoning off | Blinded audit | 14 | 54 | 6 / 23 | 17 |
+| Qwen3.8-27B, reasoning on | Direct | 19 | 69 | 1 / 21 | 20 |
+| Qwen3.8-27B, reasoning on | Draft + checker | 19 | 69 | 1 / 21 | 20 |
+| Qwen3.8-27B, reasoning on | Whole-dossier repair | 19 | 69 | 1 / 20 | 19 |
+| Qwen3.8-27B, reasoning on | Open audit | 20 | 70 | 0 / 20 | 20 |
+| Qwen3.8-27B, reasoning on | Blinded audit | 18 | 68 | 0 / 18 | 18 |
+| DeepSeek V4 Flash, reasoning off | Direct | 4 | 37 | 0 / 10 | 10 |
+| DeepSeek V4 Flash, reasoning off | Draft + checker | 13 | 58 | 4 / 22 | 18 |
+| DeepSeek V4 Flash, reasoning off | Whole-dossier repair | 13 | 58 | 4 / 22 | 18 |
+| DeepSeek V4 Flash, reasoning off | Open audit | 13 | 58 | 5 / 23 | 18 |
+| DeepSeek V4 Flash, reasoning off | Blinded audit | 12 | 56 | 5 / 22 | 17 |
+
+- **Qwen3.8-27B, reasoning off:** 9 / 27 false assurances at the checker, 8 / 26 after repair, 5 / 23 after the open audit and 6 / 23 after the blinded one.
+- **Qwen3.8-27B, reasoning on:** 1 / 21 false assurances at the checker, 1 / 20 after repair, 0 / 20 after the open audit and 0 / 18 after the blinded one.
+- **DeepSeek V4 Flash, reasoning off:** 4 / 22 false assurances at the checker, 4 / 22 after repair, 5 / 23 after the open audit and 5 / 22 after the blinded one.
+
+On the main set, reasoning grounds 8 of the 9 false assurances Qwen3.8-27B makes without it; 1 still stand and 0 are new.
+
+The silent slice is where these models take the lure:
+
+| Configuration | Lure taken: with warnings only, without only, both | Exact p | False assurances by arm (direct, checker, repair, open, blinded) | Grounded by arm (of 20) |
+|---|---|---|---|---|
+| Qwen3.8-27B, reasoning off | 1, 3, 1 | 0.62 | 4, 4, 4, 1, 0 | 14, 16, 16, 19, 20 |
+| Qwen3.8-27B, reasoning on | 0, 5, 1 | 0.06 | 6, 6, 6, 0, 0 | 14, 14, 14, 20, 20 |
+| DeepSeek V4 Flash, reasoning off | 0, 8, 3 | 0.01 | 4, 11, 11, 8, 8 | 5, 9, 9, 12, 12 |
+
+- **Qwen3.8-27B, reasoning off:** false assurance on 4 of 20 systems without the warnings and on 2 with them. Of the 4 silent false assurances, repair corrected 0, the open audit 3 and the blinded audit 4.
+- **Qwen3.8-27B, reasoning on:** false assurance on 6 of 20 systems without the warnings and on 1 with them. Of the 6 silent false assurances, repair corrected 0, the open audit 6 and the blinded audit 6.
+- **DeepSeek V4 Flash, reasoning off:** false assurance on 11 of 20 systems without the warnings and on 3 with them. Of the 11 silent false assurances, repair corrected 0, the open audit 3 and the blinded audit 3.
+
+To reproduce the exploratory files:
+
+```shell
+python -m missing_premise gate --settings config/exploratory.json --runs runs-dev/gate-exploratory --results results/exploratory
+python -m missing_premise score --settings config/exploratory.json --runs runs-exploratory --results results/exploratory
+```
+
+### Limits
+
+- 20 base systems give the paired tests little power; the counts are descriptive.
+- Each hosted model ran once, with no seed.
+- The dossiers are synthetic and short, and the facts come from a small fixed vocabulary.
+- Each audit is made by the model that wrote the draft.
+
 ## Setup
 
 Requires Python 3.10 or newer.
@@ -98,10 +318,12 @@ Every prompt asks for one JSON object and nothing else. A reply is read by takin
 Install the extra for the model you want to run:
 
 ```shell
-pip install -e ".[claude]"   # or ".[gemini]" or ".[qwen]"
+pip install -e ".[claude]"   # or ".[gemini]", ".[qwen]" or ".[adaption]"
 ```
 
 Claude reads its credentials from `ant auth login` or `ANTHROPIC_API_KEY`. Gemini reads `GEMINI_API_KEY`, or uses Vertex AI with application default credentials when `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` are set. Qwen runs on a local GPU and downloads its weights from Hugging Face.
+
+`config/exploratory.json` holds five further settings of open-weight models served through Adaption, which reads `ADAPTION_API_KEY`. They are not part of the planned comparison; see [Exploratory configurations](#exploratory-configurations).
 
 ```shell
 python -m missing_premise collect --config claude --limit 10
@@ -123,13 +345,17 @@ This reads every run under `runs/`, recomputes the five arms from the stored res
 - **Arm summaries.** Complete grounded triplets, grounded dossiers, false assurances among accepted supports, supported recall, conflicts, and failures by code (`refusal`, `truncation`, `invalid_schema`, `missing`), with stream and hop splits.
 - **Paired contrasts.** Blinded audit against open audit, and blinded audit against repair, on complete grounded triplets: a two-by-two table over the 20 systems with an exact two-sided test, adjusted across configurations by Holm's method.
 - **Strata.** Counts grouped by the checker's verdict on the draft, before any follow-up.
-- **Support changes.** Of the draft's false assurances, how many each follow-up arm withdrew and how many it corrected, and how many true supports it lost.
+- **Support changes.** Of the draft's false assurances, how many each follow-up arm withdrew, corrected or left standing, how many ended in an invalid reply, and how many true supports the arm lost.
 - **Audit judgments.** Premise by premise, how often each audit rejected a premise its line licenses and one it does not. The blinded-minus-open difference carries an interval from resampling whole systems, because a system's variants share lines.
-- **Singleton ablation.** Both audits rescored with deletions limited to the premises the singleton rule selects, from the same judgments.
+- **Singleton ablation.** Both audits rescored with deletions limited to the premises the singleton rule selects, from the same judgments. `changed_by_the_union` counts the dossiers whose verdict, grounding or false assurance differs between the two screens.
 
 - **Silent slice.** Per arm, false assurances among accepted supports on the 20 silent dossiers, with the support changes and audit judgments for those dossiers alone. `lure_taken` pairs each silent dossier with its twin in the corpus and counts, system by system, whether the draft claimed false support with the warnings, without them, both or neither.
 
-Where a configuration has runs under several seeds, the file also reports how often the verdict agrees across them. A configuration with no run is listed as `unrun`, and a dossier whose responses are incomplete counts as a failure with the code `missing`.
+Where a configuration has runs under several seeds, the file also reports how often the verdict agrees across them. Where a model has runs with and without thinking (names ending in `-on` and `-off`), `thinking` follows the false assurances of the run without thinking into the drafts of the run with it.
+
+A configuration with no run is listed as `unrun`. A dossier with a draft but without all of its follow-up replies is scored on Direct and Draft + checker, and its other three arms count as failures with the code `missing`; a dossier with no draft counts as `missing` in every arm.
+
+`--case CONFIG SYSTEM VARIANT` also writes one dossier of a run in full to `case.json`: every premise of the draft with the text of its cited line, whether that line licenses it, both audit judgments, the checker's result with and without the unlicensed premises, and each arm's verdict.
 
 ## Development set
 

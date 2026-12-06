@@ -59,7 +59,7 @@ def test_baseline_misses_reworded_lines_and_invents_nothing(loaded):
 
 def test_replay_reproduces_the_committed_results(tmp_path):
     cli.main(["replay", "--data", str(ROOT / "data"), "--results", str(tmp_path)])
-    for name in ("rules.json", "constructed_control.json"):
+    for name in ("rules.json", "constructed_control.json", "sl5_exhibit.json"):
         assert (tmp_path / name).read_bytes() == (ROOT / "results" / name).read_bytes()
 
 
@@ -75,6 +75,14 @@ def test_control_reopens_the_claim(loaded):
         "undetermined",
         [12, 6],
     )
+
+
+def test_exhibit_premise_is_screened_and_not_licensed():
+    result = control.exhibit(ROOT / "data" / cli.EXHIBIT)
+    assert not result["line_entails_atom"]
+    assert logic.canonical(result["injected_atom"]) in result["selected_for_audit"]
+    assert result["with_premise"]["verdict"] == "supported"
+    assert result["after_drop"]["verdict"] == "undetermined"
 
 
 def test_reference_facts_score_as_grounded(loaded):

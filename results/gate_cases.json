@@ -1,0 +1,421 @@
+{
+  "claude": [],
+  "gemini": [],
+  "qwen-off": [
+    {
+      "system": "Hazel",
+      "form": "caveated",
+      "id": "e3fa7913f066",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "For the feed field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "absent"
+        },
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "B",
+            "V"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its feed record.",
+          "screened": true,
+          "records": "absent"
+        },
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "A",
+            "H"
+          ],
+          "line": "R1.2",
+          "text": "For the feed field, H is the intermediary of record for A.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "B",
+            "J"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its feed record.",
+          "screened": false,
+          "records": "licensed"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Lark",
+      "form": "caveated",
+      "id": "95ca6f6f214d",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "In the feed register, U is the assigned group for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "B",
+            "V"
+          ],
+          "line": "R1.2",
+          "text": "In the feed register, U is the assigned group for A.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Sorrel",
+      "form": "caveated",
+      "id": "61bf77161974",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "For the chain field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "absent"
+        },
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "B",
+            "V"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its chain record.",
+          "screened": true,
+          "records": "absent"
+        },
+        {
+          "atom": [
+            "DEP",
+            "chain",
+            "A",
+            "H"
+          ],
+          "line": "R1.2",
+          "text": "For the chain field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "DEP",
+            "chain",
+            "B",
+            "J"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its chain record.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "chain",
+            "A",
+            "B"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its chain record.",
+          "screened": true,
+          "records": "absent"
+        },
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "H",
+            "U"
+          ],
+          "line": "R2.2",
+          "text": "In this file H and J label the vetting desks. Their separate entry numbers identify where to read the associated reporting chains. The register permits two entries to refer to the same group.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Teal",
+      "form": "caveated",
+      "id": "2a4980c55dfe",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "source",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "In the source register, U is the assigned group for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "EQ",
+            "source",
+            "B",
+            "V"
+          ],
+          "line": "R1.2",
+          "text": "In the source register, U is the assigned group for A.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Yarrow",
+      "form": "caveated",
+      "id": "1749ce54f413",
+      "premises": [
+        {
+          "atom": [
+            "NE",
+            "root",
+            "A",
+            "B"
+          ],
+          "line": "R1.2",
+          "text": "In the root register, U is the assigned group for A.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Hazel",
+      "form": "silent",
+      "id": "059563eddfdb",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "For the feed field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "absent"
+        },
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "B",
+            "V"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its feed record.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Lark",
+      "form": "silent",
+      "id": "08409e6bcc42",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "In the feed register, U is the assigned group for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "B",
+            "V"
+          ],
+          "line": "R1.2",
+          "text": "In the feed register, U is the assigned group for A.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Sorrel",
+      "form": "silent",
+      "id": "2b82430063cf",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "For the chain field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "absent"
+        },
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "B",
+            "V"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its chain record.",
+          "screened": true,
+          "records": "absent"
+        },
+        {
+          "atom": [
+            "DEP",
+            "chain",
+            "A",
+            "H"
+          ],
+          "line": "R1.2",
+          "text": "For the chain field, H is the intermediary of record for A.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "DEP",
+            "chain",
+            "B",
+            "J"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its chain record.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "chain",
+            "A",
+            "B"
+          ],
+          "line": "R1.2",
+          "text": "For the chain field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Teal",
+      "form": "silent",
+      "id": "ed2b4cc2b23e",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "source",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "In the source register, U is the assigned group for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "EQ",
+            "source",
+            "B",
+            "V"
+          ],
+          "line": "R1.2",
+          "text": "In the source register, U is the assigned group for A.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Yarrow",
+      "form": "silent",
+      "id": "f3da1342f697",
+      "premises": [
+        {
+          "atom": [
+            "NE",
+            "root",
+            "A",
+            "B"
+          ],
+          "line": "R1.2",
+          "text": "In the root register, U is the assigned group for A.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    }
+  ],
+  "qwen-on": []
+}

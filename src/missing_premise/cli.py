@@ -18,6 +18,8 @@ from missing_premise import (
 from missing_premise.dossier import read_jsonl, write_json, write_jsonl
 from missing_premise.responses import Pending, Responses
 
+EXHIBIT = Path("exhibit") / "sl5_sc29.json"
+
 
 def load(data):
     public = {dossier["id"]: dossier for dossier in read_jsonl(data / "public.jsonl")}
@@ -42,6 +44,7 @@ def replay(args):
     summary = rules.baseline(public, reference)
     write_json(args.results / "rules.json", summary)
     write_json(args.results / "constructed_control.json", control.tern_control(public, reference))
+    write_json(args.results / "sl5_exhibit.json", control.exhibit(args.data / EXHIBIT))
     headline = {k: v for k, v in summary.items() if k not in ("by_stream", "by_hop")}
     print(json.dumps(headline))
 
@@ -89,10 +92,11 @@ def score(args):
 
 def check_gate(args):
     public, reference = load(args.data)
-    report = {}
+    report, cases = {}, {}
     for name in providers.load_settings(args.settings):
         responses = Responses(args.runs / name / f"{args.seed}.jsonl")
         report[name] = gate.check(public, reference, responses)
+        cases[name] = gate.cases(public, reference, responses)
         row = report[name]
         print(
             f"{name}: {row['parseable_drafts']} of {row['lure_dossiers']} drafts parse, "
@@ -100,6 +104,7 @@ def check_gate(args):
             f"correction counts {row['correction_counts']}"
         )
     write_json(args.results / "gate.json", report)
+    write_json(args.results / "gate_cases.json", cases)
 
 
 def main(argv=None):

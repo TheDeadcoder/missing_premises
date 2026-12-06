@@ -183,6 +183,28 @@ def test_drafts_only_collection_and_the_gate_command(lures, tmp_path, monkeypatc
     assert written["claude"]["correction_counts"] == "tested"
     assert written["gemini"]["drafts_collected"] == 0 and not written["gemini"]["ready"]
 
+    cases = json.loads((tmp_path / "gate_cases.json").read_text())
+    assert cases["gemini"] == []
+    assert [(case["form"], case["system"]) for case in cases["claude"]] == [
+        (form, system) for form in ("caveated", "silent") for system in sorted(lured)
+    ]
+    for case in cases["claude"]:
+        added = case["premises"][-1]
+        assert (added["screened"], added["records"]) == (True, "absent")
+        assert {row["records"] for row in case["premises"][:-1]} == {"licensed"}
+        assert case["verdict_without_unlicensed"] == "undetermined"
+
+
+def test_standing_separates_a_wrong_citation_from_an_absent_fact(lures):
+    public, reference = lures
+    answer = next(row for row in reference if len(row["facts"]) > 1)
+    scope = public[answer["id"]]["scope"]
+    first, second = reference_terms(answer)[:2]
+    assert gate.standing(scope, answer, first) == "licensed"
+    assert gate.standing(scope, answer, {**first, "line": second["line"]}) == "miscited"
+    absent = {"atom": answer["key_relation"], "line": first["line"]}
+    assert gate.standing(scope, answer, absent) == "absent"
+
 
 def test_usage_summary_reports_the_largest_reply_per_stage(calibration, tmp_path):
     responses = scripted_drafts(calibration, tmp_path / "a.jsonl", unparseable=("Cedar",))

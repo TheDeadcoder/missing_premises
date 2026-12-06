@@ -14,6 +14,7 @@ dependencies = ["z3-solver"]
 dev = ["pytest", "ruff"]
 claude = ["anthropic"]
 gemini = ["google-genai"]
+adaption = ["adaption>=0.16"]
 qwen = ["torch==2.15.0", "transformers==5.26.0"]
 
 [tool.setuptools.packages.find]

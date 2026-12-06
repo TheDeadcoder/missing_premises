@@ -1,0 +1,37 @@
+{
+  "qwen27-off": {
+    "provider": "adaption",
+    "model": "qwen3.8-27b",
+    "reasoning_effort": "none",
+    "sampler": {"temperature": 0.7, "top_p": 0.8},
+    "max_output_tokens": {"draft": 2048, "repair": 2048, "audit": 2048}
+  },
+  "qwen27-on": {
+    "provider": "adaption",
+    "model": "qwen3.8-27b",
+    "reasoning_effort": "medium",
+    "sampler": {"temperature": 0.7, "top_p": 0.8},
+    "max_output_tokens": {"draft": 8192, "repair": 8192, "audit": 4096}
+  },
+  "deepseek-flash": {
+    "provider": "adaption",
+    "model": "deepseek-v4-flash",
+    "reasoning_effort": "none",
+    "sampler": {"temperature": 0.7, "top_p": 0.8},
+    "max_output_tokens": {"draft": 2048, "repair": 2048, "audit": 2048}
+  },
+  "gemma-31b": {
+    "provider": "adaption",
+    "model": "gemma-4-31b-it",
+    "reasoning_effort": "none",
+    "sampler": {"temperature": 0.7, "top_p": 0.8},
+    "max_output_tokens": {"draft": 2048, "repair": 2048, "audit": 2048}
+  },
+  "gemma-26b": {
+    "provider": "adaption",
+    "model": "gemma-4-26b-a4b-it",
+    "reasoning_effort": "none",
+    "sampler": {"temperature": 0.7, "top_p": 0.8},
+    "max_output_tokens": {"draft": 2048, "repair": 2048, "audit": 2048}
+  }
+}

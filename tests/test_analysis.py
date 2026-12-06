@@ -84,6 +84,8 @@ def test_support_changes_on_the_initial_false_assurances(report):
         "initial_false_assurances": 6,
         "withdrawn": 6,
         "corrected": 6,
+        "still_false_assurances": 0,
+        "invalid": 0,
         "initial_true_supports": 20,
         "lost_true_supports": 0,
     }
@@ -112,6 +114,15 @@ def test_singleton_ablation_uses_the_same_judgments(report):
     assert ablation["open"]["triplets_correct"] == 14
     counts = ablation["audited_premises"]
     assert 0 < counts["singleton"] < counts["minimal_proof_union"]
+    assert ablation["blind"]["changed_by_the_union"] == {
+        "verdict": 0,
+        "grounded_gained": 0,
+        "grounded_lost": 0,
+        "false_assurances_removed": 0,
+        "false_assurances_added": 0,
+    }
+    gained = ablation["open"]["changed_by_the_union"]["grounded_gained"]
+    assert gained == 0 and counts["dossiers_with_more_audited"] == 6
 
 
 def test_missing_and_malformed_outputs_are_failures(report):
@@ -128,6 +139,7 @@ def test_unrun_configurations_stay_visible(report):
         assert report["configurations"][name] == {
             "status": "unrun",
             "completed_dossiers": 0,
+            "drafted_dossiers": 0,
             "planned_dossiers": 70,
         }
 
@@ -156,3 +168,46 @@ def test_score_command_writes_the_matrix(loaded, runs, tmp_path):
     written = json.loads((tmp_path / "matrix.json").read_text())
     assert written["configurations"]["qwen-off"]["arms"]["blind"]["triplets_correct"] == 20
     assert len(read_jsonl(runs / "qwen-off" / "17.jsonl")) > 70
+
+
+def test_drafts_alone_score_direct_and_checker(loaded, runs, tmp_path):
+    root = tmp_path / "runs"
+    shutil.copytree(runs, root)
+    clean = simulate(loaded, tmp_path / "clean.jsonl", lured=())
+    drafts = [record for record in read_jsonl(clean) if record["stage"] == "draft"]
+    (root / "qwen-on").mkdir()
+    (root / "qwen-on" / "17.jsonl").write_text("".join(json.dumps(d) + "\n" for d in drafts))
+    report = analysis.matrix(*loaded, root, ["claude", "gemini", "qwen-off", "qwen-on"])
+
+    run = report["configurations"]["qwen-on"]
+    counts = (run["status"], run["completed_dossiers"], run["drafted_dossiers"])
+    assert counts == ("partial", 20, 70)
+    triplets = {arm: summary["triplets_correct"] for arm, summary in run["arms"].items()}
+    assert triplets == {"direct": 20, "checker": 20, "repair": 0, "open": 0, "blind": 0}
+    assert run["arms"]["blind"]["failures"] == {"missing": 50}
+    assert report["holm"]["blind_vs_open"]["qwen-on"] == 1.0
+    assert report["thinking"]["qwen-on"] == {
+        "false_assurances_without_thinking": 6,
+        "grounded_with_thinking": 6,
+        "still_false_assurance": 0,
+        "invalid_with_thinking": 0,
+        "other_ungrounded": 0,
+        "new_false_assurances": 0,
+        "false_assurances_with_thinking": 0,
+        "supported_recall": {"without_thinking": 20, "with_thinking": 20, "gold_supports": 20},
+    }
+
+
+def test_score_reproduces_the_committed_results(tmp_path):
+    cli.main(
+        ["score", "--data", str(ROOT / "data"), "--runs", str(ROOT / "runs")]
+        + ["--results", str(tmp_path), "--case", "qwen-off", "Aspen", "undetermined"]
+    )
+    for name in ("matrix.json", "case.json"):
+        assert (tmp_path / name).read_bytes() == (ROOT / "results" / name).read_bytes()
+    cli.main(
+        ["score", "--data", str(ROOT / "data"), "--runs", str(ROOT / "runs-exploratory")]
+        + ["--settings", str(ROOT / "config" / "exploratory.json"), "--results", str(tmp_path)]
+    )
+    committed = ROOT / "results" / "exploratory" / "matrix.json"
+    assert (tmp_path / "matrix.json").read_bytes() == committed.read_bytes()

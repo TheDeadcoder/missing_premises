@@ -124,6 +124,54 @@ def test_gemini_request_and_statuses():
         gemini("MALFORMED_RESPONSE")[0].complete("p", 8)
 
 
+def adaption(finish, text="{}"):
+    completion = SimpleNamespace(
+        choices=[SimpleNamespace(finish_reason=finish, message=SimpleNamespace(content=text))],
+        model="qwen3.8-27b",
+        id="chatcmpl_1",
+        usage=SimpleNamespace(
+            prompt_tokens=900,
+            completion_tokens=40,
+            completion_tokens_details=SimpleNamespace(reasoning_tokens=12),
+        ),
+    )
+    recorder = Recorder(completion)
+    chat = SimpleNamespace(completions=recorder)
+    settings = providers.load_settings(ROOT / "config" / "exploratory.json")["qwen27-on"]
+    return providers.Adaption(settings, SimpleNamespace(chat=chat)), recorder
+
+
+def test_adaption_request_and_statuses():
+    client, recorder = adaption("stop", text='\n{"facts": []}')
+    reply = client.complete("the prompt", 8192, 17)
+    assert recorder.calls == [
+        {
+            "model": "qwen3.8-27b",
+            "messages": [{"role": "user", "content": "the prompt"}],
+            "reasoning_effort": "medium",
+            "max_completion_tokens": 8192,
+            "seed": 17,
+            "temperature": 0.7,
+            "top_p": 0.8,
+        }
+    ]
+    assert (reply["status"], reply["text"], reply["seed"]) == ("ok", '{"facts": []}', 17)
+    assert reply["usage"] == {"input_tokens": 900, "output_tokens": 40, "thinking_tokens": 12}
+    assert adaption("length")[0].complete("p", 8)["status"] == "truncation"
+    declined = adaption("content_filter", text="partial")[0].complete("p", 8)
+    assert (declined["status"], declined["text"]) == ("refusal", "")
+    with pytest.raises(RuntimeError):
+        adaption("tool_calls")[0].complete("p", 8)
+
+
+def test_exploratory_settings_pair_one_model_with_and_without_reasoning():
+    settings = providers.load_settings(ROOT / "config" / "exploratory.json")
+    off, on = settings["qwen27-off"], settings["qwen27-on"]
+    assert (off["reasoning_effort"], on["reasoning_effort"]) == ("none", "medium")
+    assert all(off[key] == on[key] for key in ("provider", "model", "sampler"))
+    assert {entry["provider"] for entry in settings.values()} == {"adaption"}
+
+
 def test_local_output_is_split_into_thinking_and_answer():
     stop, end = {2}, 9
     assert providers.split_output([5, 6, 2], stop, end, thinking=False) == ("ok", [5, 6, 2], 0)

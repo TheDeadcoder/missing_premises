@@ -86,6 +86,13 @@ def score(args):
     slice_data = load(silent) if (silent / "public.jsonl").exists() else None
     report = analysis.matrix(public, reference, args.runs, configurations, slice_data)
     write_json(args.results / "matrix.json", report)
+    if args.case:
+        name, system, variant = args.case
+        answer = next(a for a in reference if (a["system"], a["variant"]) == (system, variant))
+        dossier = public[answer["id"]]
+        responses = Responses(args.runs / name / f"{analysis.PRIMARY_SEED}.jsonl")
+        case = analysis.worked_case(dossier, answer, pipeline.run(dossier, responses))
+        write_json(args.results / "case.json", {"configuration": name, **case})
     for name, run in report["configurations"].items():
         print(f"{name}: {run['status']}, {run['completed_dossiers']} dossiers")
 
@@ -154,6 +161,12 @@ def main(argv=None):
     score_parser.add_argument("--runs", type=Path, default=Path("runs"))
     score_parser.add_argument("--results", type=Path, default=Path("results"))
     score_parser.add_argument("--settings", type=Path, default=Path("config/models.json"))
+    score_parser.add_argument(
+        "--case",
+        nargs=3,
+        metavar=("CONFIG", "SYSTEM", "VARIANT"),
+        help="also write one dossier of a run in full to case.json",
+    )
     score_parser.set_defaults(run=score)
 
     args = parser.parse_args(argv)

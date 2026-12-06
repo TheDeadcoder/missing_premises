@@ -1,0 +1,85 @@
+{
+  "qwen27-off": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 10,
+    "systems_with_addressable_errors": [],
+    "ready": true,
+    "correction_counts": "descriptive",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 10,
+      "systems_with_addressable_errors": [
+        "Hazel",
+        "Lark"
+      ]
+    }
+  },
+  "qwen27-on": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 10,
+    "systems_with_addressable_errors": [],
+    "ready": true,
+    "correction_counts": "descriptive",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 10,
+      "systems_with_addressable_errors": [
+        "Hazel",
+        "Larch"
+      ]
+    }
+  },
+  "deepseek-flash": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 10,
+    "systems_with_addressable_errors": [
+      "Dove",
+      "Hazel"
+    ],
+    "ready": true,
+    "correction_counts": "tested",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 10,
+      "systems_with_addressable_errors": [
+        "Dove",
+        "Hazel",
+        "Yarrow"
+      ]
+    }
+  },
+  "gemma-31b": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 7,
+    "systems_with_addressable_errors": [],
+    "ready": false,
+    "correction_counts": "descriptive",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 6,
+      "systems_with_addressable_errors": []
+    }
+  },
+  "gemma-26b": {
+    "lure_dossiers": 10,
+    "drafts_collected": 10,
+    "parseable_drafts": 5,
+    "systems_with_addressable_errors": [],
+    "ready": false,
+    "correction_counts": "descriptive",
+    "silent_probe": {
+      "lure_dossiers": 10,
+      "drafts_collected": 10,
+      "parseable_drafts": 6,
+      "systems_with_addressable_errors": []
+    }
+  }
+}

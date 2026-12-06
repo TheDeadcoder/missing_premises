@@ -54,3 +54,18 @@ class Responses:
         self.records[key] = record
         self.pending.pop(key, None)
         return record
+
+
+class Crossed:
+    """One run's drafts and repairs, with the audit replies of another model's run."""
+
+    def __init__(self, drafts, audits):
+        self.drafts, self.audits = drafts, audits
+        self.pending = audits.pending
+
+    def ask(self, dossier_id, stage, prompt):
+        source = self.audits if stage.split("-")[0] in ("open", "blind") else self.drafts
+        return source.ask(dossier_id, stage, prompt)
+
+    def add(self, request, status, text, **details):
+        return self.audits.add(request, status, text, **details)

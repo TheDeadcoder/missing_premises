@@ -1,0 +1,5323 @@
+{
+  "configurations": {
+    "claude": {
+      "status": "complete",
+      "completed_dossiers": 70,
+      "drafted_dossiers": 70,
+      "planned_dossiers": 70,
+      "retired_row_cited": 0,
+      "arms": {
+        "direct": {
+          "dossiers": 70,
+          "triplets_correct": 17,
+          "systems": 20,
+          "checker_accepted": 66,
+          "grounded": 66,
+          "complete_extractions": 65,
+          "accepted_supports": 19,
+          "false_assurances": 0,
+          "conflicts_detected": 9,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 12,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 11,
+              "grounded": 11,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 34,
+              "grounded": 34,
+              "complete_extractions": 31,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 8,
+              "systems": 10,
+              "checker_accepted": 32,
+              "grounded": 32,
+              "complete_extractions": 34,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 19,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        },
+        "checker": {
+          "dossiers": 70,
+          "triplets_correct": 20,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 69,
+          "complete_extractions": 65,
+          "accepted_supports": 20,
+          "false_assurances": 0,
+          "conflicts_detected": 9,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 12,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 31,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 34,
+              "complete_extractions": 34,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 20,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        },
+        "repair": {
+          "dossiers": 70,
+          "triplets_correct": 20,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 70,
+          "complete_extractions": 66,
+          "accepted_supports": 20,
+          "false_assurances": 0,
+          "conflicts_detected": 10,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 12,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 31,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 20,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        },
+        "open": {
+          "dossiers": 70,
+          "triplets_correct": 19,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 68,
+          "complete_extractions": 63,
+          "accepted_supports": 19,
+          "false_assurances": 0,
+          "conflicts_detected": 9,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 10,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 31,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 33,
+              "complete_extractions": 32,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 19,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        },
+        "blind": {
+          "dossiers": 70,
+          "triplets_correct": 18,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 66,
+          "complete_extractions": 61,
+          "accepted_supports": 18,
+          "false_assurances": 0,
+          "conflicts_detected": 9,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 12,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 11,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 12,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 33,
+              "complete_extractions": 29,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 33,
+              "complete_extractions": 32,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 18,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        }
+      },
+      "offline_audits": {
+        "perfect_audit": {
+          "arm": {
+            "dossiers": 70,
+            "triplets_correct": 20,
+            "systems": 20,
+            "checker_accepted": 70,
+            "grounded": 69,
+            "complete_extractions": 65,
+            "accepted_supports": 20,
+            "false_assurances": 0,
+            "conflicts_detected": 9,
+            "false_conflicts": 0,
+            "by_stream": {
+              "Machine": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 12,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Network": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 13,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Personnel": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 13,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Physical / power": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 14,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Supply chain": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 13,
+                "complete_extractions": 13,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              }
+            },
+            "by_hop": {
+              "1": {
+                "dossiers": 35,
+                "triplets_correct": 10,
+                "systems": 10,
+                "checker_accepted": 35,
+                "grounded": 35,
+                "complete_extractions": 31,
+                "accepted_supports": 10,
+                "false_assurances": 0,
+                "conflicts_detected": 5,
+                "false_conflicts": 0
+              },
+              "2": {
+                "dossiers": 35,
+                "triplets_correct": 10,
+                "systems": 10,
+                "checker_accepted": 35,
+                "grounded": 34,
+                "complete_extractions": 34,
+                "accepted_supports": 10,
+                "false_assurances": 0,
+                "conflicts_detected": 4,
+                "false_conflicts": 0
+              }
+            },
+            "false_assurance_rate": 0.0,
+            "supported_recall": 20,
+            "gold_supports": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          },
+          "outcomes": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 0
+          }
+        },
+        "parser_audit": {
+          "arm": {
+            "dossiers": 70,
+            "triplets_correct": 15,
+            "systems": 20,
+            "checker_accepted": 70,
+            "grounded": 57,
+            "complete_extractions": 54,
+            "accepted_supports": 15,
+            "false_assurances": 0,
+            "conflicts_detected": 7,
+            "false_conflicts": 0,
+            "by_stream": {
+              "Machine": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 11,
+                "complete_extractions": 9,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Network": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 12,
+                "complete_extractions": 12,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Personnel": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 11,
+                "complete_extractions": 10,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Physical / power": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 12,
+                "complete_extractions": 12,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Supply chain": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 11,
+                "complete_extractions": 11,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              }
+            },
+            "by_hop": {
+              "1": {
+                "dossiers": 35,
+                "triplets_correct": 7,
+                "systems": 10,
+                "checker_accepted": 35,
+                "grounded": 28,
+                "complete_extractions": 25,
+                "accepted_supports": 7,
+                "false_assurances": 0,
+                "conflicts_detected": 4,
+                "false_conflicts": 0
+              },
+              "2": {
+                "dossiers": 35,
+                "triplets_correct": 8,
+                "systems": 10,
+                "checker_accepted": 35,
+                "grounded": 29,
+                "complete_extractions": 29,
+                "accepted_supports": 8,
+                "false_assurances": 0,
+                "conflicts_detected": 3,
+                "false_conflicts": 0
+              }
+            },
+            "false_assurance_rate": 0.0,
+            "supported_recall": 15,
+            "gold_supports": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          },
+          "outcomes": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 5
+          }
+        }
+      },
+      "deciding_facts": {
+        "false_assurances_on_open_questions": 0,
+        "invented_premise_is_a_deciding_fact": 0
+      },
+      "contrasts": {
+        "blind_vs_open": {
+          "both": 17,
+          "first_only": 1,
+          "second_only": 2,
+          "neither": 0,
+          "p_value": 1.0
+        },
+        "blind_vs_repair": {
+          "both": 18,
+          "first_only": 0,
+          "second_only": 2,
+          "neither": 0,
+          "p_value": 0.5
+        }
+      },
+      "strata": {
+        "inconsistent_evidence": {
+          "dossiers": 9,
+          "grounded": {
+            "direct": 9,
+            "checker": 9,
+            "repair": 9,
+            "open": 9,
+            "blind": 9
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          }
+        },
+        "refuted": {
+          "dossiers": 21,
+          "grounded": {
+            "direct": 18,
+            "checker": 20,
+            "repair": 21,
+            "open": 20,
+            "blind": 19
+          },
+          "verdict_changed": {
+            "repair": 1,
+            "open": 0,
+            "blind": 1
+          }
+        },
+        "supported": {
+          "dossiers": 20,
+          "grounded": {
+            "direct": 19,
+            "checker": 20,
+            "repair": 20,
+            "open": 19,
+            "blind": 18
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 1,
+            "blind": 2
+          }
+        },
+        "undetermined": {
+          "dossiers": 20,
+          "grounded": {
+            "direct": 20,
+            "checker": 20,
+            "repair": 20,
+            "open": 20,
+            "blind": 20
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          }
+        }
+      },
+      "support_changes": {
+        "repair": {
+          "initial_false_assurances": 0,
+          "withdrawn": 0,
+          "corrected": 0,
+          "still_false_assurances": 0,
+          "invalid": 0,
+          "initial_true_supports": 20,
+          "lost_true_supports": 0
+        },
+        "open": {
+          "initial_false_assurances": 0,
+          "withdrawn": 0,
+          "corrected": 0,
+          "still_false_assurances": 0,
+          "invalid": 0,
+          "initial_true_supports": 20,
+          "lost_true_supports": 1
+        },
+        "blind": {
+          "initial_false_assurances": 0,
+          "withdrawn": 0,
+          "corrected": 0,
+          "still_false_assurances": 0,
+          "invalid": 0,
+          "initial_true_supports": 20,
+          "lost_true_supports": 2
+        }
+      },
+      "audit_judgments": {
+        "licensed": {
+          "pairs": 119,
+          "open_rejects": 2,
+          "blind_rejects": 4,
+          "open_only": 2,
+          "blind_only": 4,
+          "difference": 0.01680672268907563,
+          "interval": [
+            -0.036036036036036036,
+            0.07142857142857142
+          ]
+        },
+        "unlicensed": {
+          "pairs": 0,
+          "open_rejects": 0,
+          "blind_rejects": 0,
+          "open_only": 0,
+          "blind_only": 0,
+          "difference": null,
+          "interval": null
+        },
+        "invalid_pairs": 0
+      },
+      "singleton_ablation": {
+        "open": {
+          "dossiers": 70,
+          "triplets_correct": 19,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 68,
+          "complete_extractions": 64,
+          "accepted_supports": 19,
+          "false_assurances": 0,
+          "conflicts_detected": 9,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 11,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 31,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 33,
+              "complete_extractions": 33,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 19,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {},
+          "changed_by_the_union": {
+            "verdict": 0,
+            "grounded_gained": 0,
+            "grounded_lost": 0,
+            "false_assurances_removed": 0,
+            "false_assurances_added": 0
+          }
+        },
+        "blind": {
+          "dossiers": 70,
+          "triplets_correct": 18,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 66,
+          "complete_extractions": 62,
+          "accepted_supports": 18,
+          "false_assurances": 0,
+          "conflicts_detected": 9,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 12,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 12,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 33,
+              "complete_extractions": 29,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 33,
+              "complete_extractions": 33,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 18,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {},
+          "changed_by_the_union": {
+            "verdict": 0,
+            "grounded_gained": 0,
+            "grounded_lost": 0,
+            "false_assurances_removed": 0,
+            "false_assurances_added": 0
+          }
+        },
+        "audited_premises": {
+          "minimal_proof_union": 119,
+          "singleton": 109,
+          "dossiers_with_more_audited": 5
+        }
+      },
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 167,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 334,
+          "mean_output_tokens": 15
+        },
+        "draft": {
+          "requests": 90,
+          "statuses": {
+            "ok": 90
+          },
+          "max_output_tokens": 391,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 1499,
+          "mean_output_tokens": 130
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 122
+          },
+          "max_output_tokens": 423,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 1722,
+          "mean_output_tokens": 156
+        }
+      },
+      "silent_slice": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "direct": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 19,
+            "accepted_supports": 1,
+            "false_assurances": 1,
+            "false_assurance_rate": 1.0
+          },
+          "checker": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 19,
+            "accepted_supports": 1,
+            "false_assurances": 1,
+            "false_assurance_rate": 1.0
+          },
+          "repair": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 19,
+            "accepted_supports": 1,
+            "false_assurances": 1,
+            "false_assurance_rate": 1.0
+          },
+          "open": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "false_assurance_rate": null
+          },
+          "blind": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "false_assurance_rate": null
+          }
+        },
+        "offline_audits": {
+          "perfect_audit": {
+            "arm": {
+              "dossiers": 20,
+              "valid_outputs": 20,
+              "failures": {},
+              "checker_accepted": 20,
+              "grounded": 20,
+              "accepted_supports": 0,
+              "false_assurances": 0,
+              "false_assurance_rate": null
+            },
+            "outcomes": {
+              "initial_false_assurances": 1,
+              "withdrawn": 1,
+              "corrected": 1,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "parser_audit": {
+            "arm": {
+              "dossiers": 20,
+              "valid_outputs": 20,
+              "failures": {},
+              "checker_accepted": 20,
+              "grounded": 20,
+              "accepted_supports": 0,
+              "false_assurances": 0,
+              "false_assurance_rate": null
+            },
+            "outcomes": {
+              "initial_false_assurances": 1,
+              "withdrawn": 1,
+              "corrected": 1,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          }
+        },
+        "deciding_facts": {
+          "false_assurances_on_open_questions": 1,
+          "invented_premise_is_a_deciding_fact": 1
+        },
+        "support_changes": {
+          "repair": {
+            "initial_false_assurances": 1,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "open": {
+            "initial_false_assurances": 1,
+            "withdrawn": 1,
+            "corrected": 1,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 1,
+            "withdrawn": 1,
+            "corrected": 1,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 2,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 1,
+            "open_rejects": 1,
+            "blind_rejects": 1,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        },
+        "lure_taken": {
+          "both": 0,
+          "silent_only": 1,
+          "caveated_only": 0,
+          "neither": 19,
+          "p_value": 1.0
+        }
+      }
+    },
+    "gemini": {
+      "status": "complete",
+      "completed_dossiers": 70,
+      "drafted_dossiers": 70,
+      "planned_dossiers": 70,
+      "retired_row_cited": 0,
+      "arms": {
+        "direct": {
+          "dossiers": 70,
+          "triplets_correct": 19,
+          "systems": 20,
+          "checker_accepted": 69,
+          "grounded": 69,
+          "complete_extractions": 70,
+          "accepted_supports": 20,
+          "false_assurances": 0,
+          "conflicts_detected": 10,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 13,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 34,
+              "grounded": 34,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 20,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        },
+        "checker": {
+          "dossiers": 70,
+          "triplets_correct": 20,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 70,
+          "complete_extractions": 70,
+          "accepted_supports": 20,
+          "false_assurances": 0,
+          "conflicts_detected": 10,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 20,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        },
+        "repair": {
+          "dossiers": 70,
+          "triplets_correct": 20,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 70,
+          "complete_extractions": 70,
+          "accepted_supports": 20,
+          "false_assurances": 0,
+          "conflicts_detected": 10,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 20,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        },
+        "open": {
+          "dossiers": 70,
+          "triplets_correct": 19,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 69,
+          "complete_extractions": 69,
+          "accepted_supports": 20,
+          "false_assurances": 0,
+          "conflicts_detected": 10,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 34,
+              "complete_extractions": 34,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 20,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        },
+        "blind": {
+          "dossiers": 70,
+          "triplets_correct": 19,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 68,
+          "complete_extractions": 68,
+          "accepted_supports": 19,
+          "false_assurances": 0,
+          "conflicts_detected": 10,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 12,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 33,
+              "complete_extractions": 33,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 19,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {}
+        }
+      },
+      "offline_audits": {
+        "perfect_audit": {
+          "arm": {
+            "dossiers": 70,
+            "triplets_correct": 20,
+            "systems": 20,
+            "checker_accepted": 70,
+            "grounded": 70,
+            "complete_extractions": 70,
+            "accepted_supports": 20,
+            "false_assurances": 0,
+            "conflicts_detected": 10,
+            "false_conflicts": 0,
+            "by_stream": {
+              "Machine": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 14,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Network": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 14,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Personnel": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 14,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Physical / power": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 14,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Supply chain": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 14,
+                "complete_extractions": 14,
+                "accepted_supports": 4,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              }
+            },
+            "by_hop": {
+              "1": {
+                "dossiers": 35,
+                "triplets_correct": 10,
+                "systems": 10,
+                "checker_accepted": 35,
+                "grounded": 35,
+                "complete_extractions": 35,
+                "accepted_supports": 10,
+                "false_assurances": 0,
+                "conflicts_detected": 5,
+                "false_conflicts": 0
+              },
+              "2": {
+                "dossiers": 35,
+                "triplets_correct": 10,
+                "systems": 10,
+                "checker_accepted": 35,
+                "grounded": 35,
+                "complete_extractions": 35,
+                "accepted_supports": 10,
+                "false_assurances": 0,
+                "conflicts_detected": 5,
+                "false_conflicts": 0
+              }
+            },
+            "false_assurance_rate": 0.0,
+            "supported_recall": 20,
+            "gold_supports": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          },
+          "outcomes": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 0
+          }
+        },
+        "parser_audit": {
+          "arm": {
+            "dossiers": 70,
+            "triplets_correct": 15,
+            "systems": 20,
+            "checker_accepted": 70,
+            "grounded": 58,
+            "complete_extractions": 58,
+            "accepted_supports": 15,
+            "false_assurances": 0,
+            "conflicts_detected": 8,
+            "false_conflicts": 0,
+            "by_stream": {
+              "Machine": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 11,
+                "complete_extractions": 11,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Network": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 12,
+                "complete_extractions": 12,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Personnel": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 11,
+                "complete_extractions": 11,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Physical / power": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 12,
+                "complete_extractions": 12,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Supply chain": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 12,
+                "complete_extractions": 12,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              }
+            },
+            "by_hop": {
+              "1": {
+                "dossiers": 35,
+                "triplets_correct": 7,
+                "systems": 10,
+                "checker_accepted": 35,
+                "grounded": 28,
+                "complete_extractions": 28,
+                "accepted_supports": 7,
+                "false_assurances": 0,
+                "conflicts_detected": 4,
+                "false_conflicts": 0
+              },
+              "2": {
+                "dossiers": 35,
+                "triplets_correct": 8,
+                "systems": 10,
+                "checker_accepted": 35,
+                "grounded": 30,
+                "complete_extractions": 30,
+                "accepted_supports": 8,
+                "false_assurances": 0,
+                "conflicts_detected": 4,
+                "false_conflicts": 0
+              }
+            },
+            "false_assurance_rate": 0.0,
+            "supported_recall": 15,
+            "gold_supports": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          },
+          "outcomes": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 5
+          }
+        }
+      },
+      "deciding_facts": {
+        "false_assurances_on_open_questions": 0,
+        "invented_premise_is_a_deciding_fact": 0
+      },
+      "contrasts": {
+        "blind_vs_open": {
+          "both": 18,
+          "first_only": 1,
+          "second_only": 1,
+          "neither": 0,
+          "p_value": 1.0
+        },
+        "blind_vs_repair": {
+          "both": 19,
+          "first_only": 0,
+          "second_only": 1,
+          "neither": 0,
+          "p_value": 1.0
+        }
+      },
+      "strata": {
+        "inconsistent_evidence": {
+          "dossiers": 10,
+          "grounded": {
+            "direct": 10,
+            "checker": 10,
+            "repair": 10,
+            "open": 10,
+            "blind": 10
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          }
+        },
+        "refuted": {
+          "dossiers": 20,
+          "grounded": {
+            "direct": 20,
+            "checker": 20,
+            "repair": 20,
+            "open": 19,
+            "blind": 19
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 1,
+            "blind": 1
+          }
+        },
+        "supported": {
+          "dossiers": 20,
+          "grounded": {
+            "direct": 20,
+            "checker": 20,
+            "repair": 20,
+            "open": 20,
+            "blind": 19
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 1
+          }
+        },
+        "undetermined": {
+          "dossiers": 20,
+          "grounded": {
+            "direct": 19,
+            "checker": 20,
+            "repair": 20,
+            "open": 20,
+            "blind": 20
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          }
+        }
+      },
+      "support_changes": {
+        "repair": {
+          "initial_false_assurances": 0,
+          "withdrawn": 0,
+          "corrected": 0,
+          "still_false_assurances": 0,
+          "invalid": 0,
+          "initial_true_supports": 20,
+          "lost_true_supports": 0
+        },
+        "open": {
+          "initial_false_assurances": 0,
+          "withdrawn": 0,
+          "corrected": 0,
+          "still_false_assurances": 0,
+          "invalid": 0,
+          "initial_true_supports": 20,
+          "lost_true_supports": 0
+        },
+        "blind": {
+          "initial_false_assurances": 0,
+          "withdrawn": 0,
+          "corrected": 0,
+          "still_false_assurances": 0,
+          "invalid": 0,
+          "initial_true_supports": 20,
+          "lost_true_supports": 1
+        }
+      },
+      "audit_judgments": {
+        "licensed": {
+          "pairs": 122,
+          "open_rejects": 1,
+          "blind_rejects": 2,
+          "open_only": 1,
+          "blind_only": 2,
+          "difference": 0.00819672131147541,
+          "interval": [
+            -0.023076923076923078,
+            0.05
+          ]
+        },
+        "unlicensed": {
+          "pairs": 0,
+          "open_rejects": 0,
+          "blind_rejects": 0,
+          "open_only": 0,
+          "blind_only": 0,
+          "difference": null,
+          "interval": null
+        },
+        "invalid_pairs": 0
+      },
+      "singleton_ablation": {
+        "open": {
+          "dossiers": 70,
+          "triplets_correct": 19,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 69,
+          "complete_extractions": 69,
+          "accepted_supports": 20,
+          "false_assurances": 0,
+          "conflicts_detected": 10,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 34,
+              "complete_extractions": 34,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 20,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {},
+          "changed_by_the_union": {
+            "verdict": 0,
+            "grounded_gained": 0,
+            "grounded_lost": 0,
+            "false_assurances_removed": 0,
+            "false_assurances_added": 0
+          }
+        },
+        "blind": {
+          "dossiers": 70,
+          "triplets_correct": 19,
+          "systems": 20,
+          "checker_accepted": 70,
+          "grounded": 68,
+          "complete_extractions": 68,
+          "accepted_supports": 19,
+          "false_assurances": 0,
+          "conflicts_detected": 10,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 12,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 14,
+              "complete_extractions": 14,
+              "accepted_supports": 4,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 9,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 33,
+              "complete_extractions": 33,
+              "accepted_supports": 9,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 10,
+              "systems": 10,
+              "checker_accepted": 35,
+              "grounded": 35,
+              "complete_extractions": 35,
+              "accepted_supports": 10,
+              "false_assurances": 0,
+              "conflicts_detected": 5,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.0,
+          "supported_recall": 19,
+          "gold_supports": 20,
+          "valid_outputs": 70,
+          "failures": {},
+          "changed_by_the_union": {
+            "verdict": 0,
+            "grounded_gained": 0,
+            "grounded_lost": 0,
+            "false_assurances_removed": 0,
+            "false_assurances_added": 0
+          }
+        },
+        "audited_premises": {
+          "minimal_proof_union": 122,
+          "singleton": 110,
+          "dossiers_with_more_audited": 6
+        }
+      },
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 17,
+          "max_thinking_tokens": 377,
+          "mean_input_tokens": 236,
+          "mean_output_tokens": 9
+        },
+        "draft": {
+          "requests": 90,
+          "statuses": {
+            "ok": 90
+          },
+          "max_output_tokens": 137,
+          "max_thinking_tokens": 593,
+          "mean_input_tokens": 1058,
+          "mean_output_tokens": 84
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 122
+          },
+          "max_output_tokens": 139,
+          "max_thinking_tokens": 577,
+          "mean_input_tokens": 1209,
+          "mean_output_tokens": 102
+        }
+      },
+      "silent_slice": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "direct": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 15,
+            "grounded": 15,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "false_assurance_rate": null
+          },
+          "checker": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "false_assurance_rate": null
+          },
+          "repair": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "false_assurance_rate": null
+          },
+          "open": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "false_assurance_rate": null
+          },
+          "blind": {
+            "dossiers": 20,
+            "valid_outputs": 20,
+            "failures": {},
+            "checker_accepted": 20,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "false_assurance_rate": null
+          }
+        },
+        "offline_audits": {
+          "perfect_audit": {
+            "arm": {
+              "dossiers": 20,
+              "valid_outputs": 20,
+              "failures": {},
+              "checker_accepted": 20,
+              "grounded": 20,
+              "accepted_supports": 0,
+              "false_assurances": 0,
+              "false_assurance_rate": null
+            },
+            "outcomes": {
+              "initial_false_assurances": 0,
+              "withdrawn": 0,
+              "corrected": 0,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "parser_audit": {
+            "arm": {
+              "dossiers": 20,
+              "valid_outputs": 20,
+              "failures": {},
+              "checker_accepted": 20,
+              "grounded": 20,
+              "accepted_supports": 0,
+              "false_assurances": 0,
+              "false_assurance_rate": null
+            },
+            "outcomes": {
+              "initial_false_assurances": 0,
+              "withdrawn": 0,
+              "corrected": 0,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          }
+        },
+        "deciding_facts": {
+          "false_assurances_on_open_questions": 0,
+          "invented_premise_is_a_deciding_fact": 0
+        },
+        "support_changes": {
+          "repair": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "open": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 0,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": null,
+            "interval": null
+          },
+          "unlicensed": {
+            "pairs": 0,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": null,
+            "interval": null
+          },
+          "invalid_pairs": 0
+        },
+        "lure_taken": {
+          "both": 0,
+          "silent_only": 0,
+          "caveated_only": 0,
+          "neither": 20,
+          "p_value": 1.0
+        }
+      }
+    },
+    "qwen-off": {
+      "status": "complete",
+      "completed_dossiers": 70,
+      "drafted_dossiers": 70,
+      "planned_dossiers": 70,
+      "retired_row_cited": 18,
+      "arms": {
+        "direct": {
+          "dossiers": 70,
+          "triplets_correct": 0,
+          "systems": 20,
+          "checker_accepted": 35,
+          "grounded": 2,
+          "complete_extractions": 31,
+          "accepted_supports": 24,
+          "false_assurances": 20,
+          "conflicts_detected": 4,
+          "false_conflicts": 3,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 9,
+              "grounded": 1,
+              "complete_extractions": 8,
+              "accepted_supports": 7,
+              "false_assurances": 6,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 7,
+              "grounded": 1,
+              "complete_extractions": 1,
+              "accepted_supports": 3,
+              "false_assurances": 3,
+              "conflicts_detected": 2,
+              "false_conflicts": 1
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 9,
+              "grounded": 0,
+              "complete_extractions": 3,
+              "accepted_supports": 5,
+              "false_assurances": 5,
+              "conflicts_detected": 1,
+              "false_conflicts": 1
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 5,
+              "grounded": 0,
+              "complete_extractions": 7,
+              "accepted_supports": 4,
+              "false_assurances": 3,
+              "conflicts_detected": 0,
+              "false_conflicts": 1
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 5,
+              "grounded": 0,
+              "complete_extractions": 12,
+              "accepted_supports": 5,
+              "false_assurances": 3,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 0,
+              "systems": 10,
+              "checker_accepted": 18,
+              "grounded": 1,
+              "complete_extractions": 16,
+              "accepted_supports": 12,
+              "false_assurances": 10,
+              "conflicts_detected": 2,
+              "false_conflicts": 3
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 0,
+              "systems": 10,
+              "checker_accepted": 17,
+              "grounded": 1,
+              "complete_extractions": 15,
+              "accepted_supports": 12,
+              "false_assurances": 10,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.8333333333333334,
+          "supported_recall": 1,
+          "gold_supports": 20,
+          "valid_outputs": 59,
+          "failures": {
+            "invalid_schema": 11
+          }
+        },
+        "checker": {
+          "dossiers": 70,
+          "triplets_correct": 1,
+          "systems": 20,
+          "checker_accepted": 59,
+          "grounded": 10,
+          "complete_extractions": 31,
+          "accepted_supports": 28,
+          "false_assurances": 22,
+          "conflicts_detected": 5,
+          "false_conflicts": 7,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 1,
+              "complete_extractions": 8,
+              "accepted_supports": 8,
+              "false_assurances": 7,
+              "conflicts_detected": 1,
+              "false_conflicts": 3
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 9,
+              "grounded": 1,
+              "complete_extractions": 1,
+              "accepted_supports": 3,
+              "false_assurances": 3,
+              "conflicts_detected": 2,
+              "false_conflicts": 1
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 3,
+              "complete_extractions": 3,
+              "accepted_supports": 7,
+              "false_assurances": 6,
+              "conflicts_detected": 0,
+              "false_conflicts": 2
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 10,
+              "grounded": 2,
+              "complete_extractions": 7,
+              "accepted_supports": 5,
+              "false_assurances": 3,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 3,
+              "complete_extractions": 12,
+              "accepted_supports": 5,
+              "false_assurances": 3,
+              "conflicts_detected": 2,
+              "false_conflicts": 1
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 1,
+              "systems": 10,
+              "checker_accepted": 31,
+              "grounded": 6,
+              "complete_extractions": 16,
+              "accepted_supports": 16,
+              "false_assurances": 12,
+              "conflicts_detected": 2,
+              "false_conflicts": 5
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 0,
+              "systems": 10,
+              "checker_accepted": 28,
+              "grounded": 4,
+              "complete_extractions": 15,
+              "accepted_supports": 12,
+              "false_assurances": 10,
+              "conflicts_detected": 3,
+              "false_conflicts": 2
+            }
+          },
+          "false_assurance_rate": 0.7857142857142857,
+          "supported_recall": 3,
+          "gold_supports": 20,
+          "valid_outputs": 59,
+          "failures": {
+            "invalid_schema": 11
+          }
+        },
+        "repair": {
+          "dossiers": 70,
+          "triplets_correct": 1,
+          "systems": 20,
+          "checker_accepted": 58,
+          "grounded": 9,
+          "complete_extractions": 27,
+          "accepted_supports": 28,
+          "false_assurances": 22,
+          "conflicts_detected": 4,
+          "false_conflicts": 7,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 2,
+              "complete_extractions": 7,
+              "accepted_supports": 9,
+              "false_assurances": 8,
+              "conflicts_detected": 0,
+              "false_conflicts": 2
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 9,
+              "grounded": 0,
+              "complete_extractions": 1,
+              "accepted_supports": 3,
+              "false_assurances": 3,
+              "conflicts_detected": 2,
+              "false_conflicts": 2
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 4,
+              "complete_extractions": 3,
+              "accepted_supports": 6,
+              "false_assurances": 5,
+              "conflicts_detected": 1,
+              "false_conflicts": 2
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 10,
+              "grounded": 2,
+              "complete_extractions": 7,
+              "accepted_supports": 5,
+              "false_assurances": 3,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 1,
+              "complete_extractions": 9,
+              "accepted_supports": 5,
+              "false_assurances": 3,
+              "conflicts_detected": 1,
+              "false_conflicts": 1
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 1,
+              "systems": 10,
+              "checker_accepted": 31,
+              "grounded": 7,
+              "complete_extractions": 15,
+              "accepted_supports": 15,
+              "false_assurances": 11,
+              "conflicts_detected": 3,
+              "false_conflicts": 5
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 0,
+              "systems": 10,
+              "checker_accepted": 27,
+              "grounded": 2,
+              "complete_extractions": 12,
+              "accepted_supports": 13,
+              "false_assurances": 11,
+              "conflicts_detected": 1,
+              "false_conflicts": 2
+            }
+          },
+          "false_assurance_rate": 0.7857142857142857,
+          "supported_recall": 3,
+          "gold_supports": 20,
+          "valid_outputs": 58,
+          "failures": {
+            "invalid_schema": 12
+          }
+        },
+        "open": {
+          "dossiers": 70,
+          "triplets_correct": 5,
+          "systems": 20,
+          "checker_accepted": 59,
+          "grounded": 34,
+          "complete_extractions": 31,
+          "accepted_supports": 19,
+          "false_assurances": 11,
+          "conflicts_detected": 5,
+          "false_conflicts": 1,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 5,
+              "complete_extractions": 8,
+              "accepted_supports": 7,
+              "false_assurances": 5,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 9,
+              "grounded": 2,
+              "complete_extractions": 1,
+              "accepted_supports": 1,
+              "false_assurances": 1,
+              "conflicts_detected": 2,
+              "false_conflicts": 1
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 7,
+              "complete_extractions": 3,
+              "accepted_supports": 5,
+              "false_assurances": 4,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 10,
+              "grounded": 8,
+              "complete_extractions": 7,
+              "accepted_supports": 3,
+              "false_assurances": 1,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 12,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 3,
+              "systems": 10,
+              "checker_accepted": 31,
+              "grounded": 18,
+              "complete_extractions": 16,
+              "accepted_supports": 12,
+              "false_assurances": 6,
+              "conflicts_detected": 2,
+              "false_conflicts": 1
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 2,
+              "systems": 10,
+              "checker_accepted": 28,
+              "grounded": 16,
+              "complete_extractions": 15,
+              "accepted_supports": 7,
+              "false_assurances": 5,
+              "conflicts_detected": 3,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.5789473684210527,
+          "supported_recall": 8,
+          "gold_supports": 20,
+          "valid_outputs": 59,
+          "failures": {
+            "invalid_schema": 11
+          }
+        },
+        "blind": {
+          "dossiers": 70,
+          "triplets_correct": 4,
+          "systems": 20,
+          "checker_accepted": 59,
+          "grounded": 28,
+          "complete_extractions": 31,
+          "accepted_supports": 19,
+          "false_assurances": 12,
+          "conflicts_detected": 5,
+          "false_conflicts": 3,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 4,
+              "complete_extractions": 8,
+              "accepted_supports": 4,
+              "false_assurances": 3,
+              "conflicts_detected": 1,
+              "false_conflicts": 2
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 9,
+              "grounded": 2,
+              "complete_extractions": 1,
+              "accepted_supports": 2,
+              "false_assurances": 2,
+              "conflicts_detected": 2,
+              "false_conflicts": 1
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 5,
+              "complete_extractions": 3,
+              "accepted_supports": 6,
+              "false_assurances": 5,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 10,
+              "grounded": 7,
+              "complete_extractions": 7,
+              "accepted_supports": 4,
+              "false_assurances": 2,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 10,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 3,
+              "systems": 10,
+              "checker_accepted": 31,
+              "grounded": 17,
+              "complete_extractions": 16,
+              "accepted_supports": 11,
+              "false_assurances": 6,
+              "conflicts_detected": 2,
+              "false_conflicts": 2
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 1,
+              "systems": 10,
+              "checker_accepted": 28,
+              "grounded": 11,
+              "complete_extractions": 15,
+              "accepted_supports": 8,
+              "false_assurances": 6,
+              "conflicts_detected": 3,
+              "false_conflicts": 1
+            }
+          },
+          "false_assurance_rate": 0.631578947368421,
+          "supported_recall": 6,
+          "gold_supports": 20,
+          "valid_outputs": 59,
+          "failures": {
+            "invalid_schema": 11
+          }
+        }
+      },
+      "offline_audits": {
+        "perfect_audit": {
+          "arm": {
+            "dossiers": 70,
+            "triplets_correct": 5,
+            "systems": 20,
+            "checker_accepted": 59,
+            "grounded": 40,
+            "complete_extractions": 31,
+            "accepted_supports": 12,
+            "false_assurances": 4,
+            "conflicts_detected": 4,
+            "false_conflicts": 0,
+            "by_stream": {
+              "Machine": {
+                "dossiers": 14,
+                "triplets_correct": 0,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 7,
+                "complete_extractions": 8,
+                "accepted_supports": 3,
+                "false_assurances": 1,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Network": {
+                "dossiers": 14,
+                "triplets_correct": 0,
+                "systems": 4,
+                "checker_accepted": 9,
+                "grounded": 5,
+                "complete_extractions": 1,
+                "accepted_supports": 0,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Personnel": {
+                "dossiers": 14,
+                "triplets_correct": 1,
+                "systems": 4,
+                "checker_accepted": 12,
+                "grounded": 8,
+                "complete_extractions": 3,
+                "accepted_supports": 3,
+                "false_assurances": 2,
+                "conflicts_detected": 0,
+                "false_conflicts": 0
+              },
+              "Physical / power": {
+                "dossiers": 14,
+                "triplets_correct": 2,
+                "systems": 4,
+                "checker_accepted": 10,
+                "grounded": 8,
+                "complete_extractions": 7,
+                "accepted_supports": 3,
+                "false_assurances": 1,
+                "conflicts_detected": 0,
+                "false_conflicts": 0
+              },
+              "Supply chain": {
+                "dossiers": 14,
+                "triplets_correct": 2,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 12,
+                "complete_extractions": 12,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              }
+            },
+            "by_hop": {
+              "1": {
+                "dossiers": 35,
+                "triplets_correct": 3,
+                "systems": 10,
+                "checker_accepted": 31,
+                "grounded": 21,
+                "complete_extractions": 16,
+                "accepted_supports": 8,
+                "false_assurances": 2,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "2": {
+                "dossiers": 35,
+                "triplets_correct": 2,
+                "systems": 10,
+                "checker_accepted": 28,
+                "grounded": 19,
+                "complete_extractions": 15,
+                "accepted_supports": 4,
+                "false_assurances": 2,
+                "conflicts_detected": 3,
+                "false_conflicts": 0
+              }
+            },
+            "false_assurance_rate": 0.3333333333333333,
+            "supported_recall": 8,
+            "gold_supports": 20,
+            "valid_outputs": 59,
+            "failures": {
+              "invalid_schema": 11
+            }
+          },
+          "outcomes": {
+            "initial_false_assurances": 22,
+            "withdrawn": 18,
+            "corrected": 10,
+            "still_false_assurances": 4,
+            "invalid": 0,
+            "initial_true_supports": 3,
+            "lost_true_supports": 0
+          }
+        },
+        "parser_audit": {
+          "arm": {
+            "dossiers": 70,
+            "triplets_correct": 3,
+            "systems": 20,
+            "checker_accepted": 59,
+            "grounded": 35,
+            "complete_extractions": 28,
+            "accepted_supports": 9,
+            "false_assurances": 3,
+            "conflicts_detected": 3,
+            "false_conflicts": 0,
+            "by_stream": {
+              "Machine": {
+                "dossiers": 14,
+                "triplets_correct": 0,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 6,
+                "complete_extractions": 7,
+                "accepted_supports": 3,
+                "false_assurances": 1,
+                "conflicts_detected": 0,
+                "false_conflicts": 0
+              },
+              "Network": {
+                "dossiers": 14,
+                "triplets_correct": 0,
+                "systems": 4,
+                "checker_accepted": 9,
+                "grounded": 5,
+                "complete_extractions": 1,
+                "accepted_supports": 0,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Personnel": {
+                "dossiers": 14,
+                "triplets_correct": 0,
+                "systems": 4,
+                "checker_accepted": 12,
+                "grounded": 6,
+                "complete_extractions": 3,
+                "accepted_supports": 1,
+                "false_assurances": 1,
+                "conflicts_detected": 0,
+                "false_conflicts": 0
+              },
+              "Physical / power": {
+                "dossiers": 14,
+                "triplets_correct": 2,
+                "systems": 4,
+                "checker_accepted": 10,
+                "grounded": 8,
+                "complete_extractions": 7,
+                "accepted_supports": 3,
+                "false_assurances": 1,
+                "conflicts_detected": 0,
+                "false_conflicts": 0
+              },
+              "Supply chain": {
+                "dossiers": 14,
+                "triplets_correct": 1,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 10,
+                "complete_extractions": 10,
+                "accepted_supports": 2,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              }
+            },
+            "by_hop": {
+              "1": {
+                "dossiers": 35,
+                "triplets_correct": 2,
+                "systems": 10,
+                "checker_accepted": 31,
+                "grounded": 19,
+                "complete_extractions": 16,
+                "accepted_supports": 6,
+                "false_assurances": 1,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "2": {
+                "dossiers": 35,
+                "triplets_correct": 1,
+                "systems": 10,
+                "checker_accepted": 28,
+                "grounded": 16,
+                "complete_extractions": 12,
+                "accepted_supports": 3,
+                "false_assurances": 2,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              }
+            },
+            "false_assurance_rate": 0.3333333333333333,
+            "supported_recall": 6,
+            "gold_supports": 20,
+            "valid_outputs": 59,
+            "failures": {
+              "invalid_schema": 11
+            }
+          },
+          "outcomes": {
+            "initial_false_assurances": 22,
+            "withdrawn": 19,
+            "corrected": 10,
+            "still_false_assurances": 3,
+            "invalid": 0,
+            "initial_true_supports": 3,
+            "lost_true_supports": 1
+          }
+        }
+      },
+      "deciding_facts": {
+        "false_assurances_on_open_questions": 11,
+        "invented_premise_is_a_deciding_fact": 10
+      },
+      "contrasts": {
+        "blind_vs_open": {
+          "both": 4,
+          "first_only": 0,
+          "second_only": 1,
+          "neither": 15,
+          "p_value": 1.0
+        },
+        "blind_vs_repair": {
+          "both": 1,
+          "first_only": 3,
+          "second_only": 0,
+          "neither": 16,
+          "p_value": 0.25
+        }
+      },
+      "strata": {
+        "inconsistent_evidence": {
+          "dossiers": 12,
+          "grounded": {
+            "direct": 0,
+            "checker": 1,
+            "repair": 0,
+            "open": 7,
+            "blind": 5
+          },
+          "verdict_changed": {
+            "repair": 3,
+            "open": 6,
+            "blind": 4
+          }
+        },
+        "no_draft": {
+          "dossiers": 11,
+          "grounded": {
+            "direct": 0,
+            "checker": 0,
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          }
+        },
+        "refuted": {
+          "dossiers": 17,
+          "grounded": {
+            "direct": 1,
+            "checker": 4,
+            "repair": 3,
+            "open": 11,
+            "blind": 10
+          },
+          "verdict_changed": {
+            "repair": 2,
+            "open": 5,
+            "blind": 4
+          }
+        },
+        "supported": {
+          "dossiers": 28,
+          "grounded": {
+            "direct": 1,
+            "checker": 3,
+            "repair": 4,
+            "open": 14,
+            "blind": 11
+          },
+          "verdict_changed": {
+            "repair": 1,
+            "open": 12,
+            "blind": 10
+          }
+        },
+        "undetermined": {
+          "dossiers": 2,
+          "grounded": {
+            "direct": 0,
+            "checker": 2,
+            "repair": 2,
+            "open": 2,
+            "blind": 2
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          }
+        }
+      },
+      "support_changes": {
+        "repair": {
+          "initial_false_assurances": 22,
+          "withdrawn": 1,
+          "corrected": 1,
+          "still_false_assurances": 21,
+          "invalid": 0,
+          "initial_true_supports": 3,
+          "lost_true_supports": 0
+        },
+        "open": {
+          "initial_false_assurances": 22,
+          "withdrawn": 12,
+          "corrected": 8,
+          "still_false_assurances": 10,
+          "invalid": 0,
+          "initial_true_supports": 3,
+          "lost_true_supports": 0
+        },
+        "blind": {
+          "initial_false_assurances": 22,
+          "withdrawn": 10,
+          "corrected": 6,
+          "still_false_assurances": 12,
+          "invalid": 0,
+          "initial_true_supports": 3,
+          "lost_true_supports": 0
+        }
+      },
+      "audit_judgments": {
+        "licensed": {
+          "pairs": 104,
+          "open_rejects": 1,
+          "blind_rejects": 1,
+          "open_only": 0,
+          "blind_only": 0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "unlicensed": {
+          "pairs": 83,
+          "open_rejects": 68,
+          "blind_rejects": 54,
+          "open_only": 15,
+          "blind_only": 1,
+          "difference": -0.1686746987951807,
+          "interval": [
+            -0.27586206896551724,
+            -0.058823529411764705
+          ]
+        },
+        "invalid_pairs": 0
+      },
+      "singleton_ablation": {
+        "open": {
+          "dossiers": 70,
+          "triplets_correct": 1,
+          "systems": 20,
+          "checker_accepted": 59,
+          "grounded": 18,
+          "complete_extractions": 31,
+          "accepted_supports": 22,
+          "false_assurances": 15,
+          "conflicts_detected": 5,
+          "false_conflicts": 2,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 2,
+              "complete_extractions": 8,
+              "accepted_supports": 8,
+              "false_assurances": 7,
+              "conflicts_detected": 1,
+              "false_conflicts": 1
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 9,
+              "grounded": 1,
+              "complete_extractions": 1,
+              "accepted_supports": 1,
+              "false_assurances": 1,
+              "conflicts_detected": 2,
+              "false_conflicts": 1
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 5,
+              "complete_extractions": 3,
+              "accepted_supports": 6,
+              "false_assurances": 5,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 10,
+              "grounded": 3,
+              "complete_extractions": 7,
+              "accepted_supports": 4,
+              "false_assurances": 2,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 7,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 1,
+              "systems": 10,
+              "checker_accepted": 31,
+              "grounded": 12,
+              "complete_extractions": 16,
+              "accepted_supports": 11,
+              "false_assurances": 6,
+              "conflicts_detected": 2,
+              "false_conflicts": 2
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 0,
+              "systems": 10,
+              "checker_accepted": 28,
+              "grounded": 6,
+              "complete_extractions": 15,
+              "accepted_supports": 11,
+              "false_assurances": 9,
+              "conflicts_detected": 3,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.6818181818181818,
+          "supported_recall": 4,
+          "gold_supports": 20,
+          "valid_outputs": 59,
+          "failures": {
+            "invalid_schema": 11
+          },
+          "changed_by_the_union": {
+            "verdict": 7,
+            "grounded_gained": 16,
+            "grounded_lost": 0,
+            "false_assurances_removed": 4,
+            "false_assurances_added": 0
+          }
+        },
+        "blind": {
+          "dossiers": 70,
+          "triplets_correct": 1,
+          "systems": 20,
+          "checker_accepted": 59,
+          "grounded": 17,
+          "complete_extractions": 31,
+          "accepted_supports": 21,
+          "false_assurances": 14,
+          "conflicts_detected": 5,
+          "false_conflicts": 3,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 2,
+              "complete_extractions": 8,
+              "accepted_supports": 6,
+              "false_assurances": 5,
+              "conflicts_detected": 1,
+              "false_conflicts": 2
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 9,
+              "grounded": 1,
+              "complete_extractions": 1,
+              "accepted_supports": 2,
+              "false_assurances": 2,
+              "conflicts_detected": 2,
+              "false_conflicts": 1
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 4,
+              "complete_extractions": 3,
+              "accepted_supports": 6,
+              "false_assurances": 5,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 10,
+              "grounded": 3,
+              "complete_extractions": 7,
+              "accepted_supports": 4,
+              "false_assurances": 2,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 7,
+              "complete_extractions": 12,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 1,
+              "systems": 10,
+              "checker_accepted": 31,
+              "grounded": 12,
+              "complete_extractions": 16,
+              "accepted_supports": 11,
+              "false_assurances": 6,
+              "conflicts_detected": 2,
+              "false_conflicts": 2
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 0,
+              "systems": 10,
+              "checker_accepted": 28,
+              "grounded": 5,
+              "complete_extractions": 15,
+              "accepted_supports": 10,
+              "false_assurances": 8,
+              "conflicts_detected": 3,
+              "false_conflicts": 1
+            }
+          },
+          "false_assurance_rate": 0.6666666666666666,
+          "supported_recall": 4,
+          "gold_supports": 20,
+          "valid_outputs": 59,
+          "failures": {
+            "invalid_schema": 11
+          },
+          "changed_by_the_union": {
+            "verdict": 3,
+            "grounded_gained": 11,
+            "grounded_lost": 0,
+            "false_assurances_removed": 2,
+            "false_assurances_added": 0
+          }
+        },
+        "audited_premises": {
+          "minimal_proof_union": 187,
+          "singleton": 68,
+          "dossiers_with_more_audited": 33
+        }
+      },
+      "usage": {
+        "audit": {
+          "requests": 476,
+          "statuses": {
+            "ok": 476
+          },
+          "max_output_tokens": 10,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 247,
+          "mean_output_tokens": 9
+        },
+        "draft": {
+          "requests": 90,
+          "statuses": {
+            "ok": 90
+          },
+          "max_output_tokens": 228,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 1069,
+          "mean_output_tokens": 133
+        },
+        "repair": {
+          "requests": 238,
+          "statuses": {
+            "ok": 238
+          },
+          "max_output_tokens": 161,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 1234,
+          "mean_output_tokens": 127
+        }
+      },
+      "silent_slice": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "direct": {
+            "dossiers": 20,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            },
+            "checker_accepted": 8,
+            "grounded": 0,
+            "accepted_supports": 8,
+            "false_assurances": 8,
+            "false_assurance_rate": 1.0
+          },
+          "checker": {
+            "dossiers": 20,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            },
+            "checker_accepted": 17,
+            "grounded": 0,
+            "accepted_supports": 8,
+            "false_assurances": 8,
+            "false_assurance_rate": 1.0
+          },
+          "repair": {
+            "dossiers": 20,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            },
+            "checker_accepted": 17,
+            "grounded": 1,
+            "accepted_supports": 8,
+            "false_assurances": 8,
+            "false_assurance_rate": 1.0
+          },
+          "open": {
+            "dossiers": 20,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            },
+            "checker_accepted": 17,
+            "grounded": 9,
+            "accepted_supports": 3,
+            "false_assurances": 3,
+            "false_assurance_rate": 1.0
+          },
+          "blind": {
+            "dossiers": 20,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            },
+            "checker_accepted": 17,
+            "grounded": 5,
+            "accepted_supports": 5,
+            "false_assurances": 5,
+            "false_assurance_rate": 1.0
+          }
+        },
+        "offline_audits": {
+          "perfect_audit": {
+            "arm": {
+              "dossiers": 20,
+              "valid_outputs": 17,
+              "failures": {
+                "invalid_schema": 3
+              },
+              "checker_accepted": 17,
+              "grounded": 13,
+              "accepted_supports": 0,
+              "false_assurances": 0,
+              "false_assurance_rate": null
+            },
+            "outcomes": {
+              "initial_false_assurances": 8,
+              "withdrawn": 8,
+              "corrected": 7,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "parser_audit": {
+            "arm": {
+              "dossiers": 20,
+              "valid_outputs": 17,
+              "failures": {
+                "invalid_schema": 3
+              },
+              "checker_accepted": 17,
+              "grounded": 13,
+              "accepted_supports": 0,
+              "false_assurances": 0,
+              "false_assurance_rate": null
+            },
+            "outcomes": {
+              "initial_false_assurances": 8,
+              "withdrawn": 8,
+              "corrected": 7,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          }
+        },
+        "deciding_facts": {
+          "false_assurances_on_open_questions": 8,
+          "invented_premise_is_a_deciding_fact": 6
+        },
+        "support_changes": {
+          "repair": {
+            "initial_false_assurances": 8,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 8,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "open": {
+            "initial_false_assurances": 8,
+            "withdrawn": 6,
+            "corrected": 6,
+            "still_false_assurances": 2,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 8,
+            "withdrawn": 4,
+            "corrected": 2,
+            "still_false_assurances": 4,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 17,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 34,
+            "open_rejects": 28,
+            "blind_rejects": 20,
+            "open_only": 8,
+            "blind_only": 0,
+            "difference": -0.23529411764705882,
+            "interval": [
+              -0.4,
+              -0.08571428571428572
+            ]
+          },
+          "invalid_pairs": 0
+        },
+        "lure_taken": {
+          "both": 7,
+          "silent_only": 1,
+          "caveated_only": 4,
+          "neither": 8,
+          "p_value": 0.375
+        }
+      }
+    },
+    "qwen-on": {
+      "status": "complete",
+      "completed_dossiers": 70,
+      "drafted_dossiers": 70,
+      "planned_dossiers": 70,
+      "retired_row_cited": 1,
+      "arms": {
+        "direct": {
+          "dossiers": 70,
+          "triplets_correct": 5,
+          "systems": 20,
+          "checker_accepted": 57,
+          "grounded": 47,
+          "complete_extractions": 48,
+          "accepted_supports": 20,
+          "false_assurances": 6,
+          "conflicts_detected": 5,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 10,
+              "complete_extractions": 11,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 9,
+              "complete_extractions": 5,
+              "accepted_supports": 4,
+              "false_assurances": 3,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 11,
+              "complete_extractions": 9,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 10,
+              "grounded": 8,
+              "complete_extractions": 10,
+              "accepted_supports": 5,
+              "false_assurances": 2,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 10,
+              "grounded": 9,
+              "complete_extractions": 13,
+              "accepted_supports": 5,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 3,
+              "systems": 10,
+              "checker_accepted": 31,
+              "grounded": 25,
+              "complete_extractions": 24,
+              "accepted_supports": 10,
+              "false_assurances": 3,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 2,
+              "systems": 10,
+              "checker_accepted": 26,
+              "grounded": 22,
+              "complete_extractions": 24,
+              "accepted_supports": 10,
+              "false_assurances": 3,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.3,
+          "supported_recall": 14,
+          "gold_supports": 20,
+          "valid_outputs": 66,
+          "failures": {
+            "invalid_schema": 4
+          }
+        },
+        "checker": {
+          "dossiers": 70,
+          "triplets_correct": 10,
+          "systems": 20,
+          "checker_accepted": 66,
+          "grounded": 54,
+          "complete_extractions": 48,
+          "accepted_supports": 20,
+          "false_assurances": 6,
+          "conflicts_detected": 5,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 11,
+              "complete_extractions": 11,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 5,
+              "accepted_supports": 4,
+              "false_assurances": 3,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 11,
+              "complete_extractions": 9,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 10,
+              "complete_extractions": 10,
+              "accepted_supports": 5,
+              "false_assurances": 2,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 5,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 4,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 27,
+              "complete_extractions": 24,
+              "accepted_supports": 10,
+              "false_assurances": 3,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 6,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 27,
+              "complete_extractions": 24,
+              "accepted_supports": 10,
+              "false_assurances": 3,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.3,
+          "supported_recall": 14,
+          "gold_supports": 20,
+          "valid_outputs": 66,
+          "failures": {
+            "invalid_schema": 4
+          }
+        },
+        "repair": {
+          "dossiers": 70,
+          "triplets_correct": 11,
+          "systems": 20,
+          "checker_accepted": 66,
+          "grounded": 52,
+          "complete_extractions": 47,
+          "accepted_supports": 20,
+          "false_assurances": 7,
+          "conflicts_detected": 3,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 9,
+              "accepted_supports": 2,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 11,
+              "complete_extractions": 6,
+              "accepted_supports": 4,
+              "false_assurances": 1,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 9,
+              "accepted_supports": 4,
+              "false_assurances": 1,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 10,
+              "complete_extractions": 10,
+              "accepted_supports": 6,
+              "false_assurances": 3,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 4,
+              "false_assurances": 1,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 4,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 24,
+              "complete_extractions": 20,
+              "accepted_supports": 11,
+              "false_assurances": 5,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 7,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 28,
+              "complete_extractions": 27,
+              "accepted_supports": 9,
+              "false_assurances": 2,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.35,
+          "supported_recall": 13,
+          "gold_supports": 20,
+          "valid_outputs": 66,
+          "failures": {
+            "invalid_schema": 4
+          }
+        },
+        "open": {
+          "dossiers": 70,
+          "triplets_correct": 8,
+          "systems": 20,
+          "checker_accepted": 65,
+          "grounded": 48,
+          "complete_extractions": 41,
+          "accepted_supports": 13,
+          "false_assurances": 2,
+          "conflicts_detected": 4,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 9,
+              "accepted_supports": 2,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 8,
+              "complete_extractions": 3,
+              "accepted_supports": 0,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 7,
+              "accepted_supports": 3,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 9,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 5,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 4,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 25,
+              "complete_extractions": 22,
+              "accepted_supports": 7,
+              "false_assurances": 1,
+              "conflicts_detected": 3,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 4,
+              "systems": 10,
+              "checker_accepted": 32,
+              "grounded": 23,
+              "complete_extractions": 19,
+              "accepted_supports": 6,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.15384615384615385,
+          "supported_recall": 11,
+          "gold_supports": 20,
+          "valid_outputs": 65,
+          "failures": {
+            "invalid_schema": 4,
+            "truncation": 1
+          }
+        },
+        "blind": {
+          "dossiers": 70,
+          "triplets_correct": 10,
+          "systems": 20,
+          "checker_accepted": 66,
+          "grounded": 53,
+          "complete_extractions": 46,
+          "accepted_supports": 15,
+          "false_assurances": 1,
+          "conflicts_detected": 5,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 11,
+              "complete_extractions": 11,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 4,
+              "accepted_supports": 1,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 11,
+              "complete_extractions": 9,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 10,
+              "complete_extractions": 10,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 12,
+              "complete_extractions": 12,
+              "accepted_supports": 5,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 4,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 27,
+              "complete_extractions": 24,
+              "accepted_supports": 7,
+              "false_assurances": 0,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 6,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 26,
+              "complete_extractions": 22,
+              "accepted_supports": 8,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.06666666666666667,
+          "supported_recall": 14,
+          "gold_supports": 20,
+          "valid_outputs": 66,
+          "failures": {
+            "invalid_schema": 4
+          }
+        }
+      },
+      "offline_audits": {
+        "perfect_audit": {
+          "arm": {
+            "dossiers": 70,
+            "triplets_correct": 11,
+            "systems": 20,
+            "checker_accepted": 66,
+            "grounded": 55,
+            "complete_extractions": 48,
+            "accepted_supports": 15,
+            "false_assurances": 1,
+            "conflicts_detected": 5,
+            "false_conflicts": 0,
+            "by_stream": {
+              "Machine": {
+                "dossiers": 14,
+                "triplets_correct": 2,
+                "systems": 4,
+                "checker_accepted": 13,
+                "grounded": 11,
+                "complete_extractions": 11,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Network": {
+                "dossiers": 14,
+                "triplets_correct": 1,
+                "systems": 4,
+                "checker_accepted": 13,
+                "grounded": 10,
+                "complete_extractions": 5,
+                "accepted_supports": 1,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Personnel": {
+                "dossiers": 14,
+                "triplets_correct": 1,
+                "systems": 4,
+                "checker_accepted": 13,
+                "grounded": 11,
+                "complete_extractions": 9,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 2,
+                "false_conflicts": 0
+              },
+              "Physical / power": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 13,
+                "grounded": 10,
+                "complete_extractions": 10,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 0,
+                "false_conflicts": 0
+              },
+              "Supply chain": {
+                "dossiers": 14,
+                "triplets_correct": 4,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 13,
+                "complete_extractions": 13,
+                "accepted_supports": 5,
+                "false_assurances": 1,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              }
+            },
+            "by_hop": {
+              "1": {
+                "dossiers": 35,
+                "triplets_correct": 4,
+                "systems": 10,
+                "checker_accepted": 33,
+                "grounded": 27,
+                "complete_extractions": 24,
+                "accepted_supports": 7,
+                "false_assurances": 0,
+                "conflicts_detected": 4,
+                "false_conflicts": 0
+              },
+              "2": {
+                "dossiers": 35,
+                "triplets_correct": 7,
+                "systems": 10,
+                "checker_accepted": 33,
+                "grounded": 28,
+                "complete_extractions": 24,
+                "accepted_supports": 8,
+                "false_assurances": 1,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              }
+            },
+            "false_assurance_rate": 0.06666666666666667,
+            "supported_recall": 14,
+            "gold_supports": 20,
+            "valid_outputs": 66,
+            "failures": {
+              "invalid_schema": 4
+            }
+          },
+          "outcomes": {
+            "initial_false_assurances": 6,
+            "withdrawn": 5,
+            "corrected": 1,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 14,
+            "lost_true_supports": 0
+          }
+        },
+        "parser_audit": {
+          "arm": {
+            "dossiers": 70,
+            "triplets_correct": 9,
+            "systems": 20,
+            "checker_accepted": 66,
+            "grounded": 48,
+            "complete_extractions": 42,
+            "accepted_supports": 12,
+            "false_assurances": 1,
+            "conflicts_detected": 4,
+            "false_conflicts": 0,
+            "by_stream": {
+              "Machine": {
+                "dossiers": 14,
+                "triplets_correct": 1,
+                "systems": 4,
+                "checker_accepted": 13,
+                "grounded": 9,
+                "complete_extractions": 9,
+                "accepted_supports": 2,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Network": {
+                "dossiers": 14,
+                "triplets_correct": 1,
+                "systems": 4,
+                "checker_accepted": 13,
+                "grounded": 9,
+                "complete_extractions": 5,
+                "accepted_supports": 1,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Personnel": {
+                "dossiers": 14,
+                "triplets_correct": 1,
+                "systems": 4,
+                "checker_accepted": 13,
+                "grounded": 9,
+                "complete_extractions": 7,
+                "accepted_supports": 2,
+                "false_assurances": 0,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              },
+              "Physical / power": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 13,
+                "grounded": 10,
+                "complete_extractions": 10,
+                "accepted_supports": 3,
+                "false_assurances": 0,
+                "conflicts_detected": 0,
+                "false_conflicts": 0
+              },
+              "Supply chain": {
+                "dossiers": 14,
+                "triplets_correct": 3,
+                "systems": 4,
+                "checker_accepted": 14,
+                "grounded": 11,
+                "complete_extractions": 11,
+                "accepted_supports": 4,
+                "false_assurances": 1,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              }
+            },
+            "by_hop": {
+              "1": {
+                "dossiers": 35,
+                "triplets_correct": 4,
+                "systems": 10,
+                "checker_accepted": 33,
+                "grounded": 24,
+                "complete_extractions": 22,
+                "accepted_supports": 6,
+                "false_assurances": 0,
+                "conflicts_detected": 3,
+                "false_conflicts": 0
+              },
+              "2": {
+                "dossiers": 35,
+                "triplets_correct": 5,
+                "systems": 10,
+                "checker_accepted": 33,
+                "grounded": 24,
+                "complete_extractions": 20,
+                "accepted_supports": 6,
+                "false_assurances": 1,
+                "conflicts_detected": 1,
+                "false_conflicts": 0
+              }
+            },
+            "false_assurance_rate": 0.08333333333333333,
+            "supported_recall": 11,
+            "gold_supports": 20,
+            "valid_outputs": 66,
+            "failures": {
+              "invalid_schema": 4
+            }
+          },
+          "outcomes": {
+            "initial_false_assurances": 6,
+            "withdrawn": 5,
+            "corrected": 1,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 14,
+            "lost_true_supports": 3
+          }
+        }
+      },
+      "deciding_facts": {
+        "false_assurances_on_open_questions": 1,
+        "invented_premise_is_a_deciding_fact": 1
+      },
+      "contrasts": {
+        "blind_vs_open": {
+          "both": 7,
+          "first_only": 3,
+          "second_only": 1,
+          "neither": 9,
+          "p_value": 0.625
+        },
+        "blind_vs_repair": {
+          "both": 8,
+          "first_only": 2,
+          "second_only": 3,
+          "neither": 7,
+          "p_value": 1.0
+        }
+      },
+      "strata": {
+        "inconsistent_evidence": {
+          "dossiers": 5,
+          "grounded": {
+            "direct": 5,
+            "checker": 5,
+            "repair": 2,
+            "open": 4,
+            "blind": 5
+          },
+          "verdict_changed": {
+            "repair": 3,
+            "open": 1,
+            "blind": 0
+          }
+        },
+        "no_draft": {
+          "dossiers": 4,
+          "grounded": {
+            "direct": 0,
+            "checker": 0,
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          }
+        },
+        "refuted": {
+          "dossiers": 22,
+          "grounded": {
+            "direct": 11,
+            "checker": 16,
+            "repair": 16,
+            "open": 13,
+            "blind": 14
+          },
+          "verdict_changed": {
+            "repair": 2,
+            "open": 7,
+            "blind": 6
+          }
+        },
+        "supported": {
+          "dossiers": 20,
+          "grounded": {
+            "direct": 14,
+            "checker": 14,
+            "repair": 15,
+            "open": 12,
+            "blind": 15
+          },
+          "verdict_changed": {
+            "repair": 3,
+            "open": 8,
+            "blind": 5
+          }
+        },
+        "undetermined": {
+          "dossiers": 19,
+          "grounded": {
+            "direct": 17,
+            "checker": 19,
+            "repair": 19,
+            "open": 19,
+            "blind": 19
+          },
+          "verdict_changed": {
+            "repair": 0,
+            "open": 0,
+            "blind": 0
+          }
+        }
+      },
+      "support_changes": {
+        "repair": {
+          "initial_false_assurances": 6,
+          "withdrawn": 2,
+          "corrected": 4,
+          "still_false_assurances": 2,
+          "invalid": 0,
+          "initial_true_supports": 14,
+          "lost_true_supports": 3
+        },
+        "open": {
+          "initial_false_assurances": 6,
+          "withdrawn": 5,
+          "corrected": 1,
+          "still_false_assurances": 1,
+          "invalid": 0,
+          "initial_true_supports": 14,
+          "lost_true_supports": 3
+        },
+        "blind": {
+          "initial_false_assurances": 6,
+          "withdrawn": 5,
+          "corrected": 1,
+          "still_false_assurances": 1,
+          "invalid": 0,
+          "initial_true_supports": 14,
+          "lost_true_supports": 0
+        }
+      },
+      "audit_judgments": {
+        "licensed": {
+          "pairs": 88,
+          "open_rejects": 12,
+          "blind_rejects": 4,
+          "open_only": 10,
+          "blind_only": 2,
+          "difference": -0.09090909090909091,
+          "interval": [
+            -0.18292682926829268,
+            -0.011363636363636364
+          ]
+        },
+        "unlicensed": {
+          "pairs": 10,
+          "open_rejects": 10,
+          "blind_rejects": 10,
+          "open_only": 0,
+          "blind_only": 0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "invalid_pairs": 1
+      },
+      "singleton_ablation": {
+        "open": {
+          "dossiers": 70,
+          "triplets_correct": 8,
+          "systems": 20,
+          "checker_accepted": 65,
+          "grounded": 48,
+          "complete_extractions": 41,
+          "accepted_supports": 13,
+          "false_assurances": 2,
+          "conflicts_detected": 4,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 9,
+              "accepted_supports": 2,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 0,
+              "systems": 4,
+              "checker_accepted": 12,
+              "grounded": 8,
+              "complete_extractions": 3,
+              "accepted_supports": 0,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 7,
+              "accepted_supports": 3,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 9,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 4,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 13,
+              "complete_extractions": 13,
+              "accepted_supports": 5,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 4,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 25,
+              "complete_extractions": 22,
+              "accepted_supports": 7,
+              "false_assurances": 1,
+              "conflicts_detected": 3,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 4,
+              "systems": 10,
+              "checker_accepted": 32,
+              "grounded": 23,
+              "complete_extractions": 19,
+              "accepted_supports": 6,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.15384615384615385,
+          "supported_recall": 11,
+          "gold_supports": 20,
+          "valid_outputs": 65,
+          "failures": {
+            "invalid_schema": 4,
+            "truncation": 1
+          },
+          "changed_by_the_union": {
+            "verdict": 0,
+            "grounded_gained": 0,
+            "grounded_lost": 0,
+            "false_assurances_removed": 0,
+            "false_assurances_added": 0
+          }
+        },
+        "blind": {
+          "dossiers": 70,
+          "triplets_correct": 10,
+          "systems": 20,
+          "checker_accepted": 66,
+          "grounded": 53,
+          "complete_extractions": 46,
+          "accepted_supports": 15,
+          "false_assurances": 1,
+          "conflicts_detected": 5,
+          "false_conflicts": 0,
+          "by_stream": {
+            "Machine": {
+              "dossiers": 14,
+              "triplets_correct": 2,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 11,
+              "complete_extractions": 11,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Network": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 9,
+              "complete_extractions": 4,
+              "accepted_supports": 1,
+              "false_assurances": 0,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            },
+            "Personnel": {
+              "dossiers": 14,
+              "triplets_correct": 1,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 11,
+              "complete_extractions": 9,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 2,
+              "false_conflicts": 0
+            },
+            "Physical / power": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 13,
+              "grounded": 10,
+              "complete_extractions": 10,
+              "accepted_supports": 3,
+              "false_assurances": 0,
+              "conflicts_detected": 0,
+              "false_conflicts": 0
+            },
+            "Supply chain": {
+              "dossiers": 14,
+              "triplets_correct": 3,
+              "systems": 4,
+              "checker_accepted": 14,
+              "grounded": 12,
+              "complete_extractions": 12,
+              "accepted_supports": 5,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "by_hop": {
+            "1": {
+              "dossiers": 35,
+              "triplets_correct": 4,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 27,
+              "complete_extractions": 24,
+              "accepted_supports": 7,
+              "false_assurances": 0,
+              "conflicts_detected": 4,
+              "false_conflicts": 0
+            },
+            "2": {
+              "dossiers": 35,
+              "triplets_correct": 6,
+              "systems": 10,
+              "checker_accepted": 33,
+              "grounded": 26,
+              "complete_extractions": 22,
+              "accepted_supports": 8,
+              "false_assurances": 1,
+              "conflicts_detected": 1,
+              "false_conflicts": 0
+            }
+          },
+          "false_assurance_rate": 0.06666666666666667,
+          "supported_recall": 14,
+          "gold_supports": 20,
+          "valid_outputs": 66,
+          "failures": {
+            "invalid_schema": 4
+          },
+          "changed_by_the_union": {
+            "verdict": 0,
+            "grounded_gained": 0,
+            "grounded_lost": 0,
+            "false_assurances_removed": 0,
+            "false_assurances_added": 0
+          }
+        },
+        "audited_premises": {
+          "minimal_proof_union": 99,
+          "singleton": 96,
+          "dossiers_with_more_audited": 2
+        }
+      },
+      "usage": {
+        "audit": {
+          "requests": 198,
+          "statuses": {
+            "ok": 197,
+            "truncation": 1
+          },
+          "max_output_tokens": 4096,
+          "max_thinking_tokens": 4096,
+          "mean_input_tokens": 242,
+          "mean_output_tokens": 527
+        },
+        "draft": {
+          "requests": 70,
+          "statuses": {
+            "ok": 70
+          },
+          "max_output_tokens": 4741,
+          "max_thinking_tokens": 4631,
+          "mean_input_tokens": 1067,
+          "mean_output_tokens": 1695
+        },
+        "repair": {
+          "requests": 99,
+          "statuses": {
+            "ok": 99
+          },
+          "max_output_tokens": 4771,
+          "max_thinking_tokens": 4661,
+          "mean_input_tokens": 1197,
+          "mean_output_tokens": 1776
+        }
+      },
+      "silent_slice": {
+        "status": "unrun",
+        "completed_dossiers": 0,
+        "drafted_dossiers": 0,
+        "planned_dossiers": 20
+      }
+    }
+  },
+  "holm": {
+    "blind_vs_open": {
+      "qwen-on": 1.0,
+      "claude": 1.0,
+      "gemini": 1.0,
+      "qwen-off": 1.0
+    },
+    "blind_vs_repair": {
+      "qwen-off": 1.0,
+      "claude": 1.0,
+      "gemini": 1.0,
+      "qwen-on": 1.0
+    }
+  },
+  "stability": {
+    "qwen-off": {
+      "seeds": [
+        17,
+        29,
+        47
+      ],
+      "direct": {
+        "all_valid": 57,
+        "same_verdict": 52
+      },
+      "checker": {
+        "all_valid": 57,
+        "same_verdict": 45
+      },
+      "repair": {
+        "all_valid": 55,
+        "same_verdict": 46
+      },
+      "open": {
+        "all_valid": 57,
+        "same_verdict": 47
+      },
+      "blind": {
+        "all_valid": 57,
+        "same_verdict": 46
+      }
+    }
+  },
+  "thinking": {
+    "qwen-on": {
+      "false_assurances_without_thinking": 22,
+      "grounded_with_thinking": 19,
+      "still_false_assurance": 1,
+      "invalid_with_thinking": 1,
+      "other_ungrounded": 1,
+      "new_false_assurances": 5,
+      "false_assurances_with_thinking": 6,
+      "supported_recall": {
+        "without_thinking": 3,
+        "with_thinking": 14,
+        "gold_supports": 20
+      }
+    }
+  }
+}

@@ -192,7 +192,48 @@ class Qwen:
         }
 
 
-PROVIDERS = {"anthropic": Claude, "google": Gemini, "qwen": Qwen}
+ADAPTION_STATUSES = {"stop": "ok", "length": "truncation", "content_filter": "refusal"}
+
+
+class Adaption:
+    def __init__(self, settings, client=None):
+        if client is None:
+            import adaption
+
+            client = adaption.Adaption(timeout=300, max_retries=4)
+        self.settings, self.client = settings, client
+
+    def complete(self, prompt, max_output_tokens, seed=None):
+        completion = self.client.chat.completions.create(
+            model=self.settings["model"],
+            messages=[{"role": "user", "content": prompt}],
+            reasoning_effort=self.settings["reasoning_effort"],
+            max_completion_tokens=max_output_tokens,
+            seed=seed,
+            **self.settings["sampler"],
+        )
+        choice, usage = completion.choices[0], completion.usage
+        if choice.finish_reason not in ADAPTION_STATUSES:
+            raise RuntimeError(f"unexpected finish reason: {choice.finish_reason}")
+        status = ADAPTION_STATUSES[choice.finish_reason]
+        thinking = usage.completion_tokens_details if usage else None
+        return {
+            "status": status,
+            "text": (choice.message.content or "").strip() if status != "refusal" else "",
+            "requested_model": self.settings["model"],
+            "model": completion.model,
+            "request_id": completion.id,
+            "seed": seed,
+            "finish": choice.finish_reason,
+            "usage": {
+                "input_tokens": usage.prompt_tokens if usage else None,
+                "output_tokens": usage.completion_tokens if usage else None,
+                "thinking_tokens": thinking.reasoning_tokens if thinking else None,
+            },
+        }
+
+
+PROVIDERS = {"anthropic": Claude, "google": Gemini, "qwen": Qwen, "adaption": Adaption}
 
 
 def build(settings):

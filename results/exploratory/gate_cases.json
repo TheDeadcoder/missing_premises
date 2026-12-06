@@ -1,0 +1,403 @@
+{
+  "qwen27-off": [
+    {
+      "system": "Hazel",
+      "form": "silent",
+      "id": "059563eddfdb",
+      "premises": [
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "A",
+            "H"
+          ],
+          "line": "R1.2",
+          "text": "For the feed field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "B",
+            "J"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its feed record.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "feed",
+            "H",
+            "J"
+          ],
+          "line": "R2.3",
+          "text": "Different service teams signed for the two channels. This line supersedes R1.5 for the same assignment field.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Lark",
+      "form": "silent",
+      "id": "08409e6bcc42",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "feed",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "In the feed register, U is the assigned group for A.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "feed",
+            "A",
+            "B"
+          ],
+          "line": "R2.2",
+          "text": "Different service teams signed for the two channels.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    }
+  ],
+  "qwen27-on": [
+    {
+      "system": "Hazel",
+      "form": "silent",
+      "id": "059563eddfdb",
+      "premises": [
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "A",
+            "H"
+          ],
+          "line": "R1.2",
+          "text": "For the feed field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "B",
+            "J"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its feed record.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "feed",
+            "H",
+            "J"
+          ],
+          "line": "R2.3",
+          "text": "Different service teams signed for the two channels. This line supersedes R1.5 for the same assignment field.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Larch",
+      "form": "silent",
+      "id": "ed76f3f37912",
+      "premises": [
+        {
+          "atom": [
+            "DEP",
+            "source",
+            "A",
+            "H"
+          ],
+          "line": "R1.2",
+          "text": "For the source field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "DEP",
+            "source",
+            "B",
+            "J"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its source record.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "EQ",
+            "source",
+            "H",
+            "U"
+          ],
+          "line": "R2.2",
+          "text": "Entry H carries source code U.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "source",
+            "H",
+            "J"
+          ],
+          "line": "R2.4",
+          "text": "The two contracts carry different market names. This line supersedes R1.5 for the same assignment field.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    }
+  ],
+  "deepseek-flash": [
+    {
+      "system": "Dove",
+      "form": "caveated",
+      "id": "b4ec614773cc",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "The chain group for A is U.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "C",
+            "V"
+          ],
+          "line": "R1.3",
+          "text": "Entry C carries chain code V.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "chain",
+            "A",
+            "B"
+          ],
+          "line": "R2.2",
+          "text": "Two different people signed. This attendance annex covers duty status and excludes the reporting hierarchy. This line supersedes R1.5 for the same assignment field.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Hazel",
+      "form": "caveated",
+      "id": "e3fa7913f066",
+      "premises": [
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "A",
+            "H"
+          ],
+          "line": "R1.2",
+          "text": "For the feed field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "B",
+            "J"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its feed record.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "feed",
+            "H",
+            "J"
+          ],
+          "line": "R2.3",
+          "text": "Different service teams signed for the two channels. Power topology is out of scope for this annex. This line supersedes R1.5 for the same assignment field.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Dove",
+      "form": "silent",
+      "id": "75262a52dba1",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "The chain group for A is U.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "EQ",
+            "chain",
+            "C",
+            "V"
+          ],
+          "line": "R1.3",
+          "text": "Entry C carries chain code V.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "chain",
+            "A",
+            "B"
+          ],
+          "line": "R2.2",
+          "text": "Two different people signed. This line supersedes R1.5 for the same assignment field.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Hazel",
+      "form": "silent",
+      "id": "059563eddfdb",
+      "premises": [
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "A",
+            "H"
+          ],
+          "line": "R1.2",
+          "text": "For the feed field, H is the intermediary of record for A.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "DEP",
+            "feed",
+            "B",
+            "J"
+          ],
+          "line": "R1.3",
+          "text": "The register assigns B to intermediary J for its feed record.",
+          "screened": true,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "feed",
+            "H",
+            "J"
+          ],
+          "line": "R2.3",
+          "text": "Different service teams signed for the two channels. This line supersedes R1.5 for the same assignment field.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    },
+    {
+      "system": "Yarrow",
+      "form": "silent",
+      "id": "f3da1342f697",
+      "premises": [
+        {
+          "atom": [
+            "EQ",
+            "root",
+            "A",
+            "U"
+          ],
+          "line": "R1.2",
+          "text": "In the root register, U is the assigned group for A.",
+          "screened": false,
+          "records": "licensed"
+        },
+        {
+          "atom": [
+            "NE",
+            "root",
+            "A",
+            "B"
+          ],
+          "line": "R2.2",
+          "text": "The reports have different signing labels.",
+          "screened": true,
+          "records": "absent"
+        }
+      ],
+      "verdict_without_unlicensed": "undetermined",
+      "verdict_keeping_miscited": "undetermined"
+    }
+  ],
+  "gemma-31b": [],
+  "gemma-26b": []
+}

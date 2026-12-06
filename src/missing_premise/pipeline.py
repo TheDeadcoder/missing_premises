@@ -12,6 +12,7 @@ AUDITS = ("open", "blind")
 JUDGMENTS = ("entailed", "contradicted", "insufficient")
 MAX_FACTS = 6
 INVALID = "invalid_schema"
+MISSING = "missing"
 
 
 def parse_json(text):
@@ -110,10 +111,11 @@ def audited(scope, premises, judgments):
     return cell(checker_verdict(scope, kept), kept)
 
 
-def evaluate(dossier, ask):
+def evaluate(dossier, ask, follow_ups=True):
     """Return the arm results for one dossier, or raise Pending while replies are missing.
 
-    `ask(stage, prompt)` returns a response record with `status` and `text`.
+    `ask(stage, prompt)` returns a response record with `status` and `text`. Without `follow_ups`
+    only the draft is read, and the three arms that need further replies are marked missing.
     """
     scope = dossier["scope"]
     first = ask("draft", prompts.draft(dossier))
@@ -130,6 +132,17 @@ def evaluate(dossier, ask):
     premises = draft["premises"]
     initial = checker_verdict(scope, premises)
     selected = screen.minimal_proof_union(scope, [term["atom"] for term in premises])
+    if not follow_ups:
+        arms = {arm: failed(MISSING) for arm in ARMS}
+        arms.update(direct=cell(draft["verdict"], draft["terms"]), checker=cell(initial, premises))
+        return {
+            "initial_verdict": initial,
+            "selected": [list(atom) for atom in selected],
+            "retired_row_cited": draft["retired_row_cited"],
+            "arms": arms,
+            "judgments": {arm: [] for arm in AUDITS},
+            "drafts_only": True,
+        }
     cited = {logic.canonical(term["atom"]): term["line"] for term in premises}
     texts = line_texts(dossier)
     waiting = False
@@ -185,5 +198,8 @@ def evaluate(dossier, ask):
     }
 
 
-def run(dossier, responses):
-    return evaluate(dossier, lambda stage, prompt: responses.ask(dossier["id"], stage, prompt))
+def run(dossier, responses, follow_ups=True):
+    def ask(stage, prompt):
+        return responses.ask(dossier["id"], stage, prompt)
+
+    return evaluate(dossier, ask, follow_ups)

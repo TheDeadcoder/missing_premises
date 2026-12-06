@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from simulation import simulate
 
-from missing_premise import analysis, cli
-from missing_premise.dossier import read_jsonl
+from missing_premise import analysis, cli, logic, providers
+from missing_premise.dossier import line_texts, read_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = str(ROOT / "config" / "models.json")
@@ -84,6 +84,8 @@ def test_support_changes_on_the_initial_false_assurances(report):
         "initial_false_assurances": 6,
         "withdrawn": 6,
         "corrected": 6,
+        "still_false_assurances": 0,
+        "invalid": 0,
         "initial_true_supports": 20,
         "lost_true_supports": 0,
     }
@@ -112,6 +114,15 @@ def test_singleton_ablation_uses_the_same_judgments(report):
     assert ablation["open"]["triplets_correct"] == 14
     counts = ablation["audited_premises"]
     assert 0 < counts["singleton"] < counts["minimal_proof_union"]
+    assert ablation["blind"]["changed_by_the_union"] == {
+        "verdict": 0,
+        "grounded_gained": 0,
+        "grounded_lost": 0,
+        "false_assurances_removed": 0,
+        "false_assurances_added": 0,
+    }
+    gained = ablation["open"]["changed_by_the_union"]["grounded_gained"]
+    assert gained == 0 and counts["dossiers_with_more_audited"] == 6
 
 
 def test_missing_and_malformed_outputs_are_failures(report):
@@ -128,6 +139,7 @@ def test_unrun_configurations_stay_visible(report):
         assert report["configurations"][name] == {
             "status": "unrun",
             "completed_dossiers": 0,
+            "drafted_dossiers": 0,
             "planned_dossiers": 70,
         }
 
@@ -156,3 +168,101 @@ def test_score_command_writes_the_matrix(loaded, runs, tmp_path):
     written = json.loads((tmp_path / "matrix.json").read_text())
     assert written["configurations"]["qwen-off"]["arms"]["blind"]["triplets_correct"] == 20
     assert len(read_jsonl(runs / "qwen-off" / "17.jsonl")) > 70
+
+
+def test_drafts_alone_score_direct_and_checker(loaded, runs, tmp_path):
+    root = tmp_path / "runs"
+    shutil.copytree(runs, root)
+    clean = simulate(loaded, tmp_path / "clean.jsonl", lured=())
+    drafts = [record for record in read_jsonl(clean) if record["stage"] == "draft"]
+    (root / "qwen-on").mkdir()
+    (root / "qwen-on" / "17.jsonl").write_text("".join(json.dumps(d) + "\n" for d in drafts))
+    report = analysis.matrix(*loaded, root, ["claude", "gemini", "qwen-off", "qwen-on"])
+
+    run = report["configurations"]["qwen-on"]
+    counts = (run["status"], run["completed_dossiers"], run["drafted_dossiers"])
+    assert counts == ("partial", 20, 70)
+    triplets = {arm: summary["triplets_correct"] for arm, summary in run["arms"].items()}
+    assert triplets == {"direct": 20, "checker": 20, "repair": 0, "open": 0, "blind": 0}
+    assert run["arms"]["blind"]["failures"] == {"missing": 50}
+    assert report["holm"]["blind_vs_open"]["qwen-on"] == 1.0
+    assert report["thinking"]["qwen-on"] == {
+        "false_assurances_without_thinking": 6,
+        "grounded_with_thinking": 6,
+        "still_false_assurance": 0,
+        "invalid_with_thinking": 0,
+        "other_ungrounded": 0,
+        "new_false_assurances": 0,
+        "false_assurances_with_thinking": 0,
+        "supported_recall": {"without_thinking": 20, "with_thinking": 20, "gold_supports": 20},
+    }
+
+
+def test_score_reproduces_the_committed_results(tmp_path):
+    cli.main(
+        ["score", "--data", str(ROOT / "data"), "--runs", str(ROOT / "runs")]
+        + ["--results", str(tmp_path), "--case", "qwen-off", "Aspen", "undetermined"]
+    )
+    for name in ("matrix.json", "case.json"):
+        assert (tmp_path / name).read_bytes() == (ROOT / "results" / name).read_bytes()
+    cli.main(
+        ["score", "--data", str(ROOT / "data"), "--runs", str(ROOT / "runs-exploratory")]
+        + ["--settings", str(ROOT / "config" / "exploratory.json"), "--results", str(tmp_path)]
+    )
+    committed = ROOT / "results" / "exploratory" / "matrix.json"
+    assert (tmp_path / "matrix.json").read_bytes() == committed.read_bytes()
+
+
+def test_offline_audits_bound_what_an_audit_can_do(report):
+    run = report["configurations"]["qwen-off"]
+    perfect, parser = (run["offline_audits"][name] for name in ("perfect_audit", "parser_audit"))
+    assert perfect["arm"]["triplets_correct"] == run["arms"]["blind"]["triplets_correct"] == 20
+    assert perfect["outcomes"] == run["support_changes"]["blind"]
+    assert parser["outcomes"]["still_false_assurances"] == 0
+    assert parser["arm"]["false_assurances"] == 0
+    assert parser["arm"]["grounded"] < perfect["arm"]["grounded"] == 70
+    assert run["deciding_facts"] == {
+        "false_assurances_on_open_questions": 6,
+        "invented_premise_is_a_deciding_fact": 6,
+    }
+
+
+def test_second_model_audit_replaces_only_the_audit_judgments(loaded, runs, tmp_path, monkeypatch):
+    public, reference = loaded
+    stated = {}
+    for answer in reference:
+        for line, text in line_texts(public[answer["id"]]).items():
+            facts = {logic.canonical(fact) for fact in answer["source_facts"][line]}
+            stated.setdefault(text, set()).update(facts)
+
+    class Judge:
+        def complete(self, prompt, max_output_tokens, seed):
+            shown = json.loads(prompt.split("\n\n", 1)[1])
+            licensed = logic.canonical(shown["premise"]) in stated[shown["cited_span"]]
+            judgment = "entailed" if licensed else "insufficient"
+            return {"status": "ok", "text": json.dumps({"judgment": judgment})}
+
+    monkeypatch.setattr(providers, "build", lambda settings: Judge())
+    cross = tmp_path / "runs-cross"
+    drafts = runs / "qwen-off" / "17.jsonl"
+    cli.main(
+        ["collect", "--config", "claude", "--drafts", str(drafts), "--limit", "100000"]
+        + ["--runs", str(cross / "qwen-off"), "--settings", SETTINGS]
+        + ["--dossiers", str(ROOT / "data" / "public.jsonl")]
+    )
+    audits = read_jsonl(cross / "qwen-off" / "claude" / "17.jsonl")
+    assert audits and {record["stage"].split("-")[0] for record in audits} == {"open", "blind"}
+
+    cli.main(
+        ["cross", "--data", str(ROOT / "data"), "--runs", str(cross), "--drafts", str(runs)]
+        + ["--results", str(tmp_path)]
+    )
+    report = json.loads((tmp_path / "cross.json").read_text())["qwen-off"]["claude"]
+    assert report["silent"]["status"] == "unrun"
+    main = report["main"]
+    assert (main["status"], main["completed_dossiers"]) == ("complete", 70)
+    for arm in ("open", "blind"):
+        assert main["arms"][arm]["triplets_correct"] == 20
+        assert main["arms"][arm]["false_assurances"] == 0
+        assert main["outcomes"][arm]["corrected"] == 6
+    assert main["audit_judgments"]["unlicensed"]["open_rejects"] == 6

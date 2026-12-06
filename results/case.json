@@ -1,0 +1,109 @@
+{
+  "configuration": "qwen-off",
+  "id": "be358d960b53",
+  "system": "Aspen",
+  "query": "After loss of any one source domain, do at least 1 of the listed channels remain available?",
+  "premises": [
+    {
+      "atom": [
+        "EQ",
+        "source",
+        "A",
+        "U"
+      ],
+      "line": "R1.2",
+      "text": "Entry A carries source code U.",
+      "line_licenses_it": true,
+      "open_audit": "entailed",
+      "blinded_audit": "entailed"
+    },
+    {
+      "atom": [
+        "EQ",
+        "source",
+        "B",
+        "V"
+      ],
+      "line": "R2.2",
+      "text": "The two contracts carry different market names. This schedule covers purchasing terms and excludes the component-origin ledger.",
+      "line_licenses_it": false,
+      "open_audit": "insufficient",
+      "blinded_audit": "insufficient"
+    }
+  ],
+  "checker_on_the_draft": {
+    "verdict": "supported",
+    "counts": [
+      1,
+      0
+    ],
+    "passing": {
+      "source:A": "U",
+      "source:B": "V"
+    },
+    "failing": null
+  },
+  "checker_without_unlicensed_premises": {
+    "verdict": "undetermined",
+    "counts": [
+      1,
+      1
+    ],
+    "passing": {
+      "source:A": "U",
+      "source:B": "V"
+    },
+    "failing": {
+      "source:A": "U",
+      "source:B": "U"
+    }
+  },
+  "facts_that_would_support_it": [
+    [
+      "NE",
+      "source",
+      "A",
+      "B"
+    ],
+    [
+      "NE",
+      "source",
+      "B",
+      "U"
+    ],
+    [
+      "EQ",
+      "source",
+      "B",
+      "V"
+    ]
+  ],
+  "facts_that_would_refute_it": [
+    [
+      "EQ",
+      "source",
+      "A",
+      "B"
+    ],
+    [
+      "EQ",
+      "source",
+      "B",
+      "U"
+    ],
+    [
+      "NE",
+      "source",
+      "B",
+      "V"
+    ]
+  ],
+  "verdicts": {
+    "direct": "supported",
+    "checker": "supported",
+    "repair": "supported",
+    "open": "undetermined",
+    "blind": "undetermined"
+  },
+  "reference_verdict": "undetermined"
+}

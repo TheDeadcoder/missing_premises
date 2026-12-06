@@ -108,3 +108,19 @@ def test_conflict_with_an_independent_proof():
     assert logic.check(scope, [stated, claim])["verdict"] == "supported"
     assert logic.check(scope, [stated])["verdict"] == "undetermined"
     assert compare_with_full_audit(scope, draft) == 27
+
+
+def test_deciding_facts_name_the_missing_relation(loaded):
+    public, reference = loaded
+    for answer in reference:
+        scope, facts = public[answer["id"]]["scope"], answer["facts"]
+        deciding = logic.deciding_facts(scope, facts)
+        if answer["variant"] != "undetermined":
+            assert deciding == {"supported": [], "refuted": []}
+            continue
+        assert logic.canonical(answer["key_relation"]) in deciding["supported"]
+        assert deciding["refuted"] and not set(deciding["supported"]) & set(deciding["refuted"])
+        for verdict, atoms in deciding.items():
+            for atom in atoms:
+                assert logic.is_valid(scope, list(atom))
+                assert logic.check(scope, [*facts, atom])["verdict"] == verdict

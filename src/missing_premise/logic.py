@@ -111,6 +111,35 @@ def check(scope, facts):
     }
 
 
+def candidates(scope):
+    """Every atom the scope allows."""
+    names = scope["channels"] + scope["aux_nodes"] + scope["hubs"] + scope["domains"]
+    axes = [(scope["axis"], names)]
+    if scope["other_axis"]:
+        axes.append((scope["other_axis"], ["A", "B", "U", "V"]))
+    atoms = [
+        ("DEP", scope["axis"], channel, hub)
+        for channel in scope["channels"]
+        for hub in scope["hubs"]
+    ]
+    for axis, entries in axes:
+        for left, right in itertools.combinations(entries, 2):
+            atoms += [(op, axis, left, right) for op in ("EQ", "NE")]
+    return unique(atom for atom in atoms if is_valid(scope, atom))
+
+
+def deciding_facts(scope, facts):
+    """Single atoms that would settle an open question, under the verdict each would give."""
+    found = {"supported": [], "refuted": []}
+    if check(scope, facts)["verdict"] != "undetermined":
+        return found
+    for atom in candidates(scope):
+        verdict = check(scope, [*facts, atom])["verdict"]
+        if verdict in found:
+            found[verdict].append(atom)
+    return found
+
+
 def conflict_core(scope, facts):
     core = unique(facts)
     if check(scope, core)["verdict"] != "inconsistent_evidence":

@@ -1,0 +1,1362 @@
+{
+  "claude": {
+    "qwen-off": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 20,
+            "grounded": 69,
+            "accepted_supports": 20,
+            "false_assurances": 0,
+            "supported_recall": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 20,
+            "grounded": 69,
+            "accepted_supports": 20,
+            "false_assurances": 0,
+            "supported_recall": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 119,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 0,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": null,
+            "interval": null
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 19,
+            "accepted_supports": 1,
+            "false_assurances": 1,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 19,
+            "accepted_supports": 1,
+            "false_assurances": 1,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 1,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 1,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 2,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 1,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      }
+    }
+  },
+  "deepseek-flash": {
+    "claude": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 16,
+            "grounded": 62,
+            "accepted_supports": 20,
+            "false_assurances": 2,
+            "supported_recall": 18,
+            "valid_outputs": 68,
+            "failures": {
+              "invalid_schema": 2
+            }
+          },
+          "blind": {
+            "triplets_correct": 15,
+            "grounded": 61,
+            "accepted_supports": 19,
+            "false_assurances": 2,
+            "supported_recall": 17,
+            "valid_outputs": 68,
+            "failures": {
+              "invalid_schema": 2
+            }
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 4,
+            "withdrawn": 3,
+            "corrected": 3,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 18,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 4,
+            "withdrawn": 3,
+            "corrected": 3,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 18,
+            "lost_true_supports": 1
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 110,
+            "open_rejects": 0,
+            "blind_rejects": 2,
+            "open_only": 0,
+            "blind_only": 2,
+            "difference": 0.01818181818181818,
+            "interval": [
+              0.0,
+              0.05454545454545454
+            ]
+          },
+          "unlicensed": {
+            "pairs": 10,
+            "open_rejects": 10,
+            "blind_rejects": 10,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 11,
+            "withdrawn": 11,
+            "corrected": 11,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 11,
+            "withdrawn": 11,
+            "corrected": 11,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 8,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 12,
+            "open_rejects": 12,
+            "blind_rejects": 12,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      }
+    },
+    "gemini": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 15,
+            "grounded": 61,
+            "accepted_supports": 19,
+            "false_assurances": 2,
+            "supported_recall": 17,
+            "valid_outputs": 68,
+            "failures": {
+              "invalid_schema": 2
+            }
+          },
+          "blind": {
+            "triplets_correct": 14,
+            "grounded": 60,
+            "accepted_supports": 19,
+            "false_assurances": 2,
+            "supported_recall": 17,
+            "valid_outputs": 68,
+            "failures": {
+              "invalid_schema": 2
+            }
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 4,
+            "withdrawn": 3,
+            "corrected": 3,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 18,
+            "lost_true_supports": 1
+          },
+          "blind": {
+            "initial_false_assurances": 4,
+            "withdrawn": 3,
+            "corrected": 3,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 18,
+            "lost_true_supports": 1
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 110,
+            "open_rejects": 1,
+            "blind_rejects": 2,
+            "open_only": 0,
+            "blind_only": 1,
+            "difference": 0.00909090909090909,
+            "interval": [
+              0.0,
+              0.03
+            ]
+          },
+          "unlicensed": {
+            "pairs": 10,
+            "open_rejects": 10,
+            "blind_rejects": 10,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 11,
+            "withdrawn": 11,
+            "corrected": 11,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 11,
+            "withdrawn": 11,
+            "corrected": 11,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 8,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 12,
+            "open_rejects": 12,
+            "blind_rejects": 12,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      }
+    },
+    "qwen-off": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 14,
+            "grounded": 59,
+            "accepted_supports": 21,
+            "false_assurances": 3,
+            "supported_recall": 18,
+            "valid_outputs": 68,
+            "failures": {
+              "invalid_schema": 2
+            }
+          },
+          "blind": {
+            "triplets_correct": 13,
+            "grounded": 58,
+            "accepted_supports": 23,
+            "false_assurances": 5,
+            "supported_recall": 18,
+            "valid_outputs": 68,
+            "failures": {
+              "invalid_schema": 2
+            }
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 4,
+            "withdrawn": 1,
+            "corrected": 1,
+            "still_false_assurances": 3,
+            "invalid": 0,
+            "initial_true_supports": 18,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 4,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 4,
+            "invalid": 0,
+            "initial_true_supports": 18,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 110,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 10,
+            "open_rejects": 3,
+            "blind_rejects": 2,
+            "open_only": 2,
+            "blind_only": 1,
+            "difference": -0.1,
+            "interval": [
+              -0.5,
+              0.25
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 12,
+            "accepted_supports": 8,
+            "false_assurances": 8,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 11,
+            "accepted_supports": 9,
+            "false_assurances": 9,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 11,
+            "withdrawn": 3,
+            "corrected": 3,
+            "still_false_assurances": 8,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 11,
+            "withdrawn": 2,
+            "corrected": 2,
+            "still_false_assurances": 9,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 8,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 12,
+            "open_rejects": 4,
+            "blind_rejects": 3,
+            "open_only": 1,
+            "blind_only": 0,
+            "difference": -0.08333333333333333,
+            "interval": [
+              -0.2857142857142857,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      }
+    }
+  },
+  "gemini": {
+    "qwen-off": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 20,
+            "grounded": 70,
+            "accepted_supports": 20,
+            "false_assurances": 0,
+            "supported_recall": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 20,
+            "grounded": 70,
+            "accepted_supports": 20,
+            "false_assurances": 0,
+            "supported_recall": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 122,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 0,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": null,
+            "interval": null
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 20,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 0,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 0,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": null,
+            "interval": null
+          },
+          "unlicensed": {
+            "pairs": 0,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": null,
+            "interval": null
+          },
+          "invalid_pairs": 0
+        }
+      }
+    }
+  },
+  "qwen-off": {
+    "claude": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 5,
+            "grounded": 40,
+            "accepted_supports": 12,
+            "false_assurances": 4,
+            "supported_recall": 8,
+            "valid_outputs": 59,
+            "failures": {
+              "invalid_schema": 11
+            }
+          },
+          "blind": {
+            "triplets_correct": 5,
+            "grounded": 40,
+            "accepted_supports": 12,
+            "false_assurances": 4,
+            "supported_recall": 8,
+            "valid_outputs": 59,
+            "failures": {
+              "invalid_schema": 11
+            }
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 22,
+            "withdrawn": 18,
+            "corrected": 10,
+            "still_false_assurances": 4,
+            "invalid": 0,
+            "initial_true_supports": 3,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 22,
+            "withdrawn": 18,
+            "corrected": 10,
+            "still_false_assurances": 4,
+            "invalid": 0,
+            "initial_true_supports": 3,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 104,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 83,
+            "open_rejects": 83,
+            "blind_rejects": 83,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 13,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            }
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 13,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            }
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 8,
+            "withdrawn": 8,
+            "corrected": 7,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 8,
+            "withdrawn": 8,
+            "corrected": 7,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 17,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 34,
+            "open_rejects": 34,
+            "blind_rejects": 34,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      }
+    },
+    "gemini": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 4,
+            "grounded": 39,
+            "accepted_supports": 12,
+            "false_assurances": 4,
+            "supported_recall": 8,
+            "valid_outputs": 59,
+            "failures": {
+              "invalid_schema": 11
+            }
+          },
+          "blind": {
+            "triplets_correct": 5,
+            "grounded": 40,
+            "accepted_supports": 12,
+            "false_assurances": 4,
+            "supported_recall": 8,
+            "valid_outputs": 59,
+            "failures": {
+              "invalid_schema": 11
+            }
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 22,
+            "withdrawn": 18,
+            "corrected": 10,
+            "still_false_assurances": 4,
+            "invalid": 0,
+            "initial_true_supports": 3,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 22,
+            "withdrawn": 18,
+            "corrected": 10,
+            "still_false_assurances": 4,
+            "invalid": 0,
+            "initial_true_supports": 3,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 104,
+            "open_rejects": 1,
+            "blind_rejects": 0,
+            "open_only": 1,
+            "blind_only": 0,
+            "difference": -0.009615384615384616,
+            "interval": [
+              -0.02912621359223301,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 83,
+            "open_rejects": 83,
+            "blind_rejects": 83,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 13,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            }
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 13,
+            "accepted_supports": 0,
+            "false_assurances": 0,
+            "supported_recall": 0,
+            "valid_outputs": 17,
+            "failures": {
+              "invalid_schema": 3
+            }
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 8,
+            "withdrawn": 8,
+            "corrected": 7,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 8,
+            "withdrawn": 8,
+            "corrected": 7,
+            "still_false_assurances": 0,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 17,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 34,
+            "open_rejects": 34,
+            "blind_rejects": 34,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      }
+    }
+  },
+  "qwen27-off": {
+    "qwen-off": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 14,
+            "grounded": 56,
+            "accepted_supports": 25,
+            "false_assurances": 7,
+            "supported_recall": 18,
+            "valid_outputs": 70,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 14,
+            "grounded": 55,
+            "accepted_supports": 27,
+            "false_assurances": 9,
+            "supported_recall": 18,
+            "valid_outputs": 70,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 9,
+            "withdrawn": 2,
+            "corrected": 1,
+            "still_false_assurances": 7,
+            "invalid": 0,
+            "initial_true_supports": 18,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 9,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 9,
+            "invalid": 0,
+            "initial_true_supports": 18,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 112,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 9,
+            "open_rejects": 5,
+            "blind_rejects": 1,
+            "open_only": 4,
+            "blind_only": 0,
+            "difference": -0.4444444444444444,
+            "interval": [
+              -0.8571428571428571,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 17,
+            "accepted_supports": 3,
+            "false_assurances": 3,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 17,
+            "accepted_supports": 3,
+            "false_assurances": 3,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 4,
+            "withdrawn": 1,
+            "corrected": 1,
+            "still_false_assurances": 3,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 4,
+            "withdrawn": 1,
+            "corrected": 1,
+            "still_false_assurances": 3,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 5,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 4,
+            "open_rejects": 1,
+            "blind_rejects": 1,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      }
+    }
+  },
+  "qwen27-on": {
+    "qwen-off": {
+      "main": {
+        "status": "complete",
+        "completed_dossiers": 70,
+        "drafted_dossiers": 70,
+        "planned_dossiers": 70,
+        "arms": {
+          "open": {
+            "triplets_correct": 19,
+            "grounded": 69,
+            "accepted_supports": 21,
+            "false_assurances": 1,
+            "supported_recall": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 19,
+            "grounded": 69,
+            "accepted_supports": 21,
+            "false_assurances": 1,
+            "supported_recall": 20,
+            "valid_outputs": 70,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 1,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 1,
+            "withdrawn": 0,
+            "corrected": 0,
+            "still_false_assurances": 1,
+            "invalid": 0,
+            "initial_true_supports": 20,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 124,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 1,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      },
+      "silent": {
+        "status": "complete",
+        "completed_dossiers": 20,
+        "drafted_dossiers": 20,
+        "planned_dossiers": 20,
+        "arms": {
+          "open": {
+            "triplets_correct": 0,
+            "grounded": 17,
+            "accepted_supports": 3,
+            "false_assurances": 3,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          },
+          "blind": {
+            "triplets_correct": 0,
+            "grounded": 16,
+            "accepted_supports": 4,
+            "false_assurances": 4,
+            "supported_recall": 0,
+            "valid_outputs": 20,
+            "failures": {}
+          }
+        },
+        "outcomes": {
+          "open": {
+            "initial_false_assurances": 6,
+            "withdrawn": 3,
+            "corrected": 3,
+            "still_false_assurances": 3,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          },
+          "blind": {
+            "initial_false_assurances": 6,
+            "withdrawn": 2,
+            "corrected": 2,
+            "still_false_assurances": 4,
+            "invalid": 0,
+            "initial_true_supports": 0,
+            "lost_true_supports": 0
+          }
+        },
+        "audit_judgments": {
+          "licensed": {
+            "pairs": 8,
+            "open_rejects": 0,
+            "blind_rejects": 0,
+            "open_only": 0,
+            "blind_only": 0,
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "unlicensed": {
+            "pairs": 6,
+            "open_rejects": 3,
+            "blind_rejects": 2,
+            "open_only": 1,
+            "blind_only": 0,
+            "difference": -0.16666666666666666,
+            "interval": [
+              -0.5,
+              0.0
+            ]
+          },
+          "invalid_pairs": 0
+        }
+      }
+    }
+  }
+}

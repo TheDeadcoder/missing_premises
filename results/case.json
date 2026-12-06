@@ -58,6 +58,46 @@
       "source:B": "U"
     }
   },
+  "facts_that_would_support_it": [
+    [
+      "NE",
+      "source",
+      "A",
+      "B"
+    ],
+    [
+      "NE",
+      "source",
+      "B",
+      "U"
+    ],
+    [
+      "EQ",
+      "source",
+      "B",
+      "V"
+    ]
+  ],
+  "facts_that_would_refute_it": [
+    [
+      "EQ",
+      "source",
+      "A",
+      "B"
+    ],
+    [
+      "EQ",
+      "source",
+      "B",
+      "U"
+    ],
+    [
+      "NE",
+      "source",
+      "B",
+      "V"
+    ]
+  ],
   "verdicts": {
     "direct": "supported",
     "checker": "supported",

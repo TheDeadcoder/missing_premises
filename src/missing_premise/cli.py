@@ -14,9 +14,10 @@ from missing_premise import (
     providers,
     rules,
     scoring,
+    tamper,
 )
 from missing_premise.dossier import read_jsonl, write_json, write_jsonl
-from missing_premise.responses import Pending, Responses
+from missing_premise.responses import Crossed, Pending, Responses
 
 EXHIBIT = Path("exhibit") / "sl5_sc29.json"
 
@@ -31,6 +32,7 @@ def build(args):
     sets = {args.data: corpus.build_corpus(), args.data / "silent": corpus.build_silent_slice()}
     for name, built in devset.build().items():
         sets[args.data / "dev" / name] = built
+    sets[args.data / "tamper"] = tamper.build()
     for folder, (public, reference) in sets.items():
         write_jsonl(folder / "public.jsonl", public)
         write_jsonl(folder / "reference" / "gold.jsonl", reference)
@@ -52,6 +54,8 @@ def replay(args):
 def collect(args):
     settings = providers.load_settings(args.settings)[args.config]
     responses = Responses(args.runs / args.config / f"{args.seed}.jsonl")
+    if args.drafts:
+        responses = Crossed(Responses(args.drafts), responses)
     dossiers = [dossier for path in args.dossiers for dossier in read_jsonl(path)]
     client = None
     made = complete = 0
@@ -95,6 +99,39 @@ def score(args):
         write_json(args.results / "case.json", {"configuration": name, **case})
     for name, run in report["configurations"].items():
         print(f"{name}: {run['status']}, {run['completed_dossiers']} dossiers")
+
+
+def plant(args):
+    public, reference = load(args.data)
+    responses = Responses(args.runs / args.config / f"{args.seed}.jsonl")
+    added = tamper.plant(public, reference, responses)
+    print(f"{added} planted drafts written to {responses.path}")
+
+
+def score_tamper(args):
+    public, reference = load(args.data)
+    configurations = [name for path in args.settings for name in providers.load_settings(path)]
+    report = tamper.report(public, reference, args.runs, configurations)
+    write_json(args.results / "tamper.json", report)
+    for name, run in report["configurations"].items():
+        print(f"{name}: {run['status']}, {run['completed_dossiers']} planted drafts reviewed")
+
+
+def score_cross(args):
+    sets = {"main": load(args.data)}
+    if (args.data / "silent" / "public.jsonl").exists():
+        sets["silent"] = load(args.data / "silent")
+    report = {}
+    for folder in sorted(path for path in args.runs.glob("*/*") if path.is_dir()):
+        drafter, auditor = folder.parent.name, folder.name
+        name = f"{analysis.PRIMARY_SEED}.jsonl"
+        drafts = next(base / drafter / name for base in args.drafts if (base / drafter).is_dir())
+        responses = Crossed(Responses(drafts), Responses(folder / name))
+        report.setdefault(drafter, {})[auditor] = {
+            key: analysis.cross_report(*data, responses) for key, data in sets.items()
+        }
+        print(f"{drafter} audited by {auditor}: {report[drafter][auditor]['main']['status']}")
+    write_json(args.results / "cross.json", report)
 
 
 def check_gate(args):
@@ -146,6 +183,11 @@ def main(argv=None):
     collect_parser.add_argument(
         "--drafts-only", action="store_true", help="request the shared draft and no follow-up"
     )
+    collect_parser.add_argument(
+        "--drafts",
+        type=Path,
+        help="response file of another run: audit its drafts instead of drafting",
+    )
     collect_parser.set_defaults(run=collect)
 
     gate_parser = commands.add_parser("gate", help="apply the development gate to collected drafts")
@@ -155,6 +197,42 @@ def main(argv=None):
     gate_parser.add_argument("--settings", type=Path, default=Path("config/models.json"))
     gate_parser.add_argument("--seed", type=int, default=17)
     gate_parser.set_defaults(run=check_gate)
+
+    plant_parser = commands.add_parser(
+        "plant", help="write the planted drafts of the tamper test into a run"
+    )
+    plant_parser.add_argument("--config", required=True, help="the run to plant into")
+    plant_parser.add_argument("--seed", type=int, default=17)
+    plant_parser.add_argument("--data", type=Path, default=Path("data/tamper"))
+    plant_parser.add_argument("--runs", type=Path, default=Path("runs-tamper"))
+    plant_parser.set_defaults(run=plant)
+
+    tamper_parser = commands.add_parser("tamper", help="score the reviews of the planted drafts")
+    tamper_parser.add_argument("--data", type=Path, default=Path("data/tamper"))
+    tamper_parser.add_argument("--runs", type=Path, default=Path("runs-tamper"))
+    tamper_parser.add_argument("--results", type=Path, default=Path("results"))
+    tamper_parser.add_argument(
+        "--settings",
+        type=Path,
+        nargs="+",
+        default=[Path("config/models.json"), Path("config/exploratory.json")],
+    )
+    tamper_parser.set_defaults(run=score_tamper)
+
+    cross_parser = commands.add_parser(
+        "cross", help="score audits that one model made of another model's drafts"
+    )
+    cross_parser.add_argument("--data", type=Path, default=Path("data"))
+    cross_parser.add_argument("--runs", type=Path, default=Path("runs-cross"))
+    cross_parser.add_argument("--results", type=Path, default=Path("results"))
+    cross_parser.add_argument(
+        "--drafts",
+        type=Path,
+        nargs="+",
+        default=[Path("runs"), Path("runs-exploratory")],
+        help="run folders that hold the audited drafts",
+    )
+    cross_parser.set_defaults(run=score_cross)
 
     score_parser = commands.add_parser("score", help="score collected runs against the reference")
     score_parser.add_argument("--data", type=Path, default=Path("data"))

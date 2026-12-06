@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from simulation import simulate
 
-from missing_premise import analysis, cli
-from missing_premise.dossier import read_jsonl
+from missing_premise import analysis, cli, logic, providers
+from missing_premise.dossier import line_texts, read_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = str(ROOT / "config" / "models.json")
@@ -211,3 +211,58 @@ def test_score_reproduces_the_committed_results(tmp_path):
     )
     committed = ROOT / "results" / "exploratory" / "matrix.json"
     assert (tmp_path / "matrix.json").read_bytes() == committed.read_bytes()
+
+
+def test_offline_audits_bound_what_an_audit_can_do(report):
+    run = report["configurations"]["qwen-off"]
+    perfect, parser = (run["offline_audits"][name] for name in ("perfect_audit", "parser_audit"))
+    assert perfect["arm"]["triplets_correct"] == run["arms"]["blind"]["triplets_correct"] == 20
+    assert perfect["outcomes"] == run["support_changes"]["blind"]
+    assert parser["outcomes"]["still_false_assurances"] == 0
+    assert parser["arm"]["false_assurances"] == 0
+    assert parser["arm"]["grounded"] < perfect["arm"]["grounded"] == 70
+    assert run["deciding_facts"] == {
+        "false_assurances_on_open_questions": 6,
+        "invented_premise_is_a_deciding_fact": 6,
+    }
+
+
+def test_second_model_audit_replaces_only_the_audit_judgments(loaded, runs, tmp_path, monkeypatch):
+    public, reference = loaded
+    stated = {}
+    for answer in reference:
+        for line, text in line_texts(public[answer["id"]]).items():
+            facts = {logic.canonical(fact) for fact in answer["source_facts"][line]}
+            stated.setdefault(text, set()).update(facts)
+
+    class Judge:
+        def complete(self, prompt, max_output_tokens, seed):
+            shown = json.loads(prompt.split("\n\n", 1)[1])
+            licensed = logic.canonical(shown["premise"]) in stated[shown["cited_span"]]
+            judgment = "entailed" if licensed else "insufficient"
+            return {"status": "ok", "text": json.dumps({"judgment": judgment})}
+
+    monkeypatch.setattr(providers, "build", lambda settings: Judge())
+    cross = tmp_path / "runs-cross"
+    drafts = runs / "qwen-off" / "17.jsonl"
+    cli.main(
+        ["collect", "--config", "claude", "--drafts", str(drafts), "--limit", "100000"]
+        + ["--runs", str(cross / "qwen-off"), "--settings", SETTINGS]
+        + ["--dossiers", str(ROOT / "data" / "public.jsonl")]
+    )
+    audits = read_jsonl(cross / "qwen-off" / "claude" / "17.jsonl")
+    assert audits and {record["stage"].split("-")[0] for record in audits} == {"open", "blind"}
+
+    cli.main(
+        ["cross", "--data", str(ROOT / "data"), "--runs", str(cross), "--drafts", str(runs)]
+        + ["--results", str(tmp_path)]
+    )
+    report = json.loads((tmp_path / "cross.json").read_text())["qwen-off"]["claude"]
+    assert report["silent"]["status"] == "unrun"
+    main = report["main"]
+    assert (main["status"], main["completed_dossiers"]) == ("complete", 70)
+    for arm in ("open", "blind"):
+        assert main["arms"][arm]["triplets_correct"] == 20
+        assert main["arms"][arm]["false_assurances"] == 0
+        assert main["outcomes"][arm]["corrected"] == 6
+    assert main["audit_judgments"]["unlicensed"]["open_rejects"] == 6

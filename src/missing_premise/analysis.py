@@ -4,7 +4,7 @@ import random
 from collections import Counter
 from math import comb
 
-from missing_premise import logic, pipeline, providers, scoring, screen
+from missing_premise import logic, pipeline, providers, rules, scoring, screen
 from missing_premise.dossier import line_texts
 from missing_premise.responses import Pending, Responses
 
@@ -146,25 +146,92 @@ def strata(reference, results, scored):
     }
 
 
-def support_changes(scored):
-    checker = [row for _, row in scored["checker"]]
+def changes(checker_rows, arm_rows):
+    """What became of the draft's false assurances, and of its true supports, under one arm."""
+    checker = [row for _, row in checker_rows]
+    rows = [row for _, row in arm_rows]
     false = [i for i, row in enumerate(checker) if row["false_assurance"]]
     true = [i for i, row in enumerate(checker) if row["grounded"] and row["support"]]
+    return {
+        "initial_false_assurances": len(false),
+        "withdrawn": sum(rows[i]["failure"] is None and not rows[i]["support"] for i in false),
+        "corrected": sum(rows[i]["grounded"] for i in false),
+        "still_false_assurances": sum(rows[i]["false_assurance"] for i in false),
+        "invalid": sum(rows[i]["failure"] is not None for i in false),
+        "initial_true_supports": len(true),
+        "lost_true_supports": sum(not (rows[i]["grounded"] and rows[i]["support"]) for i in true),
+    }
+
+
+def support_changes(scored):
+    return {arm: changes(scored["checker"], scored[arm]) for arm in FOLLOW_UPS}
+
+
+def reference_judge(dossier, answer):
+    """A perfect audit: accept a premise exactly when its cited line licenses it."""
+    scope, facts = dossier["scope"], answer["source_facts"]
+    return lambda term: logic.entails(scope, facts[term["line"]], term["atom"])
+
+
+def parser_judge(dossier, answer):
+    """A deterministic audit: accept a premise only when the template parser finds it."""
+    found = {(logic.canonical(term["atom"]), term["line"]) for term in rules.extract(dossier)}
+    return lambda term: (logic.canonical(term["atom"]), term["line"]) in found
+
+
+OFFLINE_JUDGES = {"perfect_audit": reference_judge, "parser_audit": parser_judge}
+
+
+def offline_audits(public, reference, results, checker_rows, fields=None):
+    """Rescore the audit arm with judgments from a rule instead of a model, on the same drafts."""
     report = {}
-    for arm in FOLLOW_UPS:
-        rows = [row for _, row in scored[arm]]
-        report[arm] = {
-            "initial_false_assurances": len(false),
-            "withdrawn": sum(rows[i]["failure"] is None and not rows[i]["support"] for i in false),
-            "corrected": sum(rows[i]["grounded"] for i in false),
-            "still_false_assurances": sum(rows[i]["false_assurance"] for i in false),
-            "invalid": sum(rows[i]["failure"] is not None for i in false),
-            "initial_true_supports": len(true),
-            "lost_true_supports": sum(
-                not (rows[i]["grounded"] and rows[i]["support"]) for i in true
-            ),
+    for name, judge in OFFLINE_JUDGES.items():
+        cells = {}
+        for answer in reference:
+            result = results.get(answer["id"])
+            if not result:
+                continue
+            checker = result["arms"]["checker"]
+            if "failure" in checker:
+                cells[answer["id"]] = checker
+                continue
+            dossier = public[answer["id"]]
+            accepts = judge(dossier, answer)
+            selected = {tuple(atom) for atom in result["selected"]}
+            kept = [
+                term
+                for term in checker["facts"]
+                if logic.canonical(term["atom"]) not in selected or accepts(term)
+            ]
+            verdict = pipeline.checker_verdict(dossier["scope"], kept)
+            cells[answer["id"]] = pipeline.cell(verdict, kept)
+        rows = score_cells(public, reference, cells)
+        summary = arm_summary(rows)
+        report[name] = {
+            "arm": {field: summary[field] for field in fields} if fields else summary,
+            "outcomes": changes(checker_rows, rows),
         }
     return report
+
+
+def invented_deciding_facts(public, reference, results, checker_rows):
+    """False assurances on open questions whose invented premise would settle the question."""
+    cases = hits = 0
+    for answer, (_, row) in zip(reference, checker_rows):
+        if answer["variant"] != "undetermined" or not row["false_assurance"]:
+            continue
+        dossier = public[answer["id"]]
+        accepts = reference_judge(dossier, answer)
+        premises = results[answer["id"]]["arms"]["checker"]["facts"]
+        kept = [term["atom"] for term in premises if accepts(term)]
+        deciding = set(logic.deciding_facts(dossier["scope"], kept)["supported"])
+        invented = [logic.canonical(term["atom"]) for term in premises if not accepts(term)]
+        cases += 1
+        hits += any(atom in deciding for atom in invented)
+    return {
+        "false_assurances_on_open_questions": cases,
+        "invented_premise_is_a_deciding_fact": hits,
+    }
 
 
 def audit_pairs(public, reference, results):
@@ -329,6 +396,9 @@ def run_report(public, reference, results):
         return report, scored
     report["retired_row_cited"] = sum(r["retired_row_cited"] for r in results.values() if r)
     report["arms"] = {arm: arm_summary(rows) for arm, rows in scored.items()}
+    checker_rows = scored["checker"]
+    report["offline_audits"] = offline_audits(public, reference, results, checker_rows)
+    report["deciding_facts"] = invented_deciding_facts(public, reference, results, checker_rows)
     if not report["completed_dossiers"]:
         return report, scored
     report["contrasts"] = {
@@ -381,6 +451,11 @@ def slice_report(public, reference, results, main_scored):
     for arm, rows in scored.items():
         summary = arm_summary(rows)
         report["arms"][arm] = {field: summary[field] for field in SLICE_FIELDS}
+    checker_rows = scored["checker"]
+    report["offline_audits"] = offline_audits(
+        public, reference, results, checker_rows, SLICE_FIELDS
+    )
+    report["deciding_facts"] = invented_deciding_facts(public, reference, results, checker_rows)
     if report["completed_dossiers"]:
         report["support_changes"] = support_changes(scored)
         report["audit_judgments"] = audit_judgments(public, reference, results)
@@ -410,6 +485,7 @@ def worked_case(dossier, answer, result):
             }
         )
     kept = [row["atom"] for row in rows if row["line_licenses_it"]]
+    deciding = logic.deciding_facts(scope, kept)
     return {
         "id": dossier["id"],
         "system": answer["system"],
@@ -417,9 +493,40 @@ def worked_case(dossier, answer, result):
         "premises": rows,
         "checker_on_the_draft": logic.check(scope, [term["atom"] for term in premises]),
         "checker_without_unlicensed_premises": logic.check(scope, kept),
+        "facts_that_would_support_it": deciding["supported"],
+        "facts_that_would_refute_it": deciding["refuted"],
         "verdicts": {arm: cell.get("verdict") for arm, cell in result["arms"].items()},
         "reference_verdict": answer["variant"],
     }
+
+
+CROSS_FIELDS = (
+    "triplets_correct",
+    "grounded",
+    "accepted_supports",
+    "false_assurances",
+    "supported_recall",
+    "valid_outputs",
+    "failures",
+)
+
+
+def cross_report(public, reference, responses):
+    """Audit arms of one model's drafts when another model made the audit judgments."""
+    if not responses.audits.records:
+        return {"status": "unrun"}
+    results = evaluate(public, responses)
+    report = progress(results, len(reference))
+    if report["status"] == "unrun":
+        return report
+    scored = score_run(public, reference, results)
+    report["arms"], report["outcomes"] = {}, {}
+    for arm in pipeline.AUDITS:
+        summary = arm_summary(scored[arm])
+        report["arms"][arm] = {field: summary[field] for field in CROSS_FIELDS}
+        report["outcomes"][arm] = changes(scored["checker"], scored[arm])
+    report["audit_judgments"] = audit_judgments(public, reference, results)
+    return report
 
 
 def usage_summary(responses):
@@ -437,6 +544,9 @@ def usage_summary(responses):
         for field in ("output_tokens", "thinking_tokens"):
             values = [tokens[field] for tokens in row["tokens"] if tokens.get(field) is not None]
             summary[kind][f"max_{field}"] = max(values, default=None)
+        for field in ("input_tokens", "output_tokens"):
+            values = [tokens[field] for tokens in row["tokens"] if tokens.get(field) is not None]
+            summary[kind][f"mean_{field}"] = round(sum(values) / len(values)) if values else None
     return summary
 
 

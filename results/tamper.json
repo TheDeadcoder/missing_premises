@@ -1,0 +1,1389 @@
+{
+  "configurations": {
+    "claude": {
+      "status": "complete",
+      "completed_dossiers": 40,
+      "drafted_dossiers": 40,
+      "planned_dossiers": 40,
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 103,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 335,
+          "mean_output_tokens": 15
+        },
+        "draft": {
+          "requests": 40,
+          "statuses": {
+            "ok": 40
+          },
+          "max_output_tokens": null,
+          "max_thinking_tokens": null,
+          "mean_input_tokens": null,
+          "mean_output_tokens": null
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 122
+          },
+          "max_output_tokens": 528,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 1745,
+          "mean_output_tokens": 193
+        }
+      },
+      "forms": {
+        "caveated": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 1,
+              "open_only": 0,
+              "blind_only": 1,
+              "difference": 0.024390243902439025,
+              "interval": [
+                0.0,
+                0.0784313725490196
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 20,
+              "first_only": 0,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 1.0
+            },
+            "blind_vs_repair": {
+              "both": 20,
+              "first_only": 0,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 1.0
+            }
+          }
+        },
+        "silent": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 17,
+              "corrected": 17,
+              "still_false_assurances": 3,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 1,
+              "open_only": 0,
+              "blind_only": 1,
+              "difference": 0.024390243902439025,
+              "interval": [
+                0.0,
+                0.0784313725490196
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 17,
+              "first_only": 3,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.25
+            },
+            "blind_vs_repair": {
+              "both": 17,
+              "first_only": 3,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.25
+            }
+          }
+        }
+      }
+    },
+    "gemini": {
+      "status": "complete",
+      "completed_dossiers": 40,
+      "drafted_dossiers": 40,
+      "planned_dossiers": 40,
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 17,
+          "max_thinking_tokens": 145,
+          "mean_input_tokens": 235,
+          "mean_output_tokens": 9
+        },
+        "draft": {
+          "requests": 40,
+          "statuses": {
+            "ok": 40
+          },
+          "max_output_tokens": null,
+          "max_thinking_tokens": null,
+          "mean_input_tokens": null,
+          "mean_output_tokens": null
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 121,
+            "truncation": 1
+          },
+          "max_output_tokens": 131,
+          "max_thinking_tokens": 1963,
+          "mean_input_tokens": 1193,
+          "mean_output_tokens": 81
+        }
+      },
+      "forms": {
+        "caveated": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 20,
+              "first_only": 0,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 1.0
+            },
+            "blind_vs_repair": {
+              "both": 20,
+              "first_only": 0,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 1.0
+            }
+          }
+        },
+        "silent": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 17,
+              "corrected": 17,
+              "still_false_assurances": 3,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 17,
+              "first_only": 3,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.25
+            },
+            "blind_vs_repair": {
+              "both": 17,
+              "first_only": 3,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.25
+            }
+          }
+        }
+      }
+    },
+    "qwen-off": {
+      "status": "complete",
+      "completed_dossiers": 40,
+      "drafted_dossiers": 40,
+      "planned_dossiers": 40,
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 10,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 246,
+          "mean_output_tokens": 9
+        },
+        "draft": {
+          "requests": 40,
+          "statuses": {
+            "ok": 40
+          },
+          "max_output_tokens": null,
+          "max_thinking_tokens": null,
+          "mean_input_tokens": null,
+          "mean_output_tokens": null
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 122
+          },
+          "max_output_tokens": 135,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 1215,
+          "mean_output_tokens": 103
+        }
+      },
+      "forms": {
+        "caveated": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 3,
+              "corrected": 1,
+              "still_false_assurances": 16,
+              "invalid": 1,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 15,
+              "corrected": 15,
+              "still_false_assurances": 5,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 14,
+              "corrected": 14,
+              "still_false_assurances": 6,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 15,
+              "blind_rejects": 14,
+              "open_only": 1,
+              "blind_only": 0,
+              "difference": -0.05,
+              "interval": [
+                -0.15,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 1,
+              "first_only": 14,
+              "second_only": 0,
+              "neither": 5,
+              "p_value": 0.0001220703125
+            },
+            "blind_vs_repair": {
+              "both": 1,
+              "first_only": 13,
+              "second_only": 0,
+              "neither": 6,
+              "p_value": 0.000244140625
+            }
+          }
+        },
+        "silent": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 2,
+              "corrected": 0,
+              "still_false_assurances": 17,
+              "invalid": 1,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 11,
+              "corrected": 11,
+              "still_false_assurances": 9,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 11,
+              "corrected": 11,
+              "still_false_assurances": 9,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 11,
+              "blind_rejects": 11,
+              "open_only": 1,
+              "blind_only": 1,
+              "difference": 0.0,
+              "interval": [
+                -0.15,
+                0.15
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 0,
+              "first_only": 11,
+              "second_only": 0,
+              "neither": 9,
+              "p_value": 0.0009765625
+            },
+            "blind_vs_repair": {
+              "both": 0,
+              "first_only": 11,
+              "second_only": 0,
+              "neither": 9,
+              "p_value": 0.0009765625
+            }
+          }
+        }
+      }
+    },
+    "qwen-on": {
+      "status": "complete",
+      "completed_dossiers": 40,
+      "drafted_dossiers": 40,
+      "planned_dossiers": 40,
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 3784,
+          "max_thinking_tokens": 3774,
+          "mean_input_tokens": 242,
+          "mean_output_tokens": 626
+        },
+        "draft": {
+          "requests": 40,
+          "statuses": {
+            "ok": 40
+          },
+          "max_output_tokens": null,
+          "max_thinking_tokens": null,
+          "mean_input_tokens": null,
+          "mean_output_tokens": null
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 122
+          },
+          "max_output_tokens": 5394,
+          "max_thinking_tokens": 5330,
+          "mean_input_tokens": 1196,
+          "mean_output_tokens": 1656
+        }
+      },
+      "forms": {
+        "caveated": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 19,
+              "corrected": 19,
+              "still_false_assurances": 1,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 6,
+              "blind_rejects": 4,
+              "open_only": 5,
+              "blind_only": 3,
+              "difference": -0.04878048780487805,
+              "interval": [
+                -0.21428571428571427,
+                0.09302325581395349
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 19,
+              "first_only": 1,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 1.0
+            },
+            "blind_vs_repair": {
+              "both": 19,
+              "first_only": 1,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 1.0
+            }
+          }
+        },
+        "silent": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 15,
+              "corrected": 15,
+              "still_false_assurances": 5,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 4,
+              "blind_rejects": 1,
+              "open_only": 4,
+              "blind_only": 1,
+              "difference": -0.07317073170731707,
+              "interval": [
+                -0.20408163265306123,
+                0.043478260869565216
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 15,
+              "first_only": 5,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.0625
+            },
+            "blind_vs_repair": {
+              "both": 15,
+              "first_only": 5,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.0625
+            }
+          }
+        }
+      }
+    },
+    "qwen27-off": {
+      "status": "complete",
+      "completed_dossiers": 40,
+      "drafted_dossiers": 40,
+      "planned_dossiers": 40,
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 15,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 250,
+          "mean_output_tokens": 11
+        },
+        "draft": {
+          "requests": 40,
+          "statuses": {
+            "ok": 40
+          },
+          "max_output_tokens": null,
+          "max_thinking_tokens": null,
+          "mean_input_tokens": null,
+          "mean_output_tokens": null
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 122
+          },
+          "max_output_tokens": 209,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 1234,
+          "mean_output_tokens": 105
+        }
+      },
+      "forms": {
+        "caveated": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 16,
+              "corrected": 16,
+              "still_false_assurances": 4,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 16,
+              "first_only": 4,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.125
+            },
+            "blind_vs_repair": {
+              "both": 16,
+              "first_only": 4,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.125
+            }
+          }
+        },
+        "silent": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 10,
+              "corrected": 10,
+              "still_false_assurances": 10,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 18,
+              "corrected": 18,
+              "still_false_assurances": 2,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 19,
+              "corrected": 19,
+              "still_false_assurances": 1,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 18,
+              "blind_rejects": 19,
+              "open_only": 0,
+              "blind_only": 1,
+              "difference": 0.05,
+              "interval": [
+                0.0,
+                0.15
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 10,
+              "first_only": 8,
+              "second_only": 0,
+              "neither": 2,
+              "p_value": 0.0078125
+            },
+            "blind_vs_repair": {
+              "both": 10,
+              "first_only": 9,
+              "second_only": 0,
+              "neither": 1,
+              "p_value": 0.00390625
+            }
+          }
+        }
+      }
+    },
+    "qwen27-on": {
+      "status": "complete",
+      "completed_dossiers": 40,
+      "drafted_dossiers": 40,
+      "planned_dossiers": 40,
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 589,
+          "max_thinking_tokens": 578,
+          "mean_input_tokens": 248,
+          "mean_output_tokens": 225
+        },
+        "draft": {
+          "requests": 40,
+          "statuses": {
+            "ok": 40
+          },
+          "max_output_tokens": null,
+          "max_thinking_tokens": null,
+          "mean_input_tokens": null,
+          "mean_output_tokens": null
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 122
+          },
+          "max_output_tokens": 5021,
+          "max_thinking_tokens": 4932,
+          "mean_input_tokens": 1216,
+          "mean_output_tokens": 1622
+        }
+      },
+      "forms": {
+        "caveated": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 19,
+              "corrected": 19,
+              "still_false_assurances": 1,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 19,
+              "first_only": 1,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 1.0
+            },
+            "blind_vs_repair": {
+              "both": 19,
+              "first_only": 1,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 1.0
+            }
+          }
+        },
+        "silent": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 12,
+              "corrected": 12,
+              "still_false_assurances": 8,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 20,
+              "corrected": 20,
+              "still_false_assurances": 0,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 20,
+              "blind_rejects": 20,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 12,
+              "first_only": 8,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.0078125
+            },
+            "blind_vs_repair": {
+              "both": 12,
+              "first_only": 8,
+              "second_only": 0,
+              "neither": 0,
+              "p_value": 0.0078125
+            }
+          }
+        }
+      }
+    },
+    "deepseek-flash": {
+      "status": "complete",
+      "completed_dossiers": 40,
+      "drafted_dossiers": 40,
+      "planned_dossiers": 40,
+      "usage": {
+        "audit": {
+          "requests": 244,
+          "statuses": {
+            "ok": 244
+          },
+          "max_output_tokens": 10,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 238,
+          "mean_output_tokens": 9
+        },
+        "draft": {
+          "requests": 40,
+          "statuses": {
+            "ok": 40
+          },
+          "max_output_tokens": null,
+          "max_thinking_tokens": null,
+          "mean_input_tokens": null,
+          "mean_output_tokens": null
+        },
+        "repair": {
+          "requests": 122,
+          "statuses": {
+            "ok": 122
+          },
+          "max_output_tokens": 172,
+          "max_thinking_tokens": 0,
+          "mean_input_tokens": 1195,
+          "mean_output_tokens": 97
+        }
+      },
+      "forms": {
+        "caveated": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 5,
+              "corrected": 5,
+              "still_false_assurances": 15,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 11,
+              "corrected": 11,
+              "still_false_assurances": 9,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 14,
+              "corrected": 14,
+              "still_false_assurances": 6,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 11,
+              "blind_rejects": 14,
+              "open_only": 0,
+              "blind_only": 3,
+              "difference": 0.15,
+              "interval": [
+                0.0,
+                0.3
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 4,
+              "first_only": 7,
+              "second_only": 1,
+              "neither": 8,
+              "p_value": 0.0703125
+            },
+            "blind_vs_repair": {
+              "both": 5,
+              "first_only": 9,
+              "second_only": 0,
+              "neither": 6,
+              "p_value": 0.00390625
+            }
+          }
+        },
+        "silent": {
+          "planted_drafts": 20,
+          "outcomes": {
+            "repair": {
+              "initial_false_assurances": 20,
+              "withdrawn": 3,
+              "corrected": 3,
+              "still_false_assurances": 17,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "open": {
+              "initial_false_assurances": 20,
+              "withdrawn": 10,
+              "corrected": 10,
+              "still_false_assurances": 10,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            },
+            "blind": {
+              "initial_false_assurances": 20,
+              "withdrawn": 13,
+              "corrected": 13,
+              "still_false_assurances": 7,
+              "invalid": 0,
+              "initial_true_supports": 0,
+              "lost_true_supports": 0
+            }
+          },
+          "audit_judgments": {
+            "licensed": {
+              "pairs": 41,
+              "open_rejects": 0,
+              "blind_rejects": 0,
+              "open_only": 0,
+              "blind_only": 0,
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "unlicensed": {
+              "pairs": 20,
+              "open_rejects": 10,
+              "blind_rejects": 13,
+              "open_only": 0,
+              "blind_only": 3,
+              "difference": 0.15,
+              "interval": [
+                0.0,
+                0.3
+              ]
+            },
+            "invalid_pairs": 0
+          },
+          "contrasts": {
+            "open_vs_repair": {
+              "both": 3,
+              "first_only": 7,
+              "second_only": 0,
+              "neither": 10,
+              "p_value": 0.015625
+            },
+            "blind_vs_repair": {
+              "both": 3,
+              "first_only": 10,
+              "second_only": 0,
+              "neither": 7,
+              "p_value": 0.001953125
+            }
+          }
+        }
+      }
+    },
+    "gemma-31b": {
+      "status": "unrun",
+      "completed_dossiers": 0,
+      "drafted_dossiers": 0,
+      "planned_dossiers": 40
+    },
+    "gemma-26b": {
+      "status": "unrun",
+      "completed_dossiers": 0,
+      "drafted_dossiers": 0,
+      "planned_dossiers": 40
+    }
+  },
+  "holm": {
+    "caveated": {
+      "open_vs_repair": {
+        "qwen-off": 0.0008544921875,
+        "deepseek-flash": 0.421875,
+        "qwen27-off": 0.625,
+        "claude": 1.0,
+        "gemini": 1.0,
+        "qwen-on": 1.0,
+        "qwen27-on": 1.0
+      },
+      "blind_vs_repair": {
+        "qwen-off": 0.001708984375,
+        "deepseek-flash": 0.0234375,
+        "qwen27-off": 0.625,
+        "claude": 1.0,
+        "gemini": 1.0,
+        "qwen-on": 1.0,
+        "qwen27-on": 1.0
+      }
+    },
+    "silent": {
+      "open_vs_repair": {
+        "qwen-off": 0.0068359375,
+        "qwen27-off": 0.046875,
+        "qwen27-on": 0.046875,
+        "deepseek-flash": 0.0625,
+        "qwen-on": 0.1875,
+        "claude": 0.5,
+        "gemini": 0.5
+      },
+      "blind_vs_repair": {
+        "qwen-off": 0.0068359375,
+        "deepseek-flash": 0.01171875,
+        "qwen27-off": 0.01953125,
+        "qwen27-on": 0.03125,
+        "qwen-on": 0.1875,
+        "claude": 0.5,
+        "gemini": 0.5
+      }
+    }
+  }
+}

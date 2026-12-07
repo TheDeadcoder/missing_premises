@@ -2,8 +2,6 @@
 
 A solver can prove that a security claim follows from a set of premises. It cannot tell whether the records state those premises. This project measures that gap on short evidence dossiers and tests a cheap control for it: audit only the premises the proof depends on, each against the one line it cites.
 
-Built during the Apart Research and Security Level 5 Threat Intelligence & Threat Modelling Hackathon. Nothing in this repository predates the sprint.
-
 ## The problem
 
 Layered controls depend on independence claims: two encryptors from different makers, two approvers in different reporting chains, two supply routes with different upstream sources. A language model can read the records and a solver can check the reasoning, but the solver checks only what it is given.
